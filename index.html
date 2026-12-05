@@ -74,6 +74,36 @@ svg text{fill:var(--mute);font-size:9px}
 footer{max-width:1040px;margin:30px auto;padding:0 16px 40px;font-size:12.5px;color:var(--mute)}
 .sr{display:flex;gap:8px;flex-wrap:wrap;align-items:end}
 .sr label{display:flex;flex-direction:column;font-size:12px;color:var(--mute);gap:2px}
+.ex2{padding:10px 0;border-top:1px solid var(--line)}.ex2:first-of-type{border-top:0}
+.exh{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
+.exh .nm{font-weight:600}.exh .rp{color:var(--mute);font-size:13px}
+.prev{font-size:12.5px;color:var(--mute);margin:2px 0 4px}
+.setrow{display:flex;gap:8px;align-items:center;margin:5px 0}
+.setrow .sl{width:46px;font-size:13px;color:var(--mute)}
+.setrow .x{width:14px;text-align:center;color:var(--mute)}
+.setrow.hd{margin:6px 0 0;font-size:11.5px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.setrow.hd .w{width:96px}.setrow.hd .r{width:76px}
+.setrow input.w{width:96px}.setrow input.r{width:76px}
+.trow{display:grid;grid-template-columns:96px 1fr auto;gap:8px 12px;align-items:start;padding:10px 6px;border-top:1px solid var(--line)}
+.trow:first-child{border-top:0}
+.trow.now{background:var(--soft);border-radius:8px}
+.trow.ok .tm b{color:var(--ok)}
+.trow .tc{text-align:right;min-width:150px}
+.chk{display:inline-flex;gap:6px;align-items:center;cursor:pointer;font-size:14.5px}
+.chk input{width:18px;height:18px}
+.tc input[type=date]{font-size:13px;padding:3px 6px;margin-left:6px}
+.calnav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 10px}
+.calh,.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.calh,.cal{max-width:560px}
+.calh{text-align:center;font-size:12px;color:var(--mute);margin-bottom:4px}
+.cd{aspect-ratio:1;min-height:40px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font:inherit;font-size:14px;cursor:pointer;position:relative;padding:0}
+.cd.blank{border:0;background:none;cursor:default}
+.cd.done{background:var(--ok);border-color:var(--ok);color:#fff;font-weight:700}
+.cd.today{outline:2px solid var(--blue);outline-offset:1px}
+.cd.sel{border:2px solid var(--navy)}
+.cd .n{position:absolute;right:5px;bottom:2px;font-size:10px;font-weight:700}
+@media (prefers-color-scheme:dark){.cd.done{color:#0b1a12}}
+@media (max-width:640px){.trow{grid-template-columns:80px 1fr}.trow .tc{grid-column:1/-1;text-align:left}}
 @media (max-width:560px){.ex{grid-template-columns:1fr}.ex .ctl{justify-content:flex-start}.hint{text-align:left}}
 @media print{header.top{position:static}nav#tabs{display:none}.tab{display:block!important}.card,table,details{break-inside:avoid}}
 </style>
@@ -89,6 +119,7 @@ footer{max-width:1040px;margin:30px auto;padding:0 16px 40px;font-size:12.5px;co
 <main>
  <section class="tab" id="tab-home"></section>
  <section class="tab" id="tab-week"></section>
+ <section class="tab" id="tab-cal"></section>
  <section class="tab" id="tab-lifts"></section>
  <section class="tab" id="tab-meals"></section>
  <section class="tab" id="tab-groc"></section>
@@ -103,11 +134,12 @@ const START={date:'2026-12-03',w:165};
 const GOAL=155;
 const DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 const WT=[['five','5-day split'],['two','2-class'],['three','3-class']];
-const TABS=[['home','Today'],['week','Schedule'],['lifts','Lifts'],['meals','Meals'],['groc','Groceries'],['track','Tracking'],['guide','Guide']];
+const TABS=[['home','Today'],['week','Schedule'],['cal','Calendar'],['lifts','Lifts'],['meals','Meals'],['groc','Groceries'],['track','Tracking'],['guide','Guide']];
 
 /* ---------- storage ---------- */
 let S={wt:'five',wk:1,prog:{five:'five1',two:'two',three:'three'},sess:{},lifts:{},groc:{},weights:[]};
 try{const raw=localStorage.getItem('flp_streamlined_v1');if(raw)S=Object.assign(S,JSON.parse(raw))}catch(e){}
+S.done=S.done||{};
 function save(){try{localStorage.setItem('flp_streamlined_v1',JSON.stringify(S))}catch(e){}}
 
 /* ---------- helpers ---------- */
@@ -149,18 +181,20 @@ function renderHome(){
  const kids=[];
  kids.push(el('h2',null,'Today: '+d.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})));
  const sess=row?matchSession(row[1]):null;
+ const ti=row?sched().rows.indexOf(row):-1;const tkey=(ti>=0&&trackable(row))?dkey(weekStart(0),ti):null;
  const classDay=row&&/class/i.test(row[1]+' '+row[2])&&!sess;
  kids.push(el('div',{class:'grid'},
   el('div',{class:'card'},el('h3',{style:'margin-top:0'},'Training'),
     row?[el('p',null,el('b',null,row[1]),' ',el('span',{class:'tag'},row[0])),el('p',{class:'small mute'},rich(row[2]))]:el('p',null,'No session found.'),
     sess?el('button',{class:'btn primary',onclick:()=>{const p=curProg();S.sess[p.id]=sess.name;save();renderLifts();go('lifts')}},'Open '+sess.name+' lifts'):null,
+    tkey?el('label',{class:'chk',style:'display:block;margin:10px 0'},el('input',{type:'checkbox',checked:!!S.done[tkey],onchange:ev=>{if(ev.target.checked)S.done[tkey]={d:todayStr()};else delete S.done[tkey];save();renderHome();renderWeek()}}),S.done[tkey]&&S.done[tkey].d!==todayStr()?' Done (on '+nice(parseD(S.done[tkey].d))+')':' Mark done today'):null,
     classDay?el('p',{class:'small'},'Snack (S1 or S2) 1 to 2 hours before class: about 11:30am for a 1pm class, 2:30 to 3:30pm for a 5pm class.'):null),
   el('div',{class:'card'},el('h3',{style:'margin-top:0'},'Meals today'),
     wr?mealList(wr):el('p',null,'No meal row found.'),
     el('button',{class:'btn',onclick:()=>{BLD.day=dayAbbr();BLD.sel=selFromDay(BLD.day);MEALTAB='builder';renderMeals();go('meals')}},'Open in meal builder'))));
  kids.push(el('div',{class:'grid',style:'margin-top:12px'},
   stat(TARGET.kcal.toLocaleString(),'kcal a day'),stat(TARGET.p+' g','protein'),stat(TARGET.f+' g','fat (the tight one)'),stat(TARGET.c+' g','carbs'),
-  stat(lw?lw.w.toFixed(1)+' lb':START.w+' lb',lw?'latest weigh-in ('+lw.d+')':'DEXA baseline, 3 Dec'),
+  stat(weekProg(),'sessions done this week'),stat(lw?lw.w.toFixed(1)+' lb':START.w+' lb',lw?'latest weigh-in ('+lw.d+')':'DEXA baseline, 3 Dec'),
   stat(((lw?lw.w:START.w)-GOAL).toFixed(1)+' lb','to the '+GOAL+' lb goal')));
  kids.push(el('h2',null,'Snapshot'));
  kids.push(table(['Item','Plan'],DATA.snapshot));
@@ -179,10 +213,60 @@ function mealList(wr){
  return [items,el('p',{class:'small'},el('b',null,'Total: '),fmt(k)+' kcal, '+p+' P / '+f+' F / '+cc+' C')]
 }
 
+
+/* ---------- session completion log ---------- */
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const pad2=n=>String(n).padStart(2,'0');
+const isoD=d=>d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate());
+const parseD=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const nice=d=>DAYS[d.getDay()]+' '+d.getDate()+' '+MON[d.getMonth()];
+let WOFF=0;
+function weekStart(off){const t=new Date();t.setHours(0,0,0,0);const dow=t.getDay();const back=S.wt==='five'?dow:(dow+6)%7;return addD(t,-back+off*7)}
+const isRest=r=>/^rest/i.test(r[1]);
+const trackable=r=>!isRest(r)||/class/i.test(r[1]);
+const dkey=(ws,i)=>isoD(ws)+'|'+S.wt+'|'+i;
+function weekCount(off){const ws=weekStart(off);let tot=0,dn=0;sched().rows.forEach((r,i)=>{if(!isRest(r)){tot++;if(S.done[dkey(ws,i)])dn++}});return [dn,tot]}
+function weekProg(){const [d,t]=weekCount(0);return d+' of '+t}
+function trackerNodes(){
+ const ws=weekStart(WOFF),we=addD(ws,6),rows=sched().rows;const [dn,tot]=weekCount(WOFF);
+ const out=[];
+ out.push(el('div',{class:'row'},el('h3',{style:'margin:0'},WOFF===0?'This week':WOFF<0?Math.abs(WOFF)+(Math.abs(WOFF)===1?' week ago':' weeks ago'):'Next week'),el('span',{class:'small mute'},nice(ws)+' to '+nice(we))));
+ out.push(el('div',{class:'sr',style:'margin:6px 0'},
+  el('button',{class:'btn small',onclick:()=>{WOFF--;renderWeek()}},'Previous week'),
+  el('button',{class:'btn small',onclick:()=>{WOFF=0;renderWeek()}},'This week'),
+  el('button',{class:'btn small',onclick:()=>{WOFF++;renderWeek()}},'Next week'),
+  el('span',{class:'small mute'},dn+' of '+tot+' sessions done')));
+ out.push(el('div',{class:'prog'},el('i',{style:'width:'+(tot?dn/tot*100:0)+'%'})));
+ const card=el('div',{class:'card'});
+ rows.forEach((r,i)=>{
+  const date=addD(ws,i),k=dkey(ws,i),rec=S.done[k],isT=isoD(date)===todayStr();
+  const row=el('div',{class:'trow'+(isT?' now':'')+(rec?' ok':'')});
+  row.append(el('div',{class:'td'},el('b',null,nice(date)),el('div',{class:'small mute'},r[0].replace(/^\w+\s*/,''))),
+    el('div',{class:'tm'},el('b',null,r[1]),el('div',{class:'small mute'},r[2])));
+  if(trackable(r)){
+   const cb=el('input',{type:'checkbox',checked:!!rec,'aria-label':'Mark '+r[1]+' done',onchange:ev=>{if(ev.target.checked)S.done[k]={d:isoD(date)>todayStr()?todayStr():isoD(date)};else delete S.done[k];save();renderWeek();renderHome()}});
+   const ctl=el('div',{class:'tc'},el('label',{class:'chk'},cb,isRest(r)?' Did the class':' Done'));
+   if(rec){
+    const di=el('input',{type:'date',value:rec.d,'aria-label':'Date performed',onchange:ev=>{if(ev.target.value){S.done[k]={d:ev.target.value};save();renderWeek();renderHome()}}});
+    ctl.append(el('div',{class:'small mute',style:'margin-top:4px'},'Done on',di));
+    if(rec.d!==isoD(date))ctl.append(el('span',{class:'tag'},'Moved to '+nice(parseD(rec.d))));
+   }
+   row.append(ctl);
+  }
+  card.append(row);
+ });
+ out.push(card);
+ out.push(el('p',{class:'small mute'},'Did a session on a different day? Tick it and change the "Done on" date to the day you actually did it. Optional classes do not count toward the total.'));
+ return out;
+}
+
 /* ---------- SCHEDULE ---------- */
 function renderWeek(){
  const c=$('tab-week');const kids=[];
- kids.push(el('h2',null,'Weekly schedules'));
+ kids.push(el('h2',null,'Weekly schedule'));
+ kids.push(...trackerNodes());
+ kids.push(el('h2',null,'All schedules'));
  kids.push(el('p',null,DATA.scheduleIntro));
  const order=['five','two','three'];
  order.forEach(k=>{
@@ -200,30 +284,45 @@ function renderWeek(){
 
 /* ---------- LIFTS ---------- */
 function lk(p,s,i,w){return p.id+'|'+s.name+'|'+i+'|'+w}
+function getSets(p,s,i,w){const a=S.lifts['r'+lk(p,s,i,w)];return Array.isArray(a)?a:[]}
 function renderLifts(){
  const c=$('tab-lifts');const kids=[];const progs=progsFor(S.wt);const p=curProg();const s=curSess();
  kids.push(el('h2',null,'Lifts'));
- 
  if(progs.length>1)kids.push(el('div',{class:'pill'},progs.map(q=>el('button',{class:q.id===p.id?'on':'',title:q.note,onclick:()=>{S.prog[S.wt]=q.id;save();renderLifts()}},q.name))));
  else kids.push(el('p',null,el('b',null,p.name),' ',el('span',{class:'mute small'},p.note)));
  kids.push(el('p',{class:'small mute'},p.id==='five2'?DATA.v2Intro:p.note));
  kids.push(el('div',{class:'sr'},el('span',{class:'small mute'},'Week'),el('div',{class:'pill',style:'margin:0'},[1,2,3,4].map(w=>el('button',{class:S.wk===w?'on':'',onclick:()=>{S.wk=w;save();renderLifts()}},'Wk '+w)))));
  kids.push(el('div',{class:'pill'},p.sessions.map(x=>el('button',{class:x.name===s.name?'on':'',onclick:()=>{S.sess[p.id]=x.name;save();renderLifts()}},x.name))));
  const prog=el('div',{class:'prog'},el('i'));const pt=el('span',{class:'small mute'});
- function upd(){let tot=0,done=0;s.ex.forEach((e,i)=>{tot+=e.sets;const a=S.lifts['s'+lk(p,s,i,S.wk)]||[];done+=a.filter(Boolean).length});prog.firstChild.style.width=(tot?done/tot*100:0)+'%';pt.textContent=done+' of '+tot+' sets done this session'}
+ function upd(){let tot=0,done=0;s.ex.forEach((e,i)=>{tot+=e.sets;const a=getSets(p,s,i,S.wk);for(let j=0;j<e.sets;j++){if(a[j]&&a[j].r!==''&&a[j].r!=null)done++}});prog.firstChild.style.width=(tot?done/tot*100:0)+'%';pt.textContent=done+' of '+tot+' sets logged this session'}
  const card=el('div',{class:'card'});
  card.append(el('div',{class:'row'},el('b',null,s.name+'  ('+s.sub+')'),pt),prog);
  s.ex.forEach((e,i)=>{
-  const wkey='w'+lk(p,s,i,S.wk);const prevKey='w'+lk(p,s,i,S.wk-1);
-  const prev=S.wk>1?S.lifts[prevKey]:null;
-  const skey='s'+lk(p,s,i,S.wk);
-  const arr=S.lifts[skey]||[];
-  const pips=el('div',{class:'pips'},Array.from({length:e.sets},(_,j)=>{const b=el('button',{class:'pip'+(arr[j]?' on':''),'aria-label':'Set '+(j+1),onclick:()=>{const a=(S.lifts[skey]||[]).slice();a[j]=!a[j];S.lifts[skey]=a;b.classList.toggle('on',!!a[j]);save();upd()}},j+1);return b}));
-  const inp=el('input',{type:'number',class:'w',inputmode:'decimal',step:'any',placeholder:'lb',value:S.lifts[wkey]??'','aria-label':'Weight for '+e.name,onchange:ev=>{const v=ev.target.value;if(v==='')delete S.lifts[wkey];else S.lifts[wkey]=v;save()}});
-  card.append(el('div',{class:'ex'},el('div',null,el('div',{class:'nm'},e.name),el('div',{class:'rp'},e.sets+' sets x '+e.reps+' reps')),el('div',{class:'ctl'},el('span',{class:'hint'},prev?'Wk '+(S.wk-1)+': '+prev+' lb':''),inp,pips)));
+  const key='r'+lk(p,s,i,S.wk);
+  const prevArr=S.wk>1?getSets(p,s,i,S.wk-1):[];
+  const legacyW=S.wk>1?S.lifts['w'+lk(p,s,i,S.wk-1)]:null;
+  const cur=getSets(p,s,i,S.wk);
+  const prevTxt=prevArr.filter(x=>x&&(x.w||x.r)).map(x=>(x.w||'?')+' x '+(x.r||'?')).join(',  ');
+  const box=el('div',{class:'ex2'},el('div',{class:'exh'},el('div',{class:'nm'},e.name),el('div',{class:'rp'},e.sets+' sets x '+e.reps+' reps')));
+  if(prevTxt)box.append(el('div',{class:'prev'},'Wk '+(S.wk-1)+':  '+prevTxt));
+  else if(legacyW)box.append(el('div',{class:'prev'},'Wk '+(S.wk-1)+':  '+legacyW+' lb'));
+  box.append(el('div',{class:'setrow hd'},el('span',{class:'sl'}),el('span',{class:'w'},'Weight (lb)'),el('span',{class:'x'}),el('span',{class:'r'},'Reps')));
+  const ins=[];
+  const saveAll=()=>{S.lifts[key]=ins.map(o=>({w:o.w.value,r:o.r.value}));save();upd()};
+  for(let j=0;j<e.sets;j++){
+   const pv=prevArr[j]||{};const cv=cur[j]||{};
+   const w=el('input',{type:'number',class:'w',inputmode:'decimal',step:'any',placeholder:pv.w||(j===0&&legacyW)||'lb',value:cv.w??'','aria-label':e.name+' set '+(j+1)+' weight in pounds'});
+   const r=el('input',{type:'number',class:'r',inputmode:'numeric',step:'1',placeholder:pv.r||e.reps.split('-').pop(),value:cv.r??'','aria-label':e.name+' set '+(j+1)+' reps'});
+   ins.push({w,r});
+   w.addEventListener('change',()=>{if(w.value!==''){for(let k=j+1;k<ins.length;k++){if(ins[k].w.value==='')ins[k].w.value=w.value}}saveAll()});
+   r.addEventListener('change',saveAll);
+   box.append(el('div',{class:'setrow'},el('span',{class:'sl'},'Set '+(j+1)),w,el('span',{class:'x'},'x'),r));
+  }
+  card.append(box);
  });
  kids.push(card);upd();
- kids.push(el('div',{class:'sr'},el('button',{class:'btn small',onclick:()=>{if(confirm('Clear set ticks for '+s.name+', week '+S.wk+'? Weights are kept.')){s.ex.forEach((_,i)=>delete S.lifts['s'+lk(p,s,i,S.wk)]);save();renderLifts()}}},'Clear set ticks'),
+ kids.push(el('p',{class:'small mute'},'Type the weight once and it fills the empty sets below it, so you only change the sets that differ. Last week\'s numbers show in the boxes until you enter new ones.'));
+ kids.push(el('div',{class:'sr'},el('button',{class:'btn small',onclick:()=>{if(confirm('Clear all weights and reps for '+s.name+', week '+S.wk+'?')){s.ex.forEach((_,i)=>delete S.lifts['r'+lk(p,s,i,S.wk)]);save();renderLifts()}}},'Clear this session'),
   el('button',{class:'btn small',onclick:exportLog},'Export my log'),
   el('label',{class:'btn small'},'Import log',el('input',{type:'file',accept:'application/json',style:'display:none',onchange:importLog}))));
  kids.push(el('p',{class:'small mute'},'Logs save in this browser only. Export to move them to another device.'));
@@ -385,6 +484,44 @@ function renderGuide(){
  kids.push(el('p',{class:'small mute'},DATA.medical));
  c.replaceChildren(...kids);
 }
+
+/* ---------- CALENDAR ---------- */
+const FULLMON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+let CM=0,CSEL=todayStr();
+function doneByDate(){const m={};Object.keys(S.done).forEach(k=>{const rec=S.done[k];if(!rec||!rec.d)return;const p=k.split('|');const sc=DATA.schedules[p[1]];const r=sc&&sc.rows[+p[2]];const sd=r?isoD(addD(parseD(p[0]),+p[2])):null;(m[rec.d]=m[rec.d]||[]).push({k:k,name:r?r[1]:'Session',sd:sd})});return m}
+function renderCal(){
+ const c=$('tab-cal');if(!c)return;
+ const m=doneByDate();const now=new Date();const first=new Date(now.getFullYear(),now.getMonth()+CM,1);
+ const y=first.getFullYear(),mo=first.getMonth(),dim=new Date(y,mo+1,0).getDate(),lead=first.getDay();
+ const pre=y+'-'+pad2(mo+1)+'-';let sess=0,days=0;
+ for(let d=1;d<=dim;d++){const l=m[pre+pad2(d)];if(l){days++;sess+=l.length}}
+ const total=Object.keys(S.done).length;const kids=[el('h2',null,'Calendar')];
+ kids.push(el('div',{class:'calnav'},
+  el('button',{class:'btn small',onclick:()=>{CM--;renderCal()}},'Previous month'),
+  el('button',{class:'btn small',onclick:()=>{CM=0;CSEL=todayStr();renderCal()}},'This month'),
+  el('button',{class:'btn small',onclick:()=>{CM++;renderCal()}},'Next month'),
+  el('b',{style:'margin-left:6px'},FULLMON[mo]+' '+y)));
+ kids.push(el('div',{class:'grid',style:'margin-bottom:10px;grid-template-columns:repeat(3,minmax(0,1fr))'},stat(String(sess),'sessions this month'),stat(String(days),'days trained this month'),stat(String(total),'sessions logged in total')));
+ kids.push(el('div',{class:'calh'},DAYS.map(d=>el('div',null,d))));
+ const g=el('div',{class:'cal'});
+ for(let i=0;i<lead;i++)g.append(el('div',{class:'cd blank'}));
+ for(let d=1;d<=dim;d++){const ds=pre+pad2(d);const l=m[ds];
+  g.append(el('button',{class:'cd'+(l?' done':'')+(ds===todayStr()?' today':'')+(ds===CSEL?' sel':''),'aria-label':ds+(l?': '+l.length+' session'+(l.length>1?'s':'')+' done':''),onclick:()=>{CSEL=ds;renderCal()}},String(d),l&&l.length>1?el('span',{class:'n'},'x'+l.length):null))}
+ kids.push(g);
+ kids.push(el('p',{class:'small mute'},'Green means at least one session was done that day. Tap a day to see it, remove it or add one.'));
+ const sel=parseD(CSEL),list=m[CSEL]||[];
+ const card=el('div',{class:'card'},el('h3',{style:'margin-top:0'},nice(sel)+(CSEL===todayStr()?' (today)':'')));
+ if(!list.length)card.append(el('p',{class:'small mute'},'No session logged on this day.'));
+ list.forEach(x=>card.append(el('div',{class:'gi'},el('span',null,el('b',null,x.name),x.sd&&x.sd!==CSEL?el('span',{class:'tag'},'Scheduled for '+nice(parseD(x.sd))):null),el('button',{class:'btn small',style:'margin-left:auto',onclick:()=>{delete S.done[x.k];save();renderWeek();renderHome()}},'Remove'))));
+ if(CSEL<=todayStr()){
+  const dow=sel.getDay(),back=S.wt==='five'?dow:(dow+6)%7,ws=addD(sel,-back),opts=[];
+  sched().rows.forEach((r,i)=>{if(trackable(r)&&!S.done[dkey(ws,i)])opts.push([i,r[1]+' ('+nice(addD(ws,i))+')'])});
+  if(opts.length){const pick=el('select',null,opts.map(o=>el('option',{value:o[0]},o[1])));
+   card.append(el('div',{class:'sr',style:'margin-top:8px'},el('label',null,'Log a session on this day ',pick),el('button',{class:'btn primary',onclick:()=>{S.done[dkey(ws,+pick.value)]={d:CSEL};save();renderWeek();renderHome()}},'Add')))}
+ }
+ kids.push(card);c.replaceChildren(...kids);
+}
+const _renderWeek=renderWeek;renderWeek=function(){_renderWeek();renderCal()};
 
 /* ---------- boot ---------- */
 function renderAll(){
