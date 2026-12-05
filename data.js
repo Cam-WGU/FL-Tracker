@@ -10,7 +10,12 @@
                  the app relies on it (do not reorder rows).
      programs    lift programs. Each has id, group (five/two/three), name,
                  note and sessions: [{name, sub, ex:[{name, sets, reps}]}].
-                 Add or rename an exercise inside ex.
+                 Add or rename an exercise inside ex. Optional keys on an exercise:
+                   "side": true     separate Reps L / Reps R boxes (one arm or leg at a time)
+                   "parts": ["Triceps", "Biceps"]   a superset: each part gets its own
+                                    section of weight and reps boxes
+                 The Lifts tab also has a "Reps per arm" tick box on every exercise
+                 that overrides this default for you.
      meals       B (breakfast), L (lunch), S (snack), D (dinner). Each meal has
                  id, name, items (description), kcal, p (protein), f (fat),
                  c (carbs). Ids such as "B3" are referenced by the week table.
@@ -18,6 +23,9 @@
      stores      grocery lists: [{name, items:[text]}]. Write a link as
                  [[label|https://...]]; it becomes a clickable link.
      swaps       equipment swaps: [exercise, alternative].
+     subGroups   the Substituted drop-down on the Lifts tab: [{match, options}]. The first
+                 group whose match (a regex, ignoring case) fits the exercise name supplies
+                 the options. "Other" is always added at the end.
      snapshot, options, howto, rules, progression, routine, ifthis, diet,
      gyms, busy, busyTable, recipes, prep, mealRules ...
                  text tables and bullet lists shown on the matching tab.
@@ -191,7 +199,8 @@ const DATA = {
             {
               "name": "Cable lateral raise",
               "sets": 3,
-              "reps": "12-15"
+              "reps": "12-15",
+              "side": true
             },
             {
               "name": "Overhead cable triceps extension",
@@ -289,7 +298,8 @@ const DATA = {
             {
               "name": "Cable lateral raise",
               "sets": 2,
-              "reps": "12-15"
+              "reps": "12-15",
+              "side": true
             },
             {
               "name": "Chest-supported row",
@@ -299,7 +309,9 @@ const DATA = {
             {
               "name": "Triceps and biceps superset",
               "sets": 2,
-              "reps": "10-12"
+              "reps": "10-12",
+              "side": true,
+              "parts": ["Triceps", "Biceps"]
             },
             {
               "name": "Face pull",
@@ -532,7 +544,8 @@ const DATA = {
             {
               "name": "Cable lateral raise",
               "sets": 3,
-              "reps": "12-15"
+              "reps": "12-15",
+              "side": true
             },
             {
               "name": "Triceps pushdown",
@@ -609,7 +622,9 @@ const DATA = {
             {
               "name": "Triceps and biceps superset",
               "sets": 2,
-              "reps": "10-12"
+              "reps": "10-12",
+              "side": true,
+              "parts": ["Triceps", "Biceps"]
             },
             {
               "name": "Face pull or rear-delt fly",
@@ -699,7 +714,9 @@ const DATA = {
             {
               "name": "Triceps and biceps superset",
               "sets": 2,
-              "reps": "10-12"
+              "reps": "10-12",
+              "side": true,
+              "parts": ["Triceps", "Biceps"]
             }
           ]
         },
@@ -794,6 +811,25 @@ const DATA = {
     "Easy week every 6 to 8 weeks (or sooner if run down): half the sets, same weights.",
     "Cardio: optional, 1 to 2 easy sessions of 20 to 30 minutes (incline walk or bike), ideally after lifting or on a rest day. Skip it on class days.",
     "Sleep: 7 or more hours. It protects muscle and keeps hunger in check."
+  ],
+  "subGroups": [
+    {"match": "superset", "options": ["Dumbbell curl + overhead dumbbell triceps extension", "EZ-bar curl + skull crusher", "Cable curl + triceps pushdown", "Hammer curl + close-grip push-up"]},
+    {"match": "lateral", "options": ["Dumbbell lateral raise", "Machine lateral raise", "Leaning one-arm cable lateral raise", "Band lateral raise"]},
+    {"match": "face pull|rear-delt|rear delt", "options": ["Rear-delt fly machine", "Dumbbell rear-delt fly", "Band pull-apart", "Reverse cable fly"]},
+    {"match": "hip thrust|bulgarian", "options": ["Barbell hip thrust", "Machine hip thrust", "Glute bridge", "Bulgarian split squat", "Walking lunge", "Leg press"]},
+    {"match": "leg curl", "options": ["Seated leg curl", "Lying leg curl", "Slider hamstring curl", "Stability-ball leg curl"]},
+    {"match": "leg extension", "options": ["Split squat", "Leg press with feet low", "Sissy squat", "Band terminal knee extension"]},
+    {"match": "calf", "options": ["Seated calf raise", "Leg-press calf raise", "Smith machine calf raise", "Single-leg calf raise on a step"]},
+    {"match": "crunch|leg raise", "options": ["Cable crunch", "Ab wheel", "Decline sit-up", "Hanging knee raise", "Captain's chair leg raise", "Plank"]},
+    {"match": "deadlift|romanian", "options": ["Dumbbell Romanian deadlift", "Back extension", "Cable pull-through", "Trap bar deadlift", "Hack squat", "Good morning"]},
+    {"match": "squat|hack|leg press|lunge", "options": ["Leg press", "Hack squat", "Goblet squat", "Smith machine squat", "Walking lunge", "Split squat"]},
+    {"match": "overhead press|shoulder press", "options": ["Machine shoulder press", "Standing dumbbell press", "Seated dumbbell press", "Landmine press", "Arnold press"]},
+    {"match": "curl", "options": ["Dumbbell curl", "EZ-bar curl", "Cable curl", "Preacher curl machine", "Incline dumbbell curl", "Hammer curl"]},
+    {"match": "pushdown|triceps", "options": ["Triceps pushdown (rope)", "Overhead cable triceps extension", "Overhead dumbbell triceps extension", "Skull crusher", "Close-grip push-up", "Bench dip"]},
+    {"match": "dip|chest press|close-grip", "options": ["Machine chest press", "Assisted dip machine", "Close-grip push-up", "Dumbbell bench press", "Push-up", "Close-grip bench press"]},
+    {"match": "bench|incline|press", "options": ["Dumbbell bench press", "Incline dumbbell press", "Machine chest press", "Incline machine press", "Smith machine bench press", "Push-up"]},
+    {"match": "pull-up|pulldown|chin", "options": ["Lat pulldown", "Assisted pull-up", "Neutral-grip pulldown", "Single-arm cable pulldown", "Machine high row"]},
+    {"match": "row", "options": ["Chest-supported row", "Seated cable row", "One-arm dumbbell row", "Machine row", "T-bar row", "Barbell row"]}
   ],
   "swapIntro": "If a machine or bar is taken or missing, use the swap and keep the same sets and reps.",
   "swaps": [

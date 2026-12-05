@@ -10,9 +10,10 @@ plain HTML, CSS and JavaScript.
 | File | What it is | Edit it to... |
 | --- | --- | --- |
 | `index.html` | The page skeleton: header, one empty section per tab, script tags. | add a tab section or change the page title |
-| `style.css` | All the looks. Colours are variables at the top; dark mode overrides them. | change colours, spacing, layout |
+| `style.css` | All the looks, in the black, red and white Absolute Recomp style. Colours and fonts are variables on the first lines. | change colours, spacing, layout |
 | `data.js` | All the plan content (meals, schedules, lifts, groceries, guide text). | change exercises, meals, text, links |
 | `app.js` | All the logic. Commented section by section. | change how something behaves |
+| `photos.js` | The Photos tab: progress photos behind a 4-digit PIN, saved on the device only. Loads after `app.js`. | change the lock rules, photo size or poses |
 | `sync.js` | Keeps your log the same on phone and laptop through a secret GitHub Gist. Loads after `app.js`. | change what syncs or how conflicts resolve |
 
 ## Run it on your computer
@@ -49,7 +50,7 @@ the same token. After that every change is merged through a secret Gist.
 ## Publish on GitHub Pages
 
 1. Open your FL-Tracker repo on GitHub, choose Add file, then Upload files.
-2. Drag in `index.html`, `style.css`, `data.js`, `app.js` and `sync.js` (and this
+2. Drag in `index.html`, `style.css`, `data.js`, `app.js`, `photos.js` and `sync.js` (and this
    README if you like). Keep the same names. Commit.
 3. Wait about a minute, then reload the site.
 
@@ -64,3 +65,11 @@ version, raise the number in `index.html`, for example `app.js?v=1` to
 - Keep a copy of the folder before big changes. An editor such as VS Code helps
   (it shows missing brackets and can format the code).
 - Idea list: rest timer, a notes box per exercise, sync between phone and laptop.
+
+## Photos and the PIN
+
+- The Photos tab asks you to set a 4-digit PIN the first time. After that it is locked every time you leave the tab, tap Lock now, or leave the page in the background for a minute.
+- Photos are saved inside this browser only (IndexedDB). They are not uploaded, not in the Gist sync and not in Export my log. Each phone or computer has its own photos.
+- Each photo is stamped with the date and time you added it. Use Save to device in the photo viewer to keep a copy, because clearing the browser's site data deletes them. On iPhone, adding the page to the Home Screen helps stop Safari clearing it.
+- The PIN is stored as a salted hash. It locks the screen but does not encrypt the files.
+- Forgot the PIN: use the link on the lock screen. It erases all photos and the PIN.

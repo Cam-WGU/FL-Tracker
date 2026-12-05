@@ -66,6 +66,8 @@ const Sync = (function () {
     for (const k in S.done || {}) o['done|' + k] = S.done[k];
     for (const k in S.lifts || {}) o['lifts|' + k] = S.lifts[k];
     for (const k in S.groc || {}) o['groc|' + k] = S.groc[k];
+    for (const k in S.sides || {}) o['sides|' + k] = S.sides[k];
+    for (const k in S.exnote || {}) o['exnote|' + k] = S.exnote[k];
     (S.weights || []).forEach(x => { o['weights|' + x.d] = +x.w; });
     return o;
   }
@@ -80,7 +82,7 @@ const Sync = (function () {
     } else if (sec === 'weights') {
       S.weights = (S.weights || []).filter(x => x.d !== k);
       if (val !== null) S.weights.push({ d: k, w: val });
-    } else if (sec === 'done' || sec === 'lifts' || sec === 'groc') {
+    } else if (sec === 'done' || sec === 'lifts' || sec === 'groc' || sec === 'sides' || sec === 'exnote') {
       S[sec] = S[sec] || {};
       if (val === null) delete S[sec][k]; else S[sec][k] = val;
     }
@@ -362,7 +364,7 @@ const Sync = (function () {
 
     kids.push(el('h3', null, 'Good to know'));
     kids.push(bullets([
-      'What syncs: finished sessions and their dates, lift weights and reps, ticked groceries, weigh-ins, the week type and the lift week. The selected program and session on the Lifts tab stay per device.',
+      'What syncs: finished sessions and their dates, lift weights and reps (including left and right arm reps), the Reps per arm choice, changed / skipped / substituted notes on exercises, ticked groceries, weigh-ins, the week type and the lift week. The selected program and session on the Lifts tab stay per device.',
       'If two devices change the same item: the newest edit wins. The first device you connect wins ties.',
       'Offline: changes stay on the device and upload next time it can reach GitHub. Sync runs when you open the page, return to it, and every couple of minutes while it is open.',
       'Privacy: the data is in a secret Gist. It is not listed or searchable, but anyone who has its link could read it. The token stays in this browser only and is never put in an exported log.',

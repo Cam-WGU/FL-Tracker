@@ -39,7 +39,7 @@ const START={date:'2026-12-03',w:165};
 const GOAL=155;
 const DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 const WT=[['five','5-day split'],['two','2-class'],['three','3-class']];
-const TABS=[['home','Today'],['week','Schedule'],['cal','Calendar'],['lifts','Lifts'],['meals','Meals'],['groc','Groceries'],['track','Tracking'],['guide','Guide'],['sync','Sync']];
+const TABS=[['home','Today'],['week','Schedule'],['cal','Calendar'],['lifts','Lifts'],['meals','Meals'],['groc','Groceries'],['track','Tracking'],['photos','Photos'],['guide','Guide'],['sync','Sync']];
 
 /* ---------- storage ----------
    S is the saved state. The line below sets safe defaults, the try block loads
@@ -51,10 +51,17 @@ const TABS=[['home','Today'],['week','Schedule'],['cal','Calendar'],['lifts','Li
      lifts   logged sets; 'r'+key holds an array of {w: weight, r: reps}
      groc    ticked grocery items, keyed 'storeIndex.itemIndex'
      weights weigh-ins as {d: 'YYYY-MM-DD', w: lb}
-     done    finished sessions (see the session completion log below) */
+     done    finished sessions (see the session completion log below)
+     sides   'Reps per arm' choice per exercise, keyed program|session|exerciseIndex
+     exnote  status of an exercise for one week, keyed like lifts (program|session|index|week):
+             {st: 'changed' | 'skipped' | 'sub', n: note text, sub: substitute name,
+              o: true when 'Other' was picked in the substitute drop-down}.
+             No entry means done as planned. */
 let S={wt:'five',wk:1,prog:{five:'five1',two:'two',three:'three'},sess:{},lifts:{},groc:{},weights:[]};
 try{const raw=localStorage.getItem('flp_streamlined_v1');if(raw)S=Object.assign(S,JSON.parse(raw))}catch(e){}
 S.done=S.done||{};
+S.sides=S.sides||{}; // per-exercise override of the 'Reps per arm' setting (see renderLifts)
+S.exnote=S.exnote||{}; // changed / skipped / substituted exercises (see renderLifts)
 // Write S to localStorage and tell sync.js about the change. Call this after every change to S.
 function save(){try{localStorage.setItem('flp_streamlined_v1',JSON.stringify(S))}catch(e){}
  if(typeof Sync!=='undefined')Sync.changed()} // Sync (sync.js) uploads the change if sync is on
@@ -248,8 +255,36 @@ function renderWeek(){
 // week, and read its saved sets (array of {w, r}).
 function lk(p,s,i,w){return p.id+'|'+s.name+'|'+i+'|'+w}
 function getSets(p,s,i,w){const a=S.lifts['r'+lk(p,s,i,w)];return Array.isArray(a)?a:[]}
+// Helpers for the exercise boxes on the Lifts tab.
+//  An exercise can have "parts" (a superset: Triceps + Biceps), each with its own
+//  weight and reps. It can also be "per arm" (data.js "side":true, or the
+//  "Reps per arm" tick box), which shows separate Reps L and Reps R boxes.
+//  Saved fields for one set:  w, r, rr  (weight, reps left, reps right).
+//  A second part uses  w2, r2, rr2 .  exParts returns [null] when there are no parts.
+function exParts(e){return e.parts&&e.parts.length?e.parts:[null]}
+function sfx(pi){return pi?String(pi+1):''}              // '' for the first part, '2' for the second
+function sideKey(p,s,i){return p.id+'|'+s.name+'|'+i}
+function isSide(p,s,i,e){const v=S.sides[sideKey(p,s,i)];return v===undefined?!!e.side:!!v}
+function setText(x,pi,side){                              // "40 x 10"  or  "20 x 12/11" (left/right)
+ const f=sfx(pi),w=x['w'+f],r=x['r'+f],rr=x['rr'+f];
+ if(!(w||r||(side&&rr)))return '';
+ return (w||'?')+' x '+(side?((r||'?')+'/'+(rr||'?')):(r||'?'));
+}
+// Exercise status helpers. S.exnote[lk(...)] = {st, n, sub}; absent = done as planned.
+const ST_LABEL={changed:'Changed',skipped:'Skipped',sub:'Substituted'};
+function subOptions(name){                               // drop-down choices for an exercise (data.js subGroups)
+ const g=(DATA.subGroups||[]).find(x=>new RegExp(x.match,'i').test(name));
+ return g?g.options.filter(o=>o.toLowerCase()!==name.toLowerCase()):[];
+}
+function getNote(p,s,i,w){return S.exnote[lk(p,s,i,w)]||null}
+function noteText(x){                                     // "Substituted with Machine press (shoulder pain)"
+ if(!x)return '';
+ const base=x.st==='sub'?'substituted'+(x.sub?' with '+x.sub:''):x.st==='skipped'?'skipped':'changed';
+ return base+(x.n?' ('+x.n+')':'');
+}
 // renderLifts: the Lifts tab. Pick a program, a week (1 to 4) and a session.
-// Each exercise gets a Weight and Reps box per set. Typing a weight fills the
+// Each exercise gets a Weight and Reps box per set (Reps L and Reps R when
+// per arm; one section per part for a superset). Typing a weight fills the
 // empty sets below it. Last week's numbers show as placeholders and in a
 // "Wk N:" line. Everything saves on change. Also holds Export/Import log.
 function renderLifts(){
@@ -261,35 +296,73 @@ function renderLifts(){
  kids.push(el('div',{class:'sr'},el('span',{class:'small mute'},'Week'),el('div',{class:'pill',style:'margin:0'},[1,2,3,4].map(w=>el('button',{class:S.wk===w?'on':'',onclick:()=>{S.wk=w;save();renderLifts()}},'Wk '+w)))));
  kids.push(el('div',{class:'pill'},p.sessions.map(x=>el('button',{class:x.name===s.name?'on':'',onclick:()=>{S.sess[p.id]=x.name;save();renderLifts()}},x.name))));
  const prog=el('div',{class:'prog'},el('i'));const pt=el('span',{class:'small mute'});
- function upd(){let tot=0,done=0;s.ex.forEach((e,i)=>{tot+=e.sets;const a=getSets(p,s,i,S.wk);for(let j=0;j<e.sets;j++){if(a[j]&&a[j].r!==''&&a[j].r!=null)done++}});prog.firstChild.style.width=(tot?done/tot*100:0)+'%';pt.textContent=done+' of '+tot+' sets logged this session'}
+ // upd: the "N of M sets logged" bar. A set counts once its reps box (left reps for per arm) is filled.
+ // Skipped exercises are left out of the total so the bar can still reach 100%.
+ function upd(){let tot=0,done=0;s.ex.forEach((e,i)=>{const nt=getNote(p,s,i,S.wk);if(nt&&nt.st==='skipped')return;const n=exParts(e).length;tot+=e.sets*n;const a=getSets(p,s,i,S.wk);for(let j=0;j<e.sets;j++)for(let pi=0;pi<n;pi++){const v=a[j]&&a[j]['r'+sfx(pi)];if(v!==''&&v!=null)done++}});prog.firstChild.style.width=(tot?done/tot*100:0)+'%';pt.textContent=done+' of '+tot+' sets logged this session'}
  const card=el('div',{class:'card'});
  card.append(el('div',{class:'row'},el('b',null,s.name+'  ('+s.sub+')'),pt),prog);
  s.ex.forEach((e,i)=>{
   const key='r'+lk(p,s,i,S.wk);
+  const parts=exParts(e),side=isSide(p,s,i,e);
   const prevArr=S.wk>1?getSets(p,s,i,S.wk-1):[];
   const legacyW=S.wk>1?S.lifts['w'+lk(p,s,i,S.wk-1)]:null;
   const cur=getSets(p,s,i,S.wk);
-  const prevTxt=prevArr.filter(x=>x&&(x.w||x.r)).map(x=>(x.w||'?')+' x '+(x.r||'?')).join(',  ');
-  const box=el('div',{class:'ex2'},el('div',{class:'exh'},el('div',{class:'nm'},e.name),el('div',{class:'rp'},e.sets+' sets x '+e.reps+' reps')));
+  // last week's numbers as one line, e.g. "Triceps: 40 x 10, 40 x 9 | Biceps: 25 x 12/11"
+  const prevTxt=parts.map((pn,pi)=>{const t=prevArr.map(x=>x?setText(x,pi,side):'').filter(Boolean).join(',  ');return t?(pn?pn+': ':'')+t:''}).filter(Boolean).join('   |   ');
+  const box=el('div',{class:'ex2'},el('div',{class:'exh'},el('div',{class:'nm'},e.name),el('div',{class:'rp'},e.sets+' sets x '+e.reps+' reps'+(parts.length>1?' of each':'')+(side?', each arm':''))));
+  box.append(el('label',{class:'chk small mute',style:'margin:2px 0'},el('input',{type:'checkbox',checked:side,onchange:ev=>{S.sides[sideKey(p,s,i)]=ev.target.checked;save();renderLifts()}}),' Reps per arm'));
   if(prevTxt)box.append(el('div',{class:'prev'},'Wk '+(S.wk-1)+':  '+prevTxt));
   else if(legacyW)box.append(el('div',{class:'prev'},'Wk '+(S.wk-1)+':  '+legacyW+' lb'));
-  box.append(el('div',{class:'setrow hd'},el('span',{class:'sl'}),el('span',{class:'w'},'Weight (lb)'),el('span',{class:'x'}),el('span',{class:'r'},'Reps')));
-  const ins=[];
-  const saveAll=()=>{S.lifts[key]=ins.map(o=>({w:o.w.value,r:o.r.value}));save();upd()};
-  for(let j=0;j<e.sets;j++){
-   const pv=prevArr[j]||{};const cv=cur[j]||{};
-   const w=el('input',{type:'number',class:'w',inputmode:'decimal',step:'any',placeholder:pv.w||(j===0&&legacyW)||'lb',value:cv.w??'','aria-label':e.name+' set '+(j+1)+' weight in pounds'});
-   const r=el('input',{type:'number',class:'r',inputmode:'numeric',step:'1',placeholder:pv.r||e.reps.split('-').pop(),value:cv.r??'','aria-label':e.name+' set '+(j+1)+' reps'});
-   ins.push({w,r});
-   w.addEventListener('change',()=>{if(w.value!==''){for(let k=j+1;k<ins.length;k++){if(ins[k].w.value==='')ins[k].w.value=w.value}}saveAll()});
-   r.addEventListener('change',saveAll);
-   box.append(el('div',{class:'setrow'},el('span',{class:'sl'},'Set '+(j+1)),w,el('span',{class:'x'},'x'),r));
+  const pn0=S.wk>1?getNote(p,s,i,S.wk-1):null;
+  if(pn0)box.append(el('div',{class:'prev'},'Wk '+(S.wk-1)+' was '+noteText(pn0)));
+  const ins=[];for(let j=0;j<e.sets;j++)ins.push([]);   // ins[set][part] = {w, r, rr} input boxes
+  // saveAll: write every box back into S.lifts[key] (one object per set), then update the bar.
+  const saveAll=()=>{S.lifts[key]=ins.map((row,j)=>{const o=Object.assign({},cur[j]);row.forEach((q,pi)=>{const f=sfx(pi);o['w'+f]=q.w.value;o['r'+f]=q.r.value;if(q.rr)o['rr'+f]=q.rr.value});return o});save();upd()};
+  parts.forEach((pn,pi)=>{
+   const f=sfx(pi);
+   if(pn)box.append(el('div',{class:'psub'},pn));
+   box.append(el('div',{class:'setrow hd'+(side?' side':'')},el('span',{class:'sl'}),el('span',{class:'w'},'Weight (lb)'),el('span',{class:'x'}),el('span',{class:'r'},side?'Reps L':'Reps'),side?el('span',{class:'r'},'Reps R'):null));
+   for(let j=0;j<e.sets;j++){
+    const pv=prevArr[j]||{};const cv=cur[j]||{};
+    const lab=(pn?pn+' ':'')+e.name+' set '+(j+1);
+    const defReps=e.reps.split('-').pop();
+    const w=el('input',{type:'number',class:'w',inputmode:'decimal',step:'any',placeholder:pv['w'+f]||(pi===0&&j===0&&legacyW)||'lb',value:cv['w'+f]??'','aria-label':lab+' weight in pounds'});
+    const r=el('input',{type:'number',class:'r',inputmode:'numeric',step:'1',placeholder:pv['r'+f]||defReps,value:cv['r'+f]??'','aria-label':lab+(side?' left arm reps':' reps')});
+    const rr=side?el('input',{type:'number',class:'r',inputmode:'numeric',step:'1',placeholder:pv['rr'+f]||defReps,value:cv['rr'+f]??'','aria-label':lab+' right arm reps'}):null;
+    ins[j][pi]={w,r,rr};
+    // typing a weight fills the empty weight boxes below it in the same section
+    w.addEventListener('change',()=>{if(w.value!==''){for(let k=j+1;k<ins.length;k++){const q=ins[k][pi];if(q&&q.w.value==='')q.w.value=w.value}}saveAll()});
+    r.addEventListener('change',saveAll);
+    if(rr)rr.addEventListener('change',saveAll);
+    box.append(el('div',{class:'setrow'+(side?' side':'')},el('span',{class:'sl'},'Set '+(j+1)),w,el('span',{class:'x'},'x'),r,rr));
+   }
+  });
+  // Status section: mark the exercise as changed, skipped or substituted, with a note.
+  const nk=lk(p,s,i,S.wk),nt=S.exnote[nk]||null;
+  const setNote=o=>{if(o)S.exnote[nk]=o;else delete S.exnote[nk];save()};
+  const stBox=el('div',{class:'exst'});
+  stBox.append(el('div',{class:'pill'},[['','As planned'],['changed','Changed'],['skipped','Skipped'],['sub','Substituted']].map(([v,l])=>
+   el('button',{class:(nt?nt.st:'')===v?'on':'',onclick:()=>{if(!v)setNote(null);else setNote({st:v,n:nt&&nt.n||'',sub:nt&&nt.sub||''});renderLifts()}},l))));
+  if(nt){
+   if(nt.st==='sub'){                                  // drop-down of substitutes, plus Other (type it in)
+    const opts=subOptions(e.name),isOther=!!nt.o||(!!nt.sub&&!opts.includes(nt.sub));
+    const sl=el('select',{class:'nt','aria-label':e.name+' substitute exercise',onchange:ev=>{const v=ev.target.value;
+      if(v==='__other'){nt.o=true;nt.sub=opts.includes(nt.sub)?'':nt.sub}else{delete nt.o;nt.sub=v}setNote(nt);renderLifts()}},
+     el('option',{value:''},'Choose what you used'),
+     opts.map(o=>el('option',{value:o},o)),
+     el('option',{value:'__other'},'Other (type it in)'));
+    sl.value=isOther?'__other':(opts.includes(nt.sub)?nt.sub:'');
+    stBox.append(sl);
+    if(isOther)stBox.append(el('input',{type:'text',class:'nt',placeholder:'Type the exercise you used','value':nt.sub||'','aria-label':e.name+' other substitute',onchange:ev=>{nt.sub=ev.target.value.trim();nt.o=true;setNote(nt)}}));
+   }
+   stBox.append(el('input',{type:'text',class:'nt',placeholder:nt.st==='skipped'?'Why skipped? (optional)':nt.st==='sub'?'Note (optional)':'What changed? e.g. 3 sets, lighter, machine busy','value':nt.n||'','aria-label':e.name+' note',onchange:ev=>{nt.n=ev.target.value.trim();setNote(nt)}}));
   }
+  box.append(stBox);
   card.append(box);
  });
  kids.push(card);upd();
  kids.push(el('p',{class:'small mute'},'Type the weight once and it fills the empty sets below it, so you only change the sets that differ. Last week\'s numbers show in the boxes until you enter new ones.'));
- kids.push(el('div',{class:'sr'},el('button',{class:'btn small',onclick:()=>{if(confirm('Clear all weights and reps for '+s.name+', week '+S.wk+'?')){s.ex.forEach((_,i)=>delete S.lifts['r'+lk(p,s,i,S.wk)]);save();renderLifts()}}},'Clear this session'),
+ kids.push(el('div',{class:'sr'},el('button',{class:'btn small',onclick:()=>{if(confirm('Clear all weights, reps and status notes for '+s.name+', week '+S.wk+'?')){s.ex.forEach((_,i)=>{delete S.lifts['r'+lk(p,s,i,S.wk)];delete S.exnote[lk(p,s,i,S.wk)]});save();renderLifts()}}},'Clear this session'),
   el('button',{class:'btn small',onclick:exportLog},'Export my log'),
   el('label',{class:'btn small'},'Import log',el('input',{type:'file',accept:'application/json',style:'display:none',onchange:importLog}))));
  kids.push(el('p',{class:'small mute'},'Logs save in this browser only. Export to move them to another device.'));
