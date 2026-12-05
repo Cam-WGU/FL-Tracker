@@ -1,0 +1,537 @@
+/* app.js
+   ==========================================================================
+   App logic for the Fat Loss Plan tracker. Plan content (meals, schedules,
+   lifts, groceries, guide text) lives in data.js. Styling lives in style.css.
+
+   HOW THE APP WORKS
+   - One state object, S, holds everything you log (week type, lift weights,
+     checked groceries, weigh-ins, finished sessions). save() writes S to the
+     browser's localStorage. Never rename the key 'flp_streamlined_v1' or
+     existing logs will look empty.
+   - Each tab has one render function (renderHome, renderWeek, renderLifts,
+     renderMeals, renderGroc, renderTrack, renderGuide, renderCal). A render
+     function builds the whole tab from DATA and S, then swaps it into the
+     matching <section id="tab-..."> in index.html.
+   - To change something on screen: update S, call save(), then call the
+     render function(s) for the tabs that show it.
+   - Pages are switched by the URL hash (#home, #week, #cal, ...). The list of
+     tabs is TABS below. To add a tab: add it to TABS, add a <section
+     id="tab-NAME"> in index.html, write a renderNAME function, and call it
+     from renderAll() at the bottom.
+
+   SECTIONS (search for the banner comments)
+     constants, storage, helpers, shell, schedule/session helpers, HOME,
+     session completion log, SCHEDULE, LIFTS, MEALS, GROCERIES, TRACKING,
+     GUIDE, CALENDAR, boot
+   Syncing between devices is in sync.js (it needs this file loaded first).
+   ========================================================================== */
+/* ---------- constants: edit these when your numbers change ----------
+   TARGET = daily calories and macros (protein, fat, carbs in grams); shown on
+            Today and used by the meal builder bars.
+   START  = your starting weight and its date (the DEXA day). The weight chart
+            and "to goal" numbers begin from it.
+   GOAL   = goal weight in lb.
+   DAYS   = day names; index 0 is Sunday (matches JavaScript's getDay()).
+   WT     = week types: [key, button label]. The keys match data.js schedules.
+   TABS   = tab list: [hash name, label]. Order here is the order on screen. */
+const TARGET={kcal:1617,p:163,f:41,c:148};
+const START={date:'2026-12-03',w:165};
+const GOAL=155;
+const DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const WT=[['five','5-day split'],['two','2-class'],['three','3-class']];
+const TABS=[['home','Today'],['week','Schedule'],['cal','Calendar'],['lifts','Lifts'],['meals','Meals'],['groc','Groceries'],['track','Tracking'],['guide','Guide'],['sync','Sync']];
+
+/* ---------- storage ----------
+   S is the saved state. The line below sets safe defaults, the try block loads
+   anything saved earlier over the top of them. Fields:
+     wt      week type in use: 'five', 'two' or 'three'
+     wk      lift week shown on the Lifts tab (1 to 4)
+     prog    chosen program per week type (e.g. five1 or five2)
+     sess    chosen session per program (e.g. Push)
+     lifts   logged sets; 'r'+key holds an array of {w: weight, r: reps}
+     groc    ticked grocery items, keyed 'storeIndex.itemIndex'
+     weights weigh-ins as {d: 'YYYY-MM-DD', w: lb}
+     done    finished sessions (see the session completion log below) */
+let S={wt:'five',wk:1,prog:{five:'five1',two:'two',three:'three'},sess:{},lifts:{},groc:{},weights:[]};
+try{const raw=localStorage.getItem('flp_streamlined_v1');if(raw)S=Object.assign(S,JSON.parse(raw))}catch(e){}
+S.done=S.done||{};
+// Write S to localStorage and tell sync.js about the change. Call this after every change to S.
+function save(){try{localStorage.setItem('flp_streamlined_v1',JSON.stringify(S))}catch(e){}
+ if(typeof Sync!=='undefined')Sync.changed()} // Sync (sync.js) uploads the change if sync is on
+
+/* ---------- helpers ---------- */
+// el(tag, props, ...children): small DOM builder used everywhere.
+// props: class, onclick-style handlers (any key starting with "on"), or plain
+// attributes. Children can be strings, nodes or arrays. Example:
+//   el('button',{class:'btn',onclick:()=>alert('hi')},'Click me')
+function el(tag,props,...kids){const e=document.createElement(tag);if(props)for(const k in props){const v=props[k];if(k==='class')e.className=v;else if(k.startsWith('on'))e.addEventListener(k.slice(2),v);else if(v===true)e.setAttribute(k,'');else if(v!==false&&v!=null)e.setAttribute(k,v)}for(const kid of kids.flat(Infinity)){if(kid==null||kid===false)continue;e.append(kid.nodeType?kid:document.createTextNode(String(kid)))}return e}
+// Turns text containing [[label|url]] into text plus real links. Used for the grocery links.
+function rich(t){const f=document.createDocumentFragment();const re=/\[\[(.*?)\|(.*?)\]\]/g;let i=0,m;while((m=re.exec(t))){if(m.index>i)f.append(t.slice(i,m.index));f.append(el('a',{href:m[2],target:'_blank',rel:'noopener'},m[1]));i=re.lastIndex}if(i<t.length)f.append(t.slice(i));return f}
+// Bolds a short lead-in ("Best for muscle:") at the start of a bullet.
+function lead(t){const m=t.match(/^(.{3,45}?:)\s/)||t.match(/^(.{3,75}?\.)\s/);return m?[el('b',null,m[1]+' '),t.slice(m[1].length+1)]:[t]}
+// Builds a bulleted list from an array of strings.
+function bullets(a){return el('ul',{class:'b'},a.map(t=>el('li',null,lead(t))))}
+// table(headings, rows): builds a table. opts.rowProps(row,i) can add a class or click handler per row.
+function table(head,rows,opts={}){const tb=el('table',null,el('thead',null,el('tr',null,head.map(h=>el('th',null,h)))),el('tbody',null,rows.map((r,i)=>{const tr=el('tr',opts.rowProps?opts.rowProps(r,i):null,r.map(c=>el('td',null,rich(String(c)))));return tr})));return el('div',{class:'tw'},tb)}
+// Shortcut for document.getElementById.
+const $=id=>document.getElementById(id);
+// fmt: round and add thousands commas (1617 -> "1,617").
+const fmt=n=>Math.round(n).toLocaleString();
+// todayStr: today as YYYY-MM-DD in local time. All dates in S use this format.
+const todayStr=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+// dayAbbr: today as "Sun".."Sat".
+const dayAbbr=()=>DAYS[new Date().getDay()];
+// allMeals / mealById: flatten the meal library and look a meal up by id such as "B3".
+const allMeals=()=>Object.values(DATA.meals).flat();
+const mealById=id=>allMeals().find(m=>m.id===id);
+// go: switch tab by setting the URL hash (showTab does the rest).
+function go(tab){location.hash=tab}
+
+/* ---------- shell ---------- */
+// showTab: draws the tab buttons and shows only the section that matches the
+// URL hash. Unknown or empty hashes fall back to Today (#home).
+function showTab(){
+ const cur=TABS.some(t=>t[0]===(location.hash||'').slice(1))?location.hash.slice(1):'home';
+ $('tabs').replaceChildren(...TABS.map(([k,n])=>el('button',{class:cur===k?'on':'',onclick:()=>go(k)},n)));
+ TABS.forEach(([k])=>$('tab-'+k).classList.toggle('on',cur===k));
+ window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',showTab);
+
+/* ---------- schedule/session helpers ---------- */
+// sched: the schedule for the selected week type (rows of [day, session, notes]).
+// progsFor / curProg / curSess: the lift program and session currently selected on the Lifts tab.
+// matchSession: matches a schedule row such as "Push" to a lift session so Today can offer "Open Push lifts".
+// todayRow / weekRow: today's schedule row, and a day's row in the meal week table.
+const sched=()=>DATA.schedules[S.wt];
+const progsFor=wt=>DATA.programs.filter(p=>p.group===wt);
+const curProg=()=>{const l=progsFor(S.wt);return l.find(p=>p.id===S.prog[S.wt])||l[0]};
+function curSess(){const p=curProg();const n=S.sess[p.id];return p.sessions.find(s=>s.name===n)||p.sessions[0]}
+function matchSession(text){const p=curProg();let best=null;p.sessions.forEach(s=>{if(text.toLowerCase().startsWith(s.name.toLowerCase())&&(!best||s.name.length>best.name.length))best=s});return best}
+function todayRow(){return sched().rows.find(r=>r[0].startsWith(dayAbbr()))}
+function weekRow(day){return DATA.week.find(r=>r[0]===day)}
+
+/* ---------- HOME ---------- */
+// renderHome: the Today tab. Shows today's training (with a "Mark done today"
+// box), today's meals and totals, target and progress stats, then the plan
+// snapshot and how to choose a week type.
+function renderHome(){
+ const c=$('tab-home');const row=todayRow();const wr=weekRow(dayAbbr());
+ const d=new Date();const lw=latestWeight();
+ const kids=[];
+ kids.push(el('h2',null,'Today: '+d.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})));
+ const sess=row?matchSession(row[1]):null;
+ const ti=row?sched().rows.indexOf(row):-1;const tkey=(ti>=0&&trackable(row))?dkey(weekStart(0),ti):null;
+ const classDay=row&&/class/i.test(row[1]+' '+row[2])&&!sess;
+ kids.push(el('div',{class:'grid'},
+  el('div',{class:'card'},el('h3',{style:'margin-top:0'},'Training'),
+    row?[el('p',null,el('b',null,row[1]),' ',el('span',{class:'tag'},row[0])),el('p',{class:'small mute'},rich(row[2]))]:el('p',null,'No session found.'),
+    sess?el('button',{class:'btn primary',onclick:()=>{const p=curProg();S.sess[p.id]=sess.name;save();renderLifts();go('lifts')}},'Open '+sess.name+' lifts'):null,
+    tkey?el('label',{class:'chk',style:'display:block;margin:10px 0'},el('input',{type:'checkbox',checked:!!S.done[tkey],onchange:ev=>{if(ev.target.checked)S.done[tkey]={d:todayStr()};else delete S.done[tkey];save();renderHome();renderWeek()}}),S.done[tkey]&&S.done[tkey].d!==todayStr()?' Done (on '+nice(parseD(S.done[tkey].d))+')':' Mark done today'):null,
+    classDay?el('p',{class:'small'},'Snack (S1 or S2) 1 to 2 hours before class: about 11:30am for a 1pm class, 2:30 to 3:30pm for a 5pm class.'):null),
+  el('div',{class:'card'},el('h3',{style:'margin-top:0'},'Meals today'),
+    wr?mealList(wr):el('p',null,'No meal row found.'),
+    el('button',{class:'btn',onclick:()=>{BLD.day=dayAbbr();BLD.sel=selFromDay(BLD.day);MEALTAB='builder';renderMeals();go('meals')}},'Open in meal builder'))));
+ kids.push(el('div',{class:'grid',style:'margin-top:12px'},
+  stat(TARGET.kcal.toLocaleString(),'kcal a day'),stat(TARGET.p+' g','protein'),stat(TARGET.f+' g','fat (the tight one)'),stat(TARGET.c+' g','carbs'),
+  stat(weekProg(),'sessions done this week'),stat(lw?lw.w.toFixed(1)+' lb':START.w+' lb',lw?'latest weigh-in ('+lw.d+')':'DEXA baseline, 3 Dec'),
+  stat(((lw?lw.w:START.w)-GOAL).toFixed(1)+' lb','to the '+GOAL+' lb goal')));
+ kids.push(el('h2',null,'Snapshot'));
+ kids.push(table(['Item','Plan'],DATA.snapshot));
+ kids.push(el('h2',null,'How to choose a week type'));
+ kids.push(table(DATA.options[0],DATA.options.slice(1),{rowProps:(r)=>({class:r[0].toLowerCase().startsWith(S.wt==='five'?'5-day':S.wt==='two'?'2-class':'3-class')?'today':''})}));
+ kids.push(el('p',{class:'small mute'},DATA.optNote));
+ kids.push(bullets(DATA.howto));
+ c.replaceChildren(...kids);
+}
+// stat: one big-number card ("1,617 kcal a day"). Used on Today, Calendar and Tracking.
+function stat(v,l){return el('div',{class:'stat'},el('div',{class:'v'},v),el('div',{class:'l'},l))}
+// mealList: the four meals for a day with their macro totals (Today tab).
+function mealList(wr){
+ const ids=[wr[1],wr[2],wr[3],wr[4].split(' ')[0]];
+ const labels=['Breakfast','Lunch','Snack','Dinner'];
+ let k=0,p=0,f=0,cc=0;
+ const items=ids.map((id,i)=>{const m=mealById(id);if(!m)return null;k+=m.kcal;p+=m.p;f+=m.f;cc+=m.c;return el('div',{style:'margin:6px 0'},el('span',{class:'badge'},id),el('b',null,m.name),el('div',{class:'small mute'},labels[i]+': '+m.kcal+' kcal, '+m.p+'/'+m.f+'/'+m.c))});
+ return [items,el('p',{class:'small'},el('b',null,'Total: '),fmt(k)+' kcal, '+p+' P / '+f+' F / '+cc+' C')]
+}
+
+
+/* ---------- session completion log ----------
+   S.done records which sessions you finished. Each entry:
+     key   = weekStart|weekType|rowIndex   (built by dkey)
+     value = {d: 'YYYY-MM-DD'}             the day you actually did it
+   The key says which scheduled slot it was (so the schedule knows it is done);
+   the d value is the real date (so you can do Tuesday's session on Wednesday).
+   Date helpers: isoD (Date to YYYY-MM-DD), parseD (back to Date), addD (add days),
+   nice (Date to "Tue 8 Dec"). */
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const pad2=n=>String(n).padStart(2,'0');
+const isoD=d=>d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate());
+const parseD=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const nice=d=>DAYS[d.getDay()]+' '+d.getDate()+' '+MON[d.getMonth()];
+// WOFF: which week the Schedule tracker shows. 0 = this week, -1 = last week, 1 = next week.
+let WOFF=0;
+// weekStart: first day of the week WOFF weeks from now. The 5-day split starts Sunday; the other two start Monday.
+function weekStart(off){const t=new Date();t.setHours(0,0,0,0);const dow=t.getDay();const back=S.wt==='five'?dow:(dow+6)%7;return addD(t,-back+off*7)}
+// isRest / trackable: rest rows are not counted; "Rest (or 1 class)" rows can still be ticked but do not count toward the total.
+const isRest=r=>/^rest/i.test(r[1]);
+const trackable=r=>!isRest(r)||/class/i.test(r[1]);
+const dkey=(ws,i)=>isoD(ws)+'|'+S.wt+'|'+i;
+// weekCount / weekProg: sessions done vs total counted sessions for a week ("3 of 5").
+function weekCount(off){const ws=weekStart(off);let tot=0,dn=0;sched().rows.forEach((r,i)=>{if(!isRest(r)){tot++;if(S.done[dkey(ws,i)])dn++}});return [dn,tot]}
+function weekProg(){const [d,t]=weekCount(0);return d+' of '+t}
+// trackerNodes: the weekly tracker at the top of the Schedule tab. One row per
+// day with a Done checkbox. Ticking it saves S.done[key]; a "Done on" date box
+// appears so you can record a different day, and a "Moved to" tag shows when it
+// differs from the scheduled day. A future day defaults to today; a past or
+// current day defaults to its own date.
+function trackerNodes(){
+ const ws=weekStart(WOFF),we=addD(ws,6),rows=sched().rows;const [dn,tot]=weekCount(WOFF);
+ const out=[];
+ out.push(el('div',{class:'row'},el('h3',{style:'margin:0'},WOFF===0?'This week':WOFF<0?Math.abs(WOFF)+(Math.abs(WOFF)===1?' week ago':' weeks ago'):'Next week'),el('span',{class:'small mute'},nice(ws)+' to '+nice(we))));
+ out.push(el('div',{class:'sr',style:'margin:6px 0'},
+  el('button',{class:'btn small',onclick:()=>{WOFF--;renderWeek()}},'Previous week'),
+  el('button',{class:'btn small',onclick:()=>{WOFF=0;renderWeek()}},'This week'),
+  el('button',{class:'btn small',onclick:()=>{WOFF++;renderWeek()}},'Next week'),
+  el('span',{class:'small mute'},dn+' of '+tot+' sessions done')));
+ out.push(el('div',{class:'prog'},el('i',{style:'width:'+(tot?dn/tot*100:0)+'%'})));
+ const card=el('div',{class:'card'});
+ rows.forEach((r,i)=>{
+  const date=addD(ws,i),k=dkey(ws,i),rec=S.done[k],isT=isoD(date)===todayStr();
+  const row=el('div',{class:'trow'+(isT?' now':'')+(rec?' ok':'')});
+  row.append(el('div',{class:'td'},el('b',null,nice(date)),el('div',{class:'small mute'},r[0].replace(/^\w+\s*/,''))),
+    el('div',{class:'tm'},el('b',null,r[1]),el('div',{class:'small mute'},r[2])));
+  if(trackable(r)){
+   const cb=el('input',{type:'checkbox',checked:!!rec,'aria-label':'Mark '+r[1]+' done',onchange:ev=>{if(ev.target.checked)S.done[k]={d:isoD(date)>todayStr()?todayStr():isoD(date)};else delete S.done[k];save();renderWeek();renderHome()}});
+   const ctl=el('div',{class:'tc'},el('label',{class:'chk'},cb,isRest(r)?' Did the class':' Done'));
+   if(rec){
+    const di=el('input',{type:'date',value:rec.d,'aria-label':'Date performed',onchange:ev=>{if(ev.target.value){S.done[k]={d:ev.target.value};save();renderWeek();renderHome()}}});
+    ctl.append(el('div',{class:'small mute',style:'margin-top:4px'},'Done on',di));
+    if(rec.d!==isoD(date))ctl.append(el('span',{class:'tag'},'Moved to '+nice(parseD(rec.d))));
+   }
+   row.append(ctl);
+  }
+  card.append(row);
+ });
+ out.push(card);
+ out.push(el('p',{class:'small mute'},'Did a session on a different day? Tick it and change the "Done on" date to the day you actually did it. Optional classes do not count toward the total.'));
+ return out;
+}
+
+/* ---------- SCHEDULE ---------- */
+// renderWeek: the Schedule tab = weekly tracker, then all three week-type
+// tables, the rules, and the 5-day split guide. (At the bottom of this file it
+// is wrapped so the Calendar redraws whenever the Schedule changes.)
+function renderWeek(){
+ const c=$('tab-week');const kids=[];
+ kids.push(el('h2',null,'Weekly schedule'));
+ kids.push(...trackerNodes());
+ kids.push(el('h2',null,'All schedules'));
+ kids.push(el('p',null,DATA.scheduleIntro));
+ const order=['five','two','three'];
+ order.forEach(k=>{
+  const s=DATA.schedules[k];const on=S.wt===k;
+  kids.push(el('h3',null,s.title,on?el('span',{class:'tag'},'selected'):el('button',{class:'btn small',style:'margin-left:10px',onclick:()=>{S.wt=k;save();renderAll()}},'Use this week')));
+  kids.push(table(['Day','Session','Notes'],s.rows,{rowProps:r=>({class:(on&&r[0].startsWith(dayAbbr()))?'today':''})}));
+ });
+ kids.push(el('h2',null,'Rules for every week type'));
+ kids.push(bullets(DATA.rules));
+ kids.push(el('h2',null,'The 5-day split: how to use it'));
+ kids.push(el('p',null,DATA.fiveIntro));
+ kids.push(bullets(DATA.fiveHow));
+ c.replaceChildren(...kids);
+}
+
+/* ---------- LIFTS ---------- */
+// lk / getSets: build the storage key for one exercise in one session in one
+// week, and read its saved sets (array of {w, r}).
+function lk(p,s,i,w){return p.id+'|'+s.name+'|'+i+'|'+w}
+function getSets(p,s,i,w){const a=S.lifts['r'+lk(p,s,i,w)];return Array.isArray(a)?a:[]}
+// renderLifts: the Lifts tab. Pick a program, a week (1 to 4) and a session.
+// Each exercise gets a Weight and Reps box per set. Typing a weight fills the
+// empty sets below it. Last week's numbers show as placeholders and in a
+// "Wk N:" line. Everything saves on change. Also holds Export/Import log.
+function renderLifts(){
+ const c=$('tab-lifts');const kids=[];const progs=progsFor(S.wt);const p=curProg();const s=curSess();
+ kids.push(el('h2',null,'Lifts'));
+ if(progs.length>1)kids.push(el('div',{class:'pill'},progs.map(q=>el('button',{class:q.id===p.id?'on':'',title:q.note,onclick:()=>{S.prog[S.wt]=q.id;save();renderLifts()}},q.name))));
+ else kids.push(el('p',null,el('b',null,p.name),' ',el('span',{class:'mute small'},p.note)));
+ kids.push(el('p',{class:'small mute'},p.id==='five2'?DATA.v2Intro:p.note));
+ kids.push(el('div',{class:'sr'},el('span',{class:'small mute'},'Week'),el('div',{class:'pill',style:'margin:0'},[1,2,3,4].map(w=>el('button',{class:S.wk===w?'on':'',onclick:()=>{S.wk=w;save();renderLifts()}},'Wk '+w)))));
+ kids.push(el('div',{class:'pill'},p.sessions.map(x=>el('button',{class:x.name===s.name?'on':'',onclick:()=>{S.sess[p.id]=x.name;save();renderLifts()}},x.name))));
+ const prog=el('div',{class:'prog'},el('i'));const pt=el('span',{class:'small mute'});
+ function upd(){let tot=0,done=0;s.ex.forEach((e,i)=>{tot+=e.sets;const a=getSets(p,s,i,S.wk);for(let j=0;j<e.sets;j++){if(a[j]&&a[j].r!==''&&a[j].r!=null)done++}});prog.firstChild.style.width=(tot?done/tot*100:0)+'%';pt.textContent=done+' of '+tot+' sets logged this session'}
+ const card=el('div',{class:'card'});
+ card.append(el('div',{class:'row'},el('b',null,s.name+'  ('+s.sub+')'),pt),prog);
+ s.ex.forEach((e,i)=>{
+  const key='r'+lk(p,s,i,S.wk);
+  const prevArr=S.wk>1?getSets(p,s,i,S.wk-1):[];
+  const legacyW=S.wk>1?S.lifts['w'+lk(p,s,i,S.wk-1)]:null;
+  const cur=getSets(p,s,i,S.wk);
+  const prevTxt=prevArr.filter(x=>x&&(x.w||x.r)).map(x=>(x.w||'?')+' x '+(x.r||'?')).join(',  ');
+  const box=el('div',{class:'ex2'},el('div',{class:'exh'},el('div',{class:'nm'},e.name),el('div',{class:'rp'},e.sets+' sets x '+e.reps+' reps')));
+  if(prevTxt)box.append(el('div',{class:'prev'},'Wk '+(S.wk-1)+':  '+prevTxt));
+  else if(legacyW)box.append(el('div',{class:'prev'},'Wk '+(S.wk-1)+':  '+legacyW+' lb'));
+  box.append(el('div',{class:'setrow hd'},el('span',{class:'sl'}),el('span',{class:'w'},'Weight (lb)'),el('span',{class:'x'}),el('span',{class:'r'},'Reps')));
+  const ins=[];
+  const saveAll=()=>{S.lifts[key]=ins.map(o=>({w:o.w.value,r:o.r.value}));save();upd()};
+  for(let j=0;j<e.sets;j++){
+   const pv=prevArr[j]||{};const cv=cur[j]||{};
+   const w=el('input',{type:'number',class:'w',inputmode:'decimal',step:'any',placeholder:pv.w||(j===0&&legacyW)||'lb',value:cv.w??'','aria-label':e.name+' set '+(j+1)+' weight in pounds'});
+   const r=el('input',{type:'number',class:'r',inputmode:'numeric',step:'1',placeholder:pv.r||e.reps.split('-').pop(),value:cv.r??'','aria-label':e.name+' set '+(j+1)+' reps'});
+   ins.push({w,r});
+   w.addEventListener('change',()=>{if(w.value!==''){for(let k=j+1;k<ins.length;k++){if(ins[k].w.value==='')ins[k].w.value=w.value}}saveAll()});
+   r.addEventListener('change',saveAll);
+   box.append(el('div',{class:'setrow'},el('span',{class:'sl'},'Set '+(j+1)),w,el('span',{class:'x'},'x'),r));
+  }
+  card.append(box);
+ });
+ kids.push(card);upd();
+ kids.push(el('p',{class:'small mute'},'Type the weight once and it fills the empty sets below it, so you only change the sets that differ. Last week\'s numbers show in the boxes until you enter new ones.'));
+ kids.push(el('div',{class:'sr'},el('button',{class:'btn small',onclick:()=>{if(confirm('Clear all weights and reps for '+s.name+', week '+S.wk+'?')){s.ex.forEach((_,i)=>delete S.lifts['r'+lk(p,s,i,S.wk)]);save();renderLifts()}}},'Clear this session'),
+  el('button',{class:'btn small',onclick:exportLog},'Export my log'),
+  el('label',{class:'btn small'},'Import log',el('input',{type:'file',accept:'application/json',style:'display:none',onchange:importLog}))));
+ kids.push(el('p',{class:'small mute'},'Logs save in this browser only. Export to move them to another device.'));
+ kids.push(el('div',{class:'callout'},el('b',null,'Rules. '),'Stop each exercise 1 to 3 reps short of failure. The last set of isolation lifts can go to failure. Warm up with 1 to 2 lighter sets on the first lift, and keep the order as written.'));
+ kids.push(el('h3',null,'Progression and recovery'));
+ kids.push(bullets(DATA.progression));
+ c.replaceChildren(...kids);
+}
+// exportLog / importLog: download all of S as a .json file, or load one back in.
+// This is how you move your log between phone and laptop.
+function exportLog(){const b=new Blob([JSON.stringify(S,null,1)],{type:'application/json'});const a=el('a',{href:URL.createObjectURL(b),download:'fat-loss-log-'+todayStr()+'.json'});document.body.append(a);a.click();a.remove()}
+function importLog(ev){const f=ev.target.files[0];if(!f)return;f.text().then(t=>{try{const o=JSON.parse(t);if(!o||typeof o!=='object')throw 0;S=Object.assign(S,o);save();renderAll();alert('Log imported.')}catch(e){alert('That file is not a valid log.')}})}
+
+/* ---------- MEALS ----------
+   MEALTAB = which sub-tab is open; LIBCAT = library filter (All/B/L/S/D).
+   BLD     = the day builder's current picks: BLD.sel holds one meal id per slot
+             (B breakfast, L lunch, S snack, D dinner). */
+let MEALTAB='library';
+const BLD={day:null,sel:{B:'B2',L:'L1',S:'S1',D:'D1'}};
+// selFromDay: load a day from the meal week table into builder picks.
+function selFromDay(day){const r=weekRow(day);return r?{B:r[1],L:r[2],S:r[3],D:r[4].split(' ')[0]}:{B:'',L:'',S:'',D:''}}
+BLD.day=dayAbbr();BLD.sel=selFromDay(BLD.day);
+let LIBCAT='All';
+// mealCard: one meal in the library (name, items, macros).
+function mealCard(m){return el('div',{class:'card meal'},el('div',{class:'top'},el('div',null,el('span',{class:'badge'},m.id),el('b',null,m.name)),el('span',{class:'mute small'},m.kcal+' kcal')),el('div',{class:'small'},m.items),el('div',{class:'chips'},el('span',{class:'chip'},'P '+m.p+' g'),el('span',{class:'chip'},'F '+m.f+' g'),el('span',{class:'chip'},'C '+m.c+' g')))}
+// renderMeals: the Meals tab with five sub-tabs: library, day builder, the
+// week table, prep and recipes, cooking rules.
+function renderMeals(){
+ const c=$('tab-meals');const kids=[];
+ kids.push(el('h2',null,'Meals'));
+ kids.push(el('p',{class:'small mute'},DATA.mealsIntro));
+ const tabs=[['library','Meal library'],['builder','Day builder'],['week','The week'],['prep','Prep and recipes'],['rules','Cooking rules']];
+ kids.push(el('div',{class:'pill'},tabs.map(([k,n])=>el('button',{class:MEALTAB===k?'on':'',onclick:()=>{MEALTAB=k;renderMeals()}},n))));
+ if(MEALTAB==='library'){
+  const cats=[['All','All'],['B','Breakfast'],['L','Lunch'],['S','Snack'],['D','Dinner']];
+  kids.push(el('div',{class:'pill'},cats.map(([k,n])=>el('button',{class:LIBCAT===k?'on':'',onclick:()=>{LIBCAT=k;renderMeals()}},n))));
+  cats.slice(1).forEach(([k,n])=>{if(LIBCAT!=='All'&&LIBCAT!==k)return;kids.push(el('h3',null,n));if(k==='B')kids.push(el('p',{class:'small mute'},DATA.mornings));kids.push(el('div',{class:'grid'},DATA.meals[k].map(mealCard)))});
+ }
+ if(MEALTAB==='builder')kids.push(builder());
+ if(MEALTAB==='week'){
+  kids.push(el('p',{class:'small mute'},'Click a day to load it into the builder.'));
+  kids.push(table(['Day','B','L','S','D','P/F/C','kcal'],DATA.week,{rowProps:r=>({class:'click'+(r[0]===dayAbbr()?' today':''),onclick:()=>{BLD.day=r[0];BLD.sel=selFromDay(r[0]);MEALTAB='builder';renderMeals()}})}));
+ }
+ if(MEALTAB==='prep'){
+  kids.push(el('h3',null,'Meal prep schedule'));kids.push(el('p',null,DATA.prepIntro));
+  kids.push(...DATA.prep.map(r=>el('details',null,el('summary',null,r[0]),el('p',null,r[1]),el('p',{class:'small mute'},'Storage: '+r[2]))));
+  kids.push(el('h3',null,'Make-ahead breakfast recipes (2 portions per batch)'));kids.push(el('p',{class:'small mute'},DATA.recipeIntro));
+  kids.push(...DATA.recipes.map(r=>el('details',null,el('summary',null,r[0]),el('p',null,r[1]),el('p',{class:'small mute'},'Keeps: '+r[2]))));
+  kids.push(el('p',{class:'small'},DATA.extraGroc));
+ }
+ if(MEALTAB==='rules')kids.push(bullets(DATA.mealRules));
+ c.replaceChildren(...kids);
+}
+// builder: the Day builder. Pick a meal per slot and it totals calories and
+// macros against TARGET, with green/amber/red bars. Thresholds are in the
+// if/else block: protein should be near or above target, fat should not exceed
+// it by much, calories and carbs should land within 5 to 10 percent.
+function builder(){
+ const wrap=el('div');
+ const sel=BLD.sel;
+ const names={B:'Breakfast',L:'Lunch',S:'Snack',D:'Dinner'};
+ wrap.append(el('div',{class:'pill'},DAYS.slice(1).concat('Sun').map(d=>el('button',{class:BLD.day===d?'on':'',onclick:()=>{BLD.day=d;BLD.sel=selFromDay(d);renderMeals()}},d))));
+ wrap.append(el('div',{class:'sr'},['B','L','S','D'].map(k=>el('label',null,names[k],el('select',{onchange:ev=>{sel[k]=ev.target.value;BLD.day=null;renderMeals()}},el('option',{value:''},'None'),DATA.meals[k].map(m=>el('option',{value:m.id,selected:sel[k]===m.id},m.id+'  '+m.name+' ('+m.kcal+')')))))));
+ let t={kcal:0,p:0,f:0,c:0};
+ ['B','L','S','D'].forEach(k=>{const m=mealById(sel[k]);if(m){t.kcal+=m.kcal;t.p+=m.p;t.f+=m.f;t.c+=m.c}});
+ const bars=[['Calories','kcal','kcal',.05],['Protein','p','g',null],['Fat','f','g',null],['Carbs','c','g',null]];
+ const card=el('div',{class:'card bar2'});
+ bars.forEach(([n,k,u])=>{
+  const tv=TARGET[k],v=t[k],pct=Math.min(v/tv*100,100);let cls='ok';
+  if(k==='p'){cls=v>=tv-5?'ok':v>=tv-15?'warn':'bad'}
+  else if(k==='f'){cls=v<=tv+6?'ok':v<=tv+10?'warn':'bad'}
+  else {cls=Math.abs(v-tv)/tv<=0.05?'ok':Math.abs(v-tv)/tv<=0.1?'warn':'bad'}
+  const diff=tv-v;
+  card.append(el('div',{class:'row'},el('b',null,n),el('span',null,fmt(v)+' / '+fmt(tv)+' '+u+'  ('+(diff>=0?fmt(diff)+' left':fmt(-diff)+' over')+')')),el('div',{class:'prog'},el('i',{class:cls,style:'width:'+pct+'%'})));
+ });
+ wrap.append(card);
+ if(sel.D&&['D2','D5'].includes(sel.D))wrap.append(el('div',{class:'callout warn'},'Ribeye and salmon each get one night. Do not add beef bacon on a day with either of them.'));
+ wrap.append(el('p',{class:'small mute'},'Totals add up the meal values above, so they can differ from the week table by 1 to 2 g because of rounding. Fat is the tight number.'));
+ return wrap;
+}
+
+/* ---------- GROCERIES ---------- */
+// renderGroc: the Groceries tab. Each item has a checkbox saved in S.groc, a
+// "packed" progress bar, Uncheck all, and Copy list (copyList, below).
+function renderGroc(){
+ const c=$('tab-groc');const kids=[];
+ let total=0,done=0;DATA.stores.forEach((s,si)=>s.items.forEach((_,ii)=>{total++;if(S.groc[si+'.'+ii])done++}));
+ const bar=el('div',{class:'prog'},el('i',{style:'width:'+(total?done/total*100:0)+'%'}));const txt=el('span',{class:'small mute'},done+' of '+total+' packed');
+ kids.push(el('h2',null,'Weekly grocery list'));
+ kids.push(el('p',null,DATA.grocIntro));
+ kids.push(el('div',{class:'row'},el('b',null,'Shopping progress'),txt),bar);
+ DATA.stores.forEach((s,si)=>{
+  kids.push(el('h3',null,s.name));
+  const card=el('div',{class:'card'});
+  s.items.forEach((t,ii)=>{
+   const key=si+'.'+ii;const row=el('label',{class:'gi'+(S.groc[key]?' done':'')});
+   const cb=el('input',{type:'checkbox',checked:!!S.groc[key],onchange:ev=>{if(ev.target.checked)S.groc[key]=1;else delete S.groc[key];row.classList.toggle('done',ev.target.checked);save();let d=0;DATA.stores.forEach((s2,a)=>s2.items.forEach((_,b)=>{if(S.groc[a+'.'+b])d++}));bar.firstChild.style.width=(d/total*100)+'%';txt.textContent=d+' of '+total+' packed'}});
+   row.append(cb,el('span',null,rich(t)));card.append(row);
+  });
+  kids.push(card);
+ });
+ kids.push(el('div',{class:'sr'},el('button',{class:'btn small',onclick:()=>{if(confirm('Uncheck everything?')){S.groc={};save();renderGroc()}}},'Uncheck all'),el('button',{class:'btn small',onclick:copyList},'Copy list as text')));
+ kids.push(el('p',{class:'small mute'},'Links open each store\'s search page, not an exact product. Pick the pack size that fits and check the label.'));
+ kids.push(el('p',{class:'small mute'},DATA.medical));
+ c.replaceChildren(...kids);
+}
+// copyList: copies the grocery list as text with [x] / [ ] marks to the clipboard.
+function copyList(){const lines=[];DATA.stores.forEach((s,si)=>{lines.push(s.name);s.items.forEach((t,ii)=>lines.push((S.groc[si+'.'+ii]?'[x] ':'[ ] ')+t.replace(/\[\[(.*?)\|.*?\]\]/g,'$1')));lines.push('')});navigator.clipboard.writeText(lines.join('\n')).then(()=>alert('List copied.'),()=>alert('Copy failed. Your browser blocked clipboard access.'))}
+
+/* ---------- TRACKING ---------- */
+// Weight helpers. entries = START plus your weigh-ins, sorted by date.
+// latestWeight = most recent weigh-in. dayNum = a date as a day count.
+// avgWindow = average of the weigh-ins in the last N days (the 7-day average).
+function entries(){const a=[{d:START.date,w:START.w,base:true}].concat(S.weights.map(x=>({d:x.d,w:+x.w})));a.sort((x,y)=>x.d<y.d?-1:1);return a}
+function latestWeight(){const a=S.weights.slice().sort((x,y)=>x.d<y.d?-1:1);return a.length?{d:a[a.length-1].d,w:+a[a.length-1].w}:null}
+const dayNum=s=>Math.round(Date.parse(s+'T00:00:00Z')/86400000);
+function avgWindow(a,endDay,days){const xs=a.filter(e=>{const n=dayNum(e.d);return n<=endDay&&n>endDay-days});return xs.length?xs.reduce((s,e)=>s+e.w,0)/xs.length:null}
+// renderTrack: the Tracking tab. Add a weigh-in, see the 7-day average and the
+// change vs the week before, then a verdict. The verdict thresholds are in the
+// if/else chain: 0.75 to 1.25 lb/week is on track, above 1.25 is too fast,
+// below 0.5 is too slow. Below the chart are the routine, "if this happens"
+// table and diet breaks from data.js.
+function renderTrack(){
+ const c=$('tab-track');const kids=[];const a=entries();
+ kids.push(el('h2',null,'Weight log'));
+ const dIn=el('input',{type:'date',value:todayStr()});const wIn=el('input',{type:'number',step:'0.1',inputmode:'decimal',class:'w',placeholder:'lb'});
+ kids.push(el('div',{class:'sr'},el('label',null,'Date',dIn),el('label',null,'Weight (lb)',wIn),el('button',{class:'btn primary',onclick:()=>{const v=parseFloat(wIn.value);if(!dIn.value||!(v>50&&v<500)){alert('Enter a date and a weight in lb.');return}S.weights=S.weights.filter(x=>x.d!==dIn.value);S.weights.push({d:dIn.value,w:v});save();renderTrack();renderHome()}},'Add weigh-in')));
+ const last=a[a.length-1];const end=dayNum(last.d);
+ const now=avgWindow(a,end,7),prev=avgWindow(a,end-7,7);
+ const rate=(now!=null&&prev!=null)?prev-now:null;
+ let verdict='Log a few weeks of weigh-ins to see your weekly rate.';let vcls='';
+ if(rate!=null){
+  if(rate>=0.75&&rate<=1.25){verdict='On track. Change nothing.';vcls=''}
+  else if(rate>1.25){verdict='Faster than 1.25 lb a week. If this holds for 2 weeks, accept MacroFactor\'s higher target or add 100 to 200 kcal from rice or fruit.';vcls='warn'}
+  else if(rate>=0.5){verdict='A little under 1 lb a week. Fine for now; act only if it stays under 0.5 for 3 weeks.';vcls=''}
+  else {verdict='Under 0.5 lb a week. If it holds for 3 weeks, check the log first (oil, weekends, bites), then steps, and accept MacroFactor\'s new target.';vcls='warn'}
+ }
+ kids.push(el('div',{class:'grid',style:'margin-top:12px'},
+  stat(now!=null&&S.weights.length?now.toFixed(1)+' lb':'n/a','7-day average'),
+  stat(rate!=null?(rate>=0?'-':'+')+Math.abs(rate).toFixed(2)+' lb':'n/a','change vs the week before'),
+  stat((last.w-GOAL).toFixed(1)+' lb','latest to goal ('+GOAL+' lb)')));
+ kids.push(el('div',{class:'callout '+vcls},verdict));
+ kids.push(chart(a));
+ const mine=S.weights.slice().sort((x,y)=>x.d<y.d?1:-1).slice(0,10);
+ if(mine.length)kids.push(el('details',null,el('summary',null,'Recent entries ('+mine.length+')'),mine.map(x=>el('div',{class:'gi'},el('span',null,x.d+':  '+(+x.w).toFixed(1)+' lb'),el('button',{class:'btn small',style:'margin-left:auto',onclick:()=>{S.weights=S.weights.filter(y=>y.d!==x.d);save();renderTrack();renderHome()}},'Delete')))));
+ kids.push(el('p',{class:'small mute'},'The chart starts at your DEXA-day weight (165 lb, 3 Dec). The weight log is separate from MacroFactor. Judge by the 7-day average, not single days.'));
+ kids.push(el('h2',null,'Weekly routine'));kids.push(bullets(DATA.routine));
+ kids.push(el('h2',null,'If this happens, do this'));kids.push(table(['Situation','What it means','What to do'],DATA.ifthis));
+ kids.push(el('h2',null,'Diet breaks'));kids.push(bullets(DATA.diet));
+ c.replaceChildren(...kids);
+}
+// chart: draws the weight chart as an SVG (dots = weigh-ins, line = 7-day
+// average, dashed line = goal). No chart library is used.
+function chart(a){
+ const W=640,H=250,pl=40,pr=12,pt=14,pb=26;
+ const x0=dayNum(a[0].d),x1=Math.max(dayNum(a[a.length-1].d),x0+14);
+ const ws=a.map(e=>e.w);const lo=Math.floor(Math.min(GOAL,...ws)-1),hi=Math.ceil(Math.max(...ws)+1);
+ const X=n=>pl+(n-x0)/(x1-x0)*(W-pl-pr),Y=v=>pt+(hi-v)/(hi-lo)*(H-pt-pb);
+ const NS='http://www.w3.org/2000/svg';const svg=document.createElementNS(NS,'svg');svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.style.width='100%';svg.style.background='var(--card)';svg.style.border='1px solid var(--line)';svg.style.borderRadius='12px';
+ const add=(t,at,txt)=>{const e=document.createElementNS(NS,t);for(const k in at)e.setAttribute(k,at[k]);if(txt!=null)e.textContent=txt;svg.append(e);return e};
+ const step=Math.max(1,Math.ceil((hi-lo)/5));
+ for(let v=lo;v<=hi;v+=step){add('line',{x1:pl,x2:W-pr,y1:Y(v),y2:Y(v),stroke:'var(--line)'});add('text',{x:pl-6,y:Y(v)+4,'text-anchor':'end'},v)}
+ add('line',{x1:pl,x2:W-pr,y1:Y(GOAL),y2:Y(GOAL),stroke:'var(--ok)','stroke-dasharray':'6 4','stroke-width':2});add('text',{x:W-pr-2,y:Y(GOAL)-5,'text-anchor':'end'},'Goal '+GOAL);
+ const avg=a.map(e=>({n:dayNum(e.d),v:avgWindow(a,dayNum(e.d),7)}));
+ add('polyline',{points:avg.map(p=>X(p.n)+','+Y(p.v)).join(' '),fill:'none',stroke:'var(--blue)','stroke-width':3});
+ a.forEach(e=>add('circle',{cx:X(dayNum(e.d)),cy:Y(e.w),r:3.5,fill:e.base?'var(--navy)':'var(--mute)',opacity:.85}));
+ const fd=n=>new Date(n*86400000).toISOString().slice(5,10);
+ add('text',{x:pl,y:H-8},fd(x0));add('text',{x:W-pr,y:H-8,'text-anchor':'end'},fd(x1));
+ add('text',{x:W/2,y:H-8,'text-anchor':'middle'},'Dots: weigh-ins. Line: 7-day average.');
+ return el('div',{style:'margin:12px 0'},svg);
+}
+
+/* ---------- GUIDE ---------- */
+// renderGuide: the Guide tab. Searchable equipment swaps, gym change notes, busy-day and eating-out help.
+function renderGuide(){
+ const c=$('tab-guide');const kids=[];
+ kids.push(el('h2',null,'Equipment swaps'));kids.push(el('p',null,DATA.swapIntro));
+ const list=el('div');
+ const q=el('input',{type:'search',placeholder:'Search an exercise, e.g. squat',style:'width:100%;max-width:360px;margin:6px 0',oninput:()=>draw()});
+ function draw(){const t=q.value.toLowerCase();const rows=DATA.swaps.filter(r=>!t||(r[0]+' '+r[1]).toLowerCase().includes(t));list.replaceChildren(rows.length?table(['If you do not have','Use'],rows):el('p',{class:'mute'},'No match.'))}
+ kids.push(q,list);draw();
+ kids.push(el('h2',null,'Changing gyms (EOS to Absolute Recomp)'));kids.push(bullets(DATA.gyms));
+ kids.push(el('h2',null,'Busy days and eating out'));kids.push(bullets(DATA.busy));
+ kids.push(table(['Situation','What to eat','Rough macros'],DATA.busyTable));
+ kids.push(el('p',{class:'small mute'},DATA.busyNote));
+ kids.push(el('p',{class:'small mute'},DATA.medical));
+ c.replaceChildren(...kids);
+}
+
+/* ---------- CALENDAR ----------
+   CM   = months from now being shown (0 = this month); CSEL = selected day. */
+const FULLMON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+let CM=0,CSEL=todayStr();
+// doneByDate: groups S.done by the date you actually did each session -> {date: [sessions]}.
+function doneByDate(){const m={};Object.keys(S.done).forEach(k=>{const rec=S.done[k];if(!rec||!rec.d)return;const p=k.split('|');const sc=DATA.schedules[p[1]];const r=sc&&sc.rows[+p[2]];const sd=r?isoD(addD(parseD(p[0]),+p[2])):null;(m[rec.d]=m[rec.d]||[]).push({k:k,name:r?r[1]:'Session',sd:sd})});return m}
+// renderCal: the Calendar tab. Month grid with a green day wherever a session
+// was done ("x2" if two). Tap a day to see its sessions, remove one, or add
+// one from that week's list of sessions not yet done.
+function renderCal(){
+ const c=$('tab-cal');if(!c)return;
+ const m=doneByDate();const now=new Date();const first=new Date(now.getFullYear(),now.getMonth()+CM,1);
+ const y=first.getFullYear(),mo=first.getMonth(),dim=new Date(y,mo+1,0).getDate(),lead=first.getDay();
+ const pre=y+'-'+pad2(mo+1)+'-';let sess=0,days=0;
+ for(let d=1;d<=dim;d++){const l=m[pre+pad2(d)];if(l){days++;sess+=l.length}}
+ const total=Object.keys(S.done).length;const kids=[el('h2',null,'Calendar')];
+ kids.push(el('div',{class:'calnav'},
+  el('button',{class:'btn small',onclick:()=>{CM--;renderCal()}},'Previous month'),
+  el('button',{class:'btn small',onclick:()=>{CM=0;CSEL=todayStr();renderCal()}},'This month'),
+  el('button',{class:'btn small',onclick:()=>{CM++;renderCal()}},'Next month'),
+  el('b',{style:'margin-left:6px'},FULLMON[mo]+' '+y)));
+ kids.push(el('div',{class:'grid',style:'margin-bottom:10px;grid-template-columns:repeat(3,minmax(0,1fr))'},stat(String(sess),'sessions this month'),stat(String(days),'days trained this month'),stat(String(total),'sessions logged in total')));
+ kids.push(el('div',{class:'calh'},DAYS.map(d=>el('div',null,d))));
+ const g=el('div',{class:'cal'});
+ for(let i=0;i<lead;i++)g.append(el('div',{class:'cd blank'}));
+ for(let d=1;d<=dim;d++){const ds=pre+pad2(d);const l=m[ds];
+  g.append(el('button',{class:'cd'+(l?' done':'')+(ds===todayStr()?' today':'')+(ds===CSEL?' sel':''),'aria-label':ds+(l?': '+l.length+' session'+(l.length>1?'s':'')+' done':''),onclick:()=>{CSEL=ds;renderCal()}},String(d),l&&l.length>1?el('span',{class:'n'},'x'+l.length):null))}
+ kids.push(g);
+ kids.push(el('p',{class:'small mute'},'Green means at least one session was done that day. Tap a day to see it, remove it or add one.'));
+ const sel=parseD(CSEL),list=m[CSEL]||[];
+ const card=el('div',{class:'card'},el('h3',{style:'margin-top:0'},nice(sel)+(CSEL===todayStr()?' (today)':'')));
+ if(!list.length)card.append(el('p',{class:'small mute'},'No session logged on this day.'));
+ list.forEach(x=>card.append(el('div',{class:'gi'},el('span',null,el('b',null,x.name),x.sd&&x.sd!==CSEL?el('span',{class:'tag'},'Scheduled for '+nice(parseD(x.sd))):null),el('button',{class:'btn small',style:'margin-left:auto',onclick:()=>{delete S.done[x.k];save();renderWeek();renderHome()}},'Remove'))));
+ if(CSEL<=todayStr()){
+  const dow=sel.getDay(),back=S.wt==='five'?dow:(dow+6)%7,ws=addD(sel,-back),opts=[];
+  sched().rows.forEach((r,i)=>{if(trackable(r)&&!S.done[dkey(ws,i)])opts.push([i,r[1]+' ('+nice(addD(ws,i))+')'])});
+  if(opts.length){const pick=el('select',null,opts.map(o=>el('option',{value:o[0]},o[1])));
+   card.append(el('div',{class:'sr',style:'margin-top:8px'},el('label',null,'Log a session on this day ',pick),el('button',{class:'btn primary',onclick:()=>{S.done[dkey(ws,+pick.value)]={d:CSEL};save();renderWeek();renderHome()}},'Add')))}
+ }
+ kids.push(card);c.replaceChildren(...kids);
+}
+// Wrap renderWeek so the Calendar redraws every time the Schedule is redrawn (both read S.done).
+const _renderWeek=renderWeek;renderWeek=function(){_renderWeek();renderCal()};
+
+/* ---------- boot ---------- */
+// renderAll: redraw every tab (used at start, on week type change, and after Import).
+// If you add a tab, call its render function here.
+function renderAll(){
+ $('wtSeg').replaceChildren(...WT.map(([k,n])=>el('button',{class:S.wt===k?'on':'',onclick:()=>{S.wt=k;save();renderAll()}},n)));
+ renderHome();renderWeek();renderLifts();renderMeals();renderGroc();renderTrack();renderGuide();
+}
+// Text in the header and footer. Edit these when you update the plan.
+$('sub').textContent='Prepared 5 Dec 2026: 165 lb, 23.2% body fat (DEXA, 3 Dec), goal 155 lb';
+$('foot').textContent='Built from Fat_Loss_Plan_Streamlined.docx (5 Dec 2026). Macros are estimates from standard food values; log what you actually eat. This is general guidance, not medical advice.';
+// Start the app: draw everything, then show the tab named in the URL.
+renderAll();showTab();

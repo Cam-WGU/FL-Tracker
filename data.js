@@ -1,0 +1,1277 @@
+/* data.js
+   ==========================================================================
+   All the plan content. Edit the text here without touching app.js.
+   If the page goes blank after an edit, open the browser console (F12) and
+   look for a red error: it is almost always a missing comma, quote or bracket.
+
+   WHERE THINGS ARE (top-level keys of DATA)
+     schedules   five / two / three: each has a title and rows of
+                 [day, session, notes]. The row ORDER is the day order, and
+                 the app relies on it (do not reorder rows).
+     programs    lift programs. Each has id, group (five/two/three), name,
+                 note and sessions: [{name, sub, ex:[{name, sets, reps}]}].
+                 Add or rename an exercise inside ex.
+     meals       B (breakfast), L (lunch), S (snack), D (dinner). Each meal has
+                 id, name, items (description), kcal, p (protein), f (fat),
+                 c (carbs). Ids such as "B3" are referenced by the week table.
+     week        the meal week table: [day, B, L, S, D, "P/F/C", "kcal"].
+     stores      grocery lists: [{name, items:[text]}]. Write a link as
+                 [[label|https://...]]; it becomes a clickable link.
+     swaps       equipment swaps: [exercise, alternative].
+     snapshot, options, howto, rules, progression, routine, ifthis, diet,
+     gyms, busy, busyTable, recipes, prep, mealRules ...
+                 text tables and bullet lists shown on the matching tab.
+     *Intro / *Note / medical   single paragraphs of text.
+
+   Changing a meal's numbers does not update the week table's totals; edit
+   both. Item order inside each list is the order shown on screen.
+   ========================================================================== */
+const DATA = {
+  "title": "Fat Loss Plan: Training and Meals",
+  "sub": "Prepared 5 Dec 2026   |   23 y/o male, 5'8\", 165 lb, 23.2% body fat (DEXA, 3 Dec)   |   Goal: 155 lb",
+  "snapshot": [
+    [
+      "Goal",
+      "155 lb, set by your DEXA targets: 128 lb lean mass (126.7 on 3 Dec) and 17.8% body fat (23.2%), which works out to about 155.7 lb. That is about 10.6 lb of fat lost while holding or adding a little lean mass. About 150 lb (15 to 16%) is an optional phase 2."
+    ],
+    ["Daily targets (MacroFactor)", "1,617 kcal  |  163 g protein  |  41 g fat  |  148 g carbs, same every day"],
+    ["Rate and timeline", "About 1 lb a week in MacroFactor: roughly 10 weeks (mid to late Feb 2027)."],
+    [
+      "Training",
+      "Default: the 5-day split (push, pull, lower, upper, lower). Backups: the 2-class week (4 upper/lower lifts, 2 classes) and the 3-class week (3 full-body lifts, 3 classes)."
+    ],
+    [
+      "Work schedule",
+      "Work Wed to Sun, 6:00am to 4:30pm. Off Mon and Tue. Combat classes run Mon to Fri at 5pm or 1pm. The 1pm class only works on off days (Mon, Tue); on work days only the 5pm class works."
+    ],
+    [
+      "Daily movement",
+      "8,000 to 10,000 steps. Check your work-day steps first, since your job may already cover this."
+    ],
+    [
+      "Check-ins",
+      "Waist and photos every 2 weeks. Body fat every 4 to 6 weeks with the same method each time. See Tracking and adjustments for what to do with the numbers."
+    ]
+  ],
+  "options": [
+    ["Week type", "Lifts", "Classes", "Rest days", "Use it when"],
+    [
+      "5-day split (default)",
+      "5",
+      "0 or 1",
+      "1 or 2",
+      "Your normal week. Highest volume, so keep sleep at 7 or more hours. Fits one easy technique class on Wednesday or Friday."
+    ],
+    [
+      "2-class",
+      "4",
+      "2",
+      "1",
+      "A good week when you want a hard class every week. Best balance of muscle protection and skills."
+    ],
+    ["3-class", "3", "3", "1", "Recovery is good and you want more mat or pad time."]
+  ],
+  "optNote": "Your fat loss rate comes from the MacroFactor deficit, not the week type. The week type mostly decides how much muscle you keep and how much recovery you can afford. Run the 5-day split for 3 to 4 weeks, and move to the 3-class week only if your lifts are holding or climbing and you sleep 7 or more hours.",
+  "howto": [
+    "Default: the 5-day split (5 lifts, one easy technique class on Wednesday or Friday, no hard sparring). Run it for the first 3 to 4 weeks.",
+    "Green light to move to the 3-class week (more mat time): main lifts holding or climbing, 7 or more hours of sleep, no lingering joint pain, hunger manageable.",
+    "Drop back a level: if your main lifts fall for 2 weeks in a row, sleep or hunger gets bad, or you pick up an injury, go from the 5-day split to the 2-class week (4 lifts, one hard class). The 2-class week is also the pick when you want a hard class every week.",
+    "Meals and calories: your meals and MacroFactor targets do not change between week types. MacroFactor adjusts your targets from your actual weight trend, so do not add class calories yourself."
+  ],
+  "scheduleIntro": "Pick one each week. Lifts on work days are timed after your shift (about 5pm). Classes run at 5pm or 1pm: the 1pm class only works on your off days (Mon, Tue). On work days only the 5pm class works, and your shift ends at 4:30pm, so leave straight from work. Meals follow the day of the week in every version (see The week in the Meals section).",
+  "schedules": {
+    "five": {
+      "title": "5-day split week (5 lifts, 1 optional easy class), the default",
+      "rows": [
+        ["Sun (work)", "Push", "After your shift, about 5pm. Chest, shoulders, triceps."],
+        ["Mon (off)", "Pull", "Midday or morning. Back, rear delts, biceps."],
+        ["Tue (off)", "Lower 1, quads", "Midday or morning."],
+        [
+          "Wed (work)",
+          "Rest, walk (or 1 class)",
+          "Optional: one technique class with pads or drilling and no hard sparring. 5pm class; leave straight from work (shift ends 4:30pm)."
+        ],
+        ["Thu (work)", "Upper", "After your shift."],
+        [
+          "Fri (work)",
+          "Rest, walk (or 1 class)",
+          "Full rest, or the optional technique class if you skipped Wednesday. 5pm class; leave straight from work."
+        ],
+        ["Sat (work)", "Lower 2, hinge and glutes", "After your shift. Four days after Lower 1."]
+      ]
+    },
+    "two": {
+      "title": "2-class week (4 lifts, 2 classes), backup",
+      "rows": [
+        [
+          "Mon (off)",
+          "Class 1, the hard one",
+          "Live sparring or rolling is fine. You are freshest after Sunday's rest. Take the 1pm or 5pm class."
+        ],
+        ["Tue (off)", "Upper A", "Midday or morning."],
+        ["Wed (work)", "Lower A", "After your shift, about 5pm."],
+        [
+          "Thu (work)",
+          "Class 2, technique",
+          "Pads, drilling or technique. Legs will be sore from Lower A, so keep it easy. 5pm class; leave straight from work (shift ends 4:30pm)."
+        ],
+        ["Fri (work)", "Upper B", "After your shift."],
+        ["Sat (work)", "Lower B", "After your shift."],
+        ["Sun (work)", "Rest, walk", "Full rest."]
+      ]
+    },
+    "three": {
+      "title": "3-class week (3 lifts, 3 classes), backup",
+      "rows": [
+        ["Mon (off)", "Class 1, the hard one", "Live sparring or rolling is fine. Take the 1pm or 5pm class."],
+        ["Tue (off)", "Lift A, upper emphasis", "Midday or morning."],
+        [
+          "Wed (work)",
+          "Class 2, technique",
+          "Pads, drilling or technique. No hard sparring. 5pm class; leave straight from work (shift ends 4:30pm)."
+        ],
+        ["Thu (work)", "Lift B, legs emphasis", "After your shift."],
+        [
+          "Fri (work)",
+          "Class 3, light technique",
+          "Keep it easy, since Lift C is the next day. 5pm class; leave straight from work (shift ends 4:30pm)."
+        ],
+        ["Sat (work)", "Lift C, hinge and upper", "After your shift."],
+        ["Sun (work)", "Rest, walk", "Full rest."]
+      ]
+    }
+  },
+  "rules": [
+    "Only one hard class a week (2-class and 3-class weeks). The other classes are technique, pads or drilling. The 5-day split fits one easy technique class on Wednesday or Friday, no hard sparring.",
+    "Eat your snack (S1 or S2) 1 to 2 hours before class. For a 1pm class (off days), have it about 11:30am. For a 5pm class, have it about 3:30pm on off days, or your usual 2:30pm snack at work on work days. Dinner after class, about 7 to 7:30pm. Pack your gym bag the night before, since you only have 30 minutes between clocking out and a 5pm class.",
+    "Injury comes first. Grappling carries more injury risk than striking. If you get hurt, protect your lifting and skip classes until you are cleared.",
+    "Warning signs: main lifts dropping for 2 or more weeks, poor sleep, constant hunger, or joint pain that does not clear up."
+  ],
+  "trainIntro": "Start each exercise 1 to 3 reps short of failure. The last set of isolation lifts can go to failure. Warm up with 1 to 2 lighter sets on the first lift. Use the blank columns to log the weight you used in each week. Exercises are ordered so that two lifts for the same muscle never come back to back; keep the order as written.",
+  "fiveIntro": "Your default week. Every muscle is trained twice a week, with more total sets than the 4-lift weeks. Each session is about 15 to 17 working sets, roughly 60 to 70 minutes. Same rules as the other lifts: stop 1 to 3 reps short of failure, warm up on the first lift, and log your weights in the Wk columns. Two versions of the lifts follow: version 1 is balanced, with isolation work, and version 2 is mostly compound lifts. The schedule is the same, so pick one.",
+  "fiveHow": [
+    "Best for muscle: this is the highest-volume option in the plan. It also costs the most recovery in a deficit, so keep sleep at 7 or more hours, and drop back to the 2-class week if your lifts stall or your joints hurt.",
+    "Classes: it fits one technique class on Wednesday or Friday at most. For two classes, use the 2-class week.",
+    "Missed a session: do not double up. Drop Upper first, since it overlaps with Push and Pull, and keep Push, Pull and both Lower days.",
+    "Drop back to the 2-class week if your main lifts fall for 2 weeks in a row, sleep or hunger gets bad, or something starts to hurt. Take an easy week (half the sets, same weights) every 6 to 8 weeks.",
+    "Meals and calories do not change. Use the same weekly meals and let MacroFactor adjust your targets."
+  ],
+  "v2Intro": "Same schedule as version 1. Push, Pull and Lower 1 are heavy (5 to 8 reps); Upper and Lower 2 use moderate reps to spare your joints. Sessions are 11 to 15 sets, and the few isolation lifts cover side delts, rear delts, hamstrings and calves. Use it when time is short or your joints need a break from high-volume accessories.",
+  "programs": [
+    {
+      "id": "five1",
+      "group": "five",
+      "name": "Version 1: balanced",
+      "note": "Compounds plus isolation. About 15 to 17 sets a session.",
+      "sessions": [
+        {
+          "name": "Push",
+          "sub": "chest, shoulders, triceps",
+          "ex": [
+            {
+              "name": "Bench press",
+              "sets": 3,
+              "reps": "6-8"
+            },
+            {
+              "name": "Seated dumbbell overhead press",
+              "sets": 3,
+              "reps": "8-10"
+            },
+            {
+              "name": "Incline dumbbell press",
+              "sets": 3,
+              "reps": "8-10"
+            },
+            {
+              "name": "Triceps pushdown",
+              "sets": 3,
+              "reps": "10-12"
+            },
+            {
+              "name": "Cable lateral raise",
+              "sets": 3,
+              "reps": "12-15"
+            },
+            {
+              "name": "Overhead cable triceps extension",
+              "sets": 2,
+              "reps": "10-12"
+            }
+          ]
+        },
+        {
+          "name": "Pull",
+          "sub": "back, rear delts, biceps",
+          "ex": [
+            {
+              "name": "Pull-up (assisted if needed)",
+              "sets": 3,
+              "reps": "6-10"
+            },
+            {
+              "name": "Barbell row or chest-supported row",
+              "sets": 3,
+              "reps": "6-8"
+            },
+            {
+              "name": "Curl",
+              "sets": 3,
+              "reps": "10-12"
+            },
+            {
+              "name": "Cable row",
+              "sets": 3,
+              "reps": "10-12"
+            },
+            {
+              "name": "Hammer curl",
+              "sets": 2,
+              "reps": "10-12"
+            },
+            {
+              "name": "Face pull or rear-delt fly",
+              "sets": 3,
+              "reps": "12-15"
+            }
+          ]
+        },
+        {
+          "name": "Lower 1",
+          "sub": "quads",
+          "ex": [
+            {
+              "name": "Squat (or hack squat or leg press)",
+              "sets": 3,
+              "reps": "5-8"
+            },
+            {
+              "name": "Romanian deadlift",
+              "sets": 3,
+              "reps": "8-10"
+            },
+            {
+              "name": "Walking lunge or leg press",
+              "sets": 2,
+              "reps": "10-12"
+            },
+            {
+              "name": "Leg curl",
+              "sets": 3,
+              "reps": "10-12"
+            },
+            {
+              "name": "Standing calf raise",
+              "sets": 3,
+              "reps": "10-15"
+            },
+            {
+              "name": "Cable crunch",
+              "sets": 3,
+              "reps": "10-15"
+            }
+          ]
+        },
+        {
+          "name": "Upper",
+          "sub": "chest, back, shoulders, arms",
+          "ex": [
+            {
+              "name": "Dips or machine chest press",
+              "sets": 3,
+              "reps": "8-12"
+            },
+            {
+              "name": "Lat pulldown",
+              "sets": 3,
+              "reps": "8-12"
+            },
+            {
+              "name": "Cable lateral raise",
+              "sets": 2,
+              "reps": "12-15"
+            },
+            {
+              "name": "Chest-supported row",
+              "sets": 3,
+              "reps": "10-12"
+            },
+            {
+              "name": "Triceps and biceps superset",
+              "sets": 2,
+              "reps": "10-12"
+            },
+            {
+              "name": "Face pull",
+              "sets": 2,
+              "reps": "12-15"
+            }
+          ]
+        },
+        {
+          "name": "Lower 2",
+          "sub": "hinge and glutes",
+          "ex": [
+            {
+              "name": "Trap bar deadlift or hack squat",
+              "sets": 3,
+              "reps": "5-8"
+            },
+            {
+              "name": "Bulgarian split squat or hip thrust",
+              "sets": 3,
+              "reps": "8-10"
+            },
+            {
+              "name": "Leg curl",
+              "sets": 2,
+              "reps": "10-12"
+            },
+            {
+              "name": "Leg extension",
+              "sets": 3,
+              "reps": "12-15"
+            },
+            {
+              "name": "Calf raise",
+              "sets": 3,
+              "reps": "12-15"
+            },
+            {
+              "name": "Hanging leg raise",
+              "sets": 3,
+              "reps": "10-15"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "five2",
+      "group": "five",
+      "name": "Version 2: mostly compound",
+      "note": "Heavier compounds, 11 to 15 sets a session. Use when time is short or joints need a break.",
+      "sessions": [
+        {
+          "name": "Push",
+          "sub": "heavy compounds",
+          "ex": [
+            {
+              "name": "Bench press",
+              "sets": 3,
+              "reps": "5-8"
+            },
+            {
+              "name": "Overhead press (barbell or dumbbell)",
+              "sets": 3,
+              "reps": "6-10"
+            },
+            {
+              "name": "Incline dumbbell press",
+              "sets": 3,
+              "reps": "8-10"
+            },
+            {
+              "name": "Lateral raise",
+              "sets": 2,
+              "reps": "12-15"
+            },
+            {
+              "name": "Dips (assisted if needed)",
+              "sets": 2,
+              "reps": "8-12"
+            }
+          ]
+        },
+        {
+          "name": "Pull",
+          "sub": "heavy compounds",
+          "ex": [
+            {
+              "name": "Pull-up or chin-up (weighted or assisted)",
+              "sets": 3,
+              "reps": "5-8"
+            },
+            {
+              "name": "Barbell row",
+              "sets": 3,
+              "reps": "6-8"
+            },
+            {
+              "name": "Face pull",
+              "sets": 2,
+              "reps": "12-15"
+            },
+            {
+              "name": "Chest-supported or cable row",
+              "sets": 3,
+              "reps": "8-12"
+            }
+          ]
+        },
+        {
+          "name": "Lower 1",
+          "sub": "squat focus",
+          "ex": [
+            {
+              "name": "Squat",
+              "sets": 3,
+              "reps": "5-8"
+            },
+            {
+              "name": "Romanian deadlift",
+              "sets": 3,
+              "reps": "6-10"
+            },
+            {
+              "name": "Walking lunge or leg press",
+              "sets": 2,
+              "reps": "10-12"
+            },
+            {
+              "name": "Calf raise",
+              "sets": 3,
+              "reps": "10-15"
+            }
+          ]
+        },
+        {
+          "name": "Upper",
+          "sub": "moderate reps",
+          "ex": [
+            {
+              "name": "Dumbbell bench or incline press",
+              "sets": 3,
+              "reps": "8-12"
+            },
+            {
+              "name": "Lat pulldown or pull-up",
+              "sets": 3,
+              "reps": "8-12"
+            },
+            {
+              "name": "Dumbbell overhead press",
+              "sets": 2,
+              "reps": "8-12"
+            },
+            {
+              "name": "Seated cable row",
+              "sets": 3,
+              "reps": "8-12"
+            },
+            {
+              "name": "Close-grip bench or dips",
+              "sets": 2,
+              "reps": "8-12"
+            }
+          ]
+        },
+        {
+          "name": "Lower 2",
+          "sub": "hinge focus",
+          "ex": [
+            {
+              "name": "Trap bar deadlift",
+              "sets": 3,
+              "reps": "5-6"
+            },
+            {
+              "name": "Hack squat or front squat",
+              "sets": 3,
+              "reps": "8-10"
+            },
+            {
+              "name": "Leg curl",
+              "sets": 2,
+              "reps": "10-12"
+            },
+            {
+              "name": "Hip thrust or Bulgarian split squat",
+              "sets": 3,
+              "reps": "8-10"
+            },
+            {
+              "name": "Calf raise",
+              "sets": 3,
+              "reps": "12-15"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "two",
+      "group": "two",
+      "name": "2-class week lifts",
+      "note": "Upper A, Lower A, Upper B, Lower B",
+      "sessions": [
+        {
+          "name": "Upper A",
+          "sub": "upper body",
+          "ex": [
+            {
+              "name": "Bench press",
+              "sets": 3,
+              "reps": "6-8"
+            },
+            {
+              "name": "Barbell row or chest-supported row",
+              "sets": 3,
+              "reps": "6-8"
+            },
+            {
+              "name": "Seated dumbbell overhead press",
+              "sets": 3,
+              "reps": "8-10"
+            },
+            {
+              "name": "Lat pulldown",
+              "sets": 3,
+              "reps": "8-12"
+            },
+            {
+              "name": "Cable lateral raise",
+              "sets": 3,
+              "reps": "12-15"
+            },
+            {
+              "name": "Triceps pushdown",
+              "sets": 2,
+              "reps": "10-12"
+            },
+            {
+              "name": "Curl",
+              "sets": 2,
+              "reps": "10-12"
+            }
+          ]
+        },
+        {
+          "name": "Lower A",
+          "sub": "lower body",
+          "ex": [
+            {
+              "name": "Squat (or hack squat or leg press)",
+              "sets": 3,
+              "reps": "5-8"
+            },
+            {
+              "name": "Romanian deadlift",
+              "sets": 3,
+              "reps": "8-10"
+            },
+            {
+              "name": "Walking lunge or leg press",
+              "sets": 2,
+              "reps": "10-12"
+            },
+            {
+              "name": "Leg curl",
+              "sets": 3,
+              "reps": "10-12"
+            },
+            {
+              "name": "Standing calf raise",
+              "sets": 3,
+              "reps": "10-15"
+            },
+            {
+              "name": "Cable crunch",
+              "sets": 3,
+              "reps": "10-15"
+            }
+          ]
+        },
+        {
+          "name": "Upper B",
+          "sub": "upper body",
+          "ex": [
+            {
+              "name": "Incline dumbbell press",
+              "sets": 3,
+              "reps": "8-10"
+            },
+            {
+              "name": "Pull-up (assisted if needed)",
+              "sets": 3,
+              "reps": "6-10"
+            },
+            {
+              "name": "Dips or machine chest press",
+              "sets": 2,
+              "reps": "10-12"
+            },
+            {
+              "name": "Cable row",
+              "sets": 3,
+              "reps": "10-12"
+            },
+            {
+              "name": "Triceps and biceps superset",
+              "sets": 2,
+              "reps": "10-12"
+            },
+            {
+              "name": "Face pull or rear-delt fly",
+              "sets": 3,
+              "reps": "12-15"
+            }
+          ]
+        },
+        {
+          "name": "Lower B",
+          "sub": "lower body",
+          "ex": [
+            {
+              "name": "Trap bar deadlift or hack squat",
+              "sets": 3,
+              "reps": "5-8"
+            },
+            {
+              "name": "Bulgarian split squat or hip thrust",
+              "sets": 3,
+              "reps": "8-10"
+            },
+            {
+              "name": "Leg curl",
+              "sets": 2,
+              "reps": "10-12"
+            },
+            {
+              "name": "Leg extension",
+              "sets": 3,
+              "reps": "12-15"
+            },
+            {
+              "name": "Calf raise",
+              "sets": 3,
+              "reps": "12-15"
+            },
+            {
+              "name": "Hanging leg raise",
+              "sets": 3,
+              "reps": "10-15"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "three",
+      "group": "three",
+      "name": "3-class week lifts",
+      "note": "Full-body Lifts A, B and C",
+      "sessions": [
+        {
+          "name": "Lift A",
+          "sub": "upper emphasis",
+          "ex": [
+            {
+              "name": "Bench press",
+              "sets": 3,
+              "reps": "6-8"
+            },
+            {
+              "name": "Barbell row or chest-supported row",
+              "sets": 3,
+              "reps": "6-8"
+            },
+            {
+              "name": "Seated dumbbell overhead press",
+              "sets": 3,
+              "reps": "8-10"
+            },
+            {
+              "name": "Lat pulldown",
+              "sets": 3,
+              "reps": "8-12"
+            },
+            {
+              "name": "Leg press or goblet squat",
+              "sets": 2,
+              "reps": "10-12"
+            },
+            {
+              "name": "Lateral raise",
+              "sets": 2,
+              "reps": "12-15"
+            },
+            {
+              "name": "Triceps and biceps superset",
+              "sets": 2,
+              "reps": "10-12"
+            }
+          ]
+        },
+        {
+          "name": "Lift B",
+          "sub": "legs emphasis",
+          "ex": [
+            {
+              "name": "Squat, hack squat or leg press",
+              "sets": 3,
+              "reps": "5-8"
+            },
+            {
+              "name": "Romanian deadlift",
+              "sets": 3,
+              "reps": "8-10"
+            },
+            {
+              "name": "Incline dumbbell press",
+              "sets": 3,
+              "reps": "8-10"
+            },
+            {
+              "name": "Pull-up (assisted if needed)",
+              "sets": 3,
+              "reps": "6-10"
+            },
+            {
+              "name": "Leg curl",
+              "sets": 2,
+              "reps": "10-12"
+            },
+            {
+              "name": "Calf raise",
+              "sets": 3,
+              "reps": "10-15"
+            },
+            {
+              "name": "Cable crunch",
+              "sets": 2,
+              "reps": "10-15"
+            }
+          ]
+        },
+        {
+          "name": "Lift C",
+          "sub": "hinge and upper",
+          "ex": [
+            {
+              "name": "Trap bar deadlift",
+              "sets": 3,
+              "reps": "5-8"
+            },
+            {
+              "name": "Dips or machine chest press",
+              "sets": 2,
+              "reps": "10-12"
+            },
+            {
+              "name": "Cable row",
+              "sets": 3,
+              "reps": "10-12"
+            },
+            {
+              "name": "Bulgarian split squat",
+              "sets": 2,
+              "reps": "8-10"
+            },
+            {
+              "name": "Face pull or rear-delt fly",
+              "sets": 3,
+              "reps": "12-15"
+            },
+            {
+              "name": "Leg extension",
+              "sets": 2,
+              "reps": "12-15"
+            },
+            {
+              "name": "Hanging leg raise",
+              "sets": 2,
+              "reps": "10-15"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "progression": [
+    "Double progression: stay at a weight until you hit the top of the rep range on every set, then add 5 to 10 lb (or the smallest jump available).",
+    "Strength should hold or climb during the cut. If your main lifts fall for 2 or more weeks in a row, you are under-recovered, not under-fed.",
+    "Easy week every 6 to 8 weeks (or sooner if run down): half the sets, same weights.",
+    "Cardio: optional, 1 to 2 easy sessions of 20 to 30 minutes (incline walk or bike), ideally after lifting or on a rest day. Skip it on class days.",
+    "Sleep: 7 or more hours. It protects muscle and keeps hunger in check."
+  ],
+  "swapIntro": "If a machine or bar is taken or missing, use the swap and keep the same sets and reps.",
+  "swaps": [
+    ["Bench press", "Dumbbell bench press or machine chest press"],
+    ["Barbell row", "Chest-supported row, cable row or one-arm dumbbell row"],
+    ["Seated dumbbell overhead press", "Machine shoulder press or standing dumbbell press"],
+    ["Lat pulldown / pull-up", "Swap one for the other (pulldown for 8 to 12 reps, or assisted pull-up)"],
+    ["Squat or hack squat", "Leg press or goblet squat"],
+    ["Romanian deadlift", "Dumbbell Romanian deadlift or back extension"],
+    ["Trap bar deadlift", "Hack squat or Romanian deadlift"],
+    ["Bulgarian split squat", "Walking lunge, hip thrust or leg press"],
+    ["Leg curl", "Seated leg curl or slider hamstring curl"],
+    ["Leg extension", "Split squat, or leg press with feet low"],
+    ["Calf raise", "Leg-press calf raise or seated calf raise"],
+    ["Cable lateral raise or pushdown", "Dumbbell lateral raise, or overhead dumbbell triceps extension"],
+    ["Dips", "Machine chest press or close-grip push-up"],
+    ["Face pull", "Rear-delt fly machine or band pull-apart"],
+    ["Cable crunch / hanging leg raise", "Ab wheel or decline sit-up"]
+  ],
+  "gyms": [
+    "Confirm the opening date before you plan around it. Stay at EOS until the new gym is open and your membership is active.",
+    "Treat the first week at a new gym as a calibration week. Pick weights you can lift for the middle of each rep range, log them in the Wk 1 column, and do not compare them with your old numbers, since machines differ from gym to gym.",
+    "Change one thing at a time. Do not switch gyms and change week type in the same week.",
+    "Check the drive from work. After-shift lifts still need to end in time for dinner at about 7 to 7:30pm."
+  ],
+  "routine": [
+    "Weigh every morning after the bathroom and before food. Judge by the 7-day average, not single days. Salt, a hard workout, and carbs can move the scale 1 to 3 lb overnight.",
+    "Log everything in MacroFactor every day, including oil and bites. MacroFactor sets your targets from what you log and your weight trend, so gaps in the log throw it off.",
+    "Every 2 weeks: waist at the navel and 3 photos (front, side, back) in the same light and time of day. Judge by the 2-week change.",
+    "Every 4 to 6 weeks: body fat, with the same method and conditions each time. Your baseline is the 3 Dec DEXA (23.2%), so repeat a DEXA, not a scale.",
+    "Every Sunday evening (10 minutes): look at the 7-day weight average, your main lifts and your steps, then pick next week's week type."
+  ],
+  "ifthis": [
+    ["Losing 0.75 to 1 lb a week", "On track.", "Change nothing."],
+    [
+      "Under 0.5 lb a week for 3 weeks",
+      "A stall, or the log is missing food.",
+      "Check the log first (oil, weekends, bites), then your steps. Accept MacroFactor's new target. Do not cut calories on your own."
+    ],
+    [
+      "Over 1.25 lb a week for 2 weeks",
+      "Too fast, with more risk to muscle.",
+      "Accept MacroFactor's higher target, or add 100 to 200 kcal from rice or fruit."
+    ],
+    [
+      "Weight up 1 to 3 lb in a day or two",
+      "Water, salt or a hard session.",
+      "Ignore it and wait for the 7-day average."
+    ],
+    [
+      "Waist down, weight flat for 3 to 4 weeks",
+      "Recomposition: fat down, muscle up.",
+      "Keep going. Trust the waist and photos."
+    ],
+    [
+      "Main lifts fall 2 weeks in a row",
+      "Fatigue or too little food or sleep.",
+      "Take the easy week or drop back a level. If it is week 8 or later, start a diet break."
+    ],
+    [
+      "Constant hunger, bad sleep or low mood for a week",
+      "The deficit is catching up with you.",
+      "Add fruit or rice and bring the diet break forward."
+    ]
+  ],
+  "diet": [
+    "What: 1 to 2 weeks at maintenance calories. Maintenance is roughly 2,100 kcal for you (your 1,617 target plus the 500 kcal a day you run as a deficit at 1 lb a week), but use the maintenance number MacroFactor shows.",
+    "When: every 8 to 12 weeks, or sooner if you hit the warning signs above. Expect about 1 break in the 10 weeks to 155 lb. Each one adds its length to the timeline.",
+    "How: keep protein at 163 g and fat near 41 g, and add the extra calories from carbs. For example, 2 extra cups of cooked rice and 1 banana is about 500 kcal.",
+    "Training: keep the 5-day split, 2-class or 3-class week and take the easy lifting week at the start of the break.",
+    "Expect the scale to rise 1 to 3 lb in the first days. That is water and glycogen, not fat. It drops again when you return to the deficit."
+  ],
+  "mealsIntro": "P/F/C = protein / fat / carbs in grams. Meat is weighed raw except shrimp, which is cooked. These are estimates from standard food values, so check your Greek yogurt, protein pasta and beef bacon labels, and log everything in MacroFactor.",
+  "meals": {
+    "B": [
+      {
+        "id": "B1",
+        "name": "Egg-white scramble",
+        "items": "Cooked fresh, about 10 min: 1 egg, 300 g egg whites, 50 g spinach, 100 g potato hash (1/2 tsp avocado oil), 150 g cantaloupe",
+        "kcal": 390,
+        "p": 44,
+        "f": 8,
+        "c": 34
+      },
+      {
+        "id": "B1b",
+        "name": "Egg-white scramble with beef bacon",
+        "items": "B1 plus 2 slices cooked beef bacon (about 80 kcal, 5 P, 7 F; brands vary, so check the label)",
+        "kcal": 470,
+        "p": 49,
+        "f": 15,
+        "c": 34
+      },
+      {
+        "id": "B2",
+        "name": "Yogurt bowl",
+        "items": "300 g Chobani plain nonfat Greek yogurt (or Zero Sugar vanilla), 1/2 banana, 150 g strawberries, 2 hard-boiled eggs. Pack the yogurt and berries in a jar the night before to grab and go.",
+        "kcal": 410,
+        "p": 44,
+        "f": 11,
+        "c": 41
+      },
+      {
+        "id": "B3",
+        "name": "Egg-white bake (make ahead)",
+        "items": "Baked in batches and cut into portions: 1 egg, 300 g egg whites, 50 g spinach, 100 g diced potato (1/2 tsp avocado oil), plus 150 g cantaloupe in a cup. Same macros as B1.",
+        "kcal": 390,
+        "p": 44,
+        "f": 8,
+        "c": 34
+      },
+      {
+        "id": "B3b",
+        "name": "Egg-white bake with beef bacon",
+        "items": "B3 plus 2 slices beef bacon, baked ahead. Same macros as B1b.",
+        "kcal": 470,
+        "p": 49,
+        "f": 15,
+        "c": 34
+      },
+      {
+        "id": "B4",
+        "name": "Beef and sweet potato egg cups",
+        "items": "Muffin-tin cups, 6 per portion: 1 egg, 200 g egg whites, 75 g 93/7 beef, 100 g sweet potato, 50 g spinach. Plus 150 g cantaloupe.",
+        "kcal": 440,
+        "p": 48,
+        "f": 11,
+        "c": 36
+      },
+      {
+        "id": "B5",
+        "name": "Chicken patties and sweet potato",
+        "items": "2 patties from 150 g extra-lean ground chicken breast, 150 g sweet potato (roasted from frozen cubes), 1 hard-boiled egg, 150 g strawberries",
+        "kcal": 415,
+        "p": 44,
+        "f": 8,
+        "c": 42
+      },
+      {
+        "id": "B6",
+        "name": "Tex-Mex egg-white bake",
+        "items": "Baked and cut into portions: 1 egg, 300 g egg whites, 1/2 cup black beans, 50 g corn, 50 g spinach, 2 tbsp salsa.",
+        "kcal": 390,
+        "p": 49,
+        "f": 6,
+        "c": 33
+      },
+      {
+        "id": "B7",
+        "name": "Egg-white wrap (make ahead)",
+        "items": "Baked egg-white and spinach portion wrapped in 1 low-carb tortilla: 1 egg, 300 g egg whites, 50 g spinach, 1/2 tsp avocado oil, plus 150 g cantaloupe in a cup. Same bake as B3, without the potato.",
+        "kcal": 380,
+        "p": 47,
+        "f": 11,
+        "c": 29
+      }
+    ],
+    "L": [
+      {
+        "id": "L1",
+        "name": "Chicken thigh bowl",
+        "items": "200 g thigh, 1/2 cup cooked rice, 1/4 cup black beans, 200 g broccoli",
+        "kcal": 470,
+        "p": 51,
+        "f": 9,
+        "c": 46
+      },
+      {
+        "id": "L2",
+        "name": "Shrimp protein pasta",
+        "items": "170 g cooked shrimp, 56 g dry protein pasta, 80 g spinach, garlic, lemon, 1 tsp avocado oil, 100 g cantaloupe",
+        "kcal": 475,
+        "p": 54,
+        "f": 9,
+        "c": 47
+      },
+      {
+        "id": "L3",
+        "name": "Sirloin and sweet potato bowl",
+        "items": "170 g sirloin sliced, 100 g sweet potato, 200 g green beans, 1/4 cup black beans (good cold; do not microwave the steak)",
+        "kcal": 450,
+        "p": 45,
+        "f": 10,
+        "c": 44
+      },
+      {
+        "id": "L4",
+        "name": "Ground beef bowl",
+        "items": "150 g 93/7 beef, 1/2 cup cooked rice, 1/4 cup black beans, 250 g broccoli",
+        "kcal": 470,
+        "p": 45,
+        "f": 12,
+        "c": 50
+      },
+      {
+        "id": "L5",
+        "name": "Chicken thigh wrap",
+        "items": "200 g thigh sliced, 1 low-carb tortilla, 1/4 cup black beans, 200 g broccoli on the side",
+        "kcal": 435,
+        "p": 54,
+        "f": 12,
+        "c": 36
+      }
+    ],
+    "S": [
+      {
+        "id": "S1",
+        "name": "Yogurt and berries",
+        "items": "300 g plain nonfat Greek yogurt (Chobani), 150 g strawberries",
+        "kcal": 215,
+        "p": 31,
+        "f": 1,
+        "c": 27
+      },
+      {
+        "id": "S2",
+        "name": "Eggs, yogurt and banana",
+        "items": "2 hard-boiled eggs, 150 g plain nonfat Greek yogurt, 1/2 banana",
+        "kcal": 280,
+        "p": 28,
+        "f": 10,
+        "c": 22
+      },
+      {
+        "id": "S3",
+        "name": "Busy-day shake",
+        "items": "1 scoop whey, 1 banana (replaces S1 or S2 on busy days only)",
+        "kcal": 240,
+        "p": 26,
+        "f": 2,
+        "c": 30
+      }
+    ],
+    "D": [
+      {
+        "id": "D1",
+        "name": "Sirloin",
+        "items": "150 g sirloin, 200 g potato, 300 g asparagus",
+        "kcal": 430,
+        "p": 43,
+        "f": 9,
+        "c": 46
+      },
+      {
+        "id": "D1b",
+        "name": "NY strip",
+        "items": "200 g strip, 150 g potato, 200 g asparagus",
+        "kcal": 475,
+        "p": 49,
+        "f": 16,
+        "c": 33
+      },
+      {
+        "id": "D2",
+        "name": "Ribeye",
+        "items": "140 g ribeye, 150 g potato, 200 g broccoli",
+        "kcal": 505,
+        "p": 37,
+        "f": 28,
+        "c": 40
+      },
+      {
+        "id": "D3",
+        "name": "Chicken thigh (swap)",
+        "items": "200 g thigh, 1/2 cup rice, 250 g green beans, 1 tsp avocado oil",
+        "kcal": 460,
+        "p": 46,
+        "f": 13,
+        "c": 40
+      },
+      {
+        "id": "D4",
+        "name": "Shrimp stir-fry",
+        "items": "150 g cooked shrimp, 3/4 cup rice, 150 g broccoli, 2 tsp avocado oil",
+        "kcal": 435,
+        "p": 43,
+        "f": 10,
+        "c": 44
+      },
+      {
+        "id": "D5",
+        "name": "Atlantic salmon",
+        "items": "160 g salmon, 150 g sweet potato, 250 g asparagus",
+        "kcal": 510,
+        "p": 40,
+        "f": 21,
+        "c": 40
+      },
+      {
+        "id": "D6",
+        "name": "Beef and potato skillet",
+        "items": "170 g 93/7 beef, 200 g potato, 200 g asparagus",
+        "kcal": 450,
+        "p": 45,
+        "f": 12,
+        "c": 42
+      },
+      {
+        "id": "D7",
+        "name": "Ground chicken skillet",
+        "items": "150 g extra-lean ground chicken breast, 3/4 cup rice, 200 g green beans, 1 tsp avocado oil",
+        "kcal": 420,
+        "p": 41,
+        "f": 7,
+        "c": 47
+      }
+    ]
+  },
+  "mornings": "Mornings: B1 and B1b are cooked fresh (about 10 minutes). Everything else is grab-and-go: B2 is packed the night before, and B3 to B7 are made ahead in small batches on Mon and Tue. B3 and B3b have the same macros as B1 and B1b, so the week table below uses them. B4 to B7 are within about 50 kcal and 4 g fat of B2 and B3, so swap them in on any day for variety. B6 is the lowest in fat. Use B1 and B1b whenever you do have time. Everything is fine cold, and the egg bakes are better after 60 seconds in a microwave.",
+  "recipeIntro": "Macros are estimates from standard food values, so log what you actually use. If you use cooking spray, log it.",
+  "recipes": [
+    [
+      "B3 and B3b egg-white bake",
+      "Roast 200 g diced potato (about 15 to 20 min at 425F). Mix with 2 eggs, 600 g egg whites and 100 g frozen spinach (thawed and squeezed dry) in a greased pan (1 tsp avocado oil in total). Bake at 375F for 30 to 35 min and cut in 2. For B3b, bake 2 slices beef bacon per portion on a sheet pan (400F, 15 to 20 min).",
+      "Fridge, 4 days."
+    ],
+    [
+      "B4 beef and sweet potato egg cups",
+      "Brown 150 g 93/7 beef. Roast 200 g frozen sweet potato cubes (about 25 to 30 min at 425F, no thawing). Mix with 2 eggs, 400 g egg whites and 100 g frozen spinach (thawed and squeezed dry). Pour into a nonstick or silicone 12-cup muffin tin and bake at 375F for 18 to 20 min. 6 cups per portion.",
+      "Fridge, 4 days."
+    ],
+    [
+      "B5 chicken patties and sweet potato",
+      "Mix 300 g extra-lean ground chicken breast with salt, pepper, garlic and sage. Make 4 patties and bake at 400F for 15 to 18 min, until 165F inside. Roast 300 g frozen sweet potato cubes at 425F for 25 to 30 min, straight from the freezer. Per portion: 2 patties, 150 g sweet potato, 1 hard-boiled egg and 150 g strawberries.",
+      "Fridge, 4 days. Sweet potato is fine cold."
+    ],
+    [
+      "B6 Tex-Mex egg-white bake",
+      "Mix 2 eggs, 600 g egg whites, 1 cup rinsed black beans, 100 g frozen corn, 100 g frozen spinach (thawed and squeezed dry) and 4 tbsp salsa. Pour into a nonstick or sprayed pan and bake at 375F for 25 to 30 min. Cut in 2.",
+      "Fridge, 4 days."
+    ],
+    [
+      "B2 yogurt jar",
+      "Put 300 g plain nonfat Greek yogurt and 150 g strawberries in a jar the night before. Half a banana and 2 hard-boiled eggs go in your bag.",
+      "Make it the night before."
+    ],
+    [
+      "B7 egg-white wrap",
+      "Mix 2 eggs, 600 g egg whites and 100 g frozen spinach (thawed and squeezed dry) in a greased pan (1 tsp avocado oil in total). Bake at 375F for 30 to 35 min and cut in 2. Wrap each portion in 1 low-carb tortilla (or pack the tortilla separately and wrap it in the morning), and pack a 150 g cantaloupe cup.",
+      "Fridge, 4 days."
+    ]
+  ],
+  "extraGroc": "Extra groceries if you rotate these in (per batch of 2 portions, on top of the weekly list): B4 needs 150 g 93/7 beef and 200 g sweet potato. B5 needs 300 g extra-lean ground chicken and 300 g sweet potato. B6 needs 1 cup black beans, 100 g corn and 4 tbsp salsa. B7 needs the same bake without the potato, plus 2 low-carb tortillas. Buy less of the meal each one replaces.",
+  "week": [
+    ["Mon", "B2", "L4", "S1", "D1b NY strip", "170/41/150", "1,570"],
+    ["Tue", "B3b", "L3", "S2", "D7 ground chicken", "163/43/147", "1,615"],
+    ["Wed", "B3", "L2", "S1", "D5 salmon", "168/39/147", "1,585"],
+    ["Thu", "B2", "L1", "S2", "D4 shrimp", "167/41/153", "1,590"],
+    ["Fri", "B3b", "L3", "S2", "D1 sirloin", "165/44/145", "1,630"],
+    ["Sat", "B3", "L2", "S1", "D2 ribeye", "165/46/147", "1,580"],
+    ["Sun", "B2", "L1", "S2", "D6 beef skillet", "168/43/151", "1,610"]
+  ],
+  "mealRules": [
+    "Beef bacon: 2 slices adds about 7 g fat and 80 kcal. It is on Tuesday and Friday, the two days with the most fat room. Cook it until crisp, and pour off the rendered fat rather than using it as cooking oil. Avoid adding it on Saturday (ribeye) or Wednesday (salmon).",
+    "Avocado oil: 1 tsp is about 40 kcal and 4.5 g fat. Oil is counted only where listed in a meal. Add about 1 tsp (and log it) when you sear sirloin, thighs, or ground meat.",
+    "Strip and ribeye: cook in a dry cast-iron pan with no added oil. They render their own fat.",
+    "Ground meat: buy 93/7 or 96/4 beef and extra-lean chicken breast. Avoid 80/20 beef and regular ground chicken, which are far higher in fat.",
+    "Fat is the tight number: ribeye (about 28 g) and salmon (about 21 g) each get one night. Do not move them to a high-fat day.",
+    "If you are hungry: add vegetables (broccoli, green beans, asparagus), fruit or rice, or check what MacroFactor says is left at night. Calories run 0 to 50 under target on some days (Monday is the lowest).",
+    "Busy day: swap S1 or S2 for S3, your only use of powder.",
+    "Low-carb tortillas (B7 and L5): brands differ, so the macros here assume 70 kcal, 5 g protein, 3 g fat and 12 g total carbs per tortilla (about 7 g fiber). Check your label and log the real numbers. As a rough swap, 1 tortilla replaces 1/2 cup of cooked rice in a lunch or dinner and saves about 10 g of carbs.",
+    "Frozen vegetables (broccoli, asparagus, spinach, sweet potato, corn): weigh them frozen, since the macros are about the same as fresh. Cook from frozen with no thawing: roast at 425F for 20 to 30 min, or steam for 4 to 6 min. Drain steamed vegetables well so meals do not go soggy. Thaw spinach and squeeze it dry before it goes in a bake or the bake turns watery.",
+    "Prep (Mon and Tue): follow the meal prep schedule below. You need 14 hard-boiled eggs for the week (6 for B2, 8 for S2), not 12; the other 4 eggs are raw for B3 and B3b (or B1 and B1b)."
+  ],
+  "prepIntro": "You are off Mon and Tue, so prep then. Dinners are cooked fresh each night; the prep covers lunches, snacks and sides.",
+  "prep": [
+    [
+      "Mon, shop (about 1 hour)",
+      "Buy everything on the list. Portion and freeze the extra steaks, salmon, shrimp and thighs the same day.",
+      "Freezer."
+    ],
+    [
+      "Mon, prep 1 (about 45 min)",
+      "Boil 14 eggs. Cook 1 cup dry rice (about 3 cups cooked). Bake the 2 chicken thighs (400 g raw). B3 egg bake #1 (Tue and Wed breakfasts; or a B4 or B6 batch): roast 200 g diced potato (about 15 to 20 min at 425F), mix with 2 eggs, 600 g egg whites and 100 g frozen spinach (thawed and squeezed dry) in a greased pan (1 tsp avocado oil in total), bake at 375F for 30 to 35 min, cut into 2. Bake 2 slices beef bacon for Tuesday's B3b. Cut half the cantaloupe into 150 g cups. Brown 150 g of 93/7 beef for Monday's L4 and freeze the other 170 g raw for Sunday's D6.",
+      "Eggs in the shell: 7 days. Rice, thighs, egg bake, bacon and melon: fridge, 4 days. Freeze 1 thigh and 1/2 cup of rice for Sunday."
+    ],
+    [
+      "Tue, prep 2 (about 60 min)",
+      "Sear and slice 340 g sirloin (Tuesday's and Friday's L3). Roast 350 g frozen sweet potato cubes (Tuesday and Friday L3, plus Wednesday D5) (25 to 30 min at 425F, no thawing). Steam the broccoli and green beans from frozen and drain them well. Cook 340 g shrimp and 112 g dry protein pasta for Wed's and Sat's L2. B3 egg bake #2 (Fri and Sat breakfasts): same recipe as Monday's, cut into 2. Bake 2 slices beef bacon for Friday's B3b. Cut the rest of the cantaloupe into 150 g cups (Fri and Sat breakfasts) and two 100 g cups for L2.",
+      "Fridge, 3 to 4 days. Eat Wed to Fri first."
+    ],
+    [
+      "Tue, packing",
+      "Make the Wed, Thu and Fri lunches (L2, L1, L3) in containers. Make the Sat (L2) and Sun (L1) lunches and freeze them.",
+      "Wed to Fri: fridge. Sat and Sun: freezer. Undercook the pasta by 1 minute, since it softens when frozen."
+    ],
+    [
+      "Every morning (0 min)",
+      "Grab your breakfast from the fridge: B3 or B3b is an egg bake portion with a melon cup (and 2 bacon slices on B3b); B2 is the yogurt jar, half a banana and 2 eggs. On B4 to B6 days, grab that box instead. Eat it cold, or microwave the egg bake for 60 seconds if you can.",
+      "Fresh."
+    ],
+    [
+      "Every night (10 to 20 min)",
+      "Cook dinner. Pack tomorrow's breakfast, lunch and snack (on B2 days, make the yogurt jar). Pack your gym bag on class days.",
+      "Fresh."
+    ],
+    [
+      "Fri and Sat night",
+      "Move the Sat and Sun lunches from the freezer to the fridge.",
+      "Thaw overnight in the fridge."
+    ]
+  ],
+  "busy": [
+    "Fat is the tight number, so a dinner out should use the day's fat room. On that day, use B1 or B3 (8 g fat), a lunch with 9 to 10 g (L1, L2 or L3) and S1 (1 g fat). That leaves about 23 g of fat for dinner.",
+    "Ask for sauces, dressings and butter on the side, and swap fries for rice, a potato or vegetables.",
+    "If you are not sure, log it high: add 100 kcal and 5 g fat to your estimate. Check the restaurant's online nutrition info first.",
+    "If you go over, do not skip meals or cut the next day. Log it and go back to the plan. MacroFactor adjusts from your weight trend.",
+    "Alcohol counts: a beer is about 150 kcal and has no protein. Log it, and expect lighter sleep and a slower next-day session."
+  ],
+  "busyTable": [
+    [
+      "No time to cook",
+      "Rotisserie chicken (200 g, skin off), 1/2 microwave rice cup, frozen vegetables.",
+      "About 450 kcal, 64/8/33"
+    ],
+    ["Frozen shrimp on hand", "D4 shrimp stir-fry. It takes about 12 minutes.", "435 kcal, 43/10/44"],
+    ["Nothing cooked, no time", "B2 yogurt jar, at any time of day.", "410 kcal, 44/11/41"],
+    [
+      "Steakhouse",
+      "6 oz sirloin or filet, small baked potato (or double vegetables), steamed vegetables, no butter.",
+      "About 500 to 600 kcal, 45 P, 15 to 25 g fat"
+    ],
+    [
+      "Burrito bowl",
+      "Chicken, half the rice, black beans, fajita vegetables, salsa. No cheese, sour cream, guacamole or queso.",
+      "About 500 kcal, 45 P, 13 g fat"
+    ]
+  ],
+  "busyNote": "Restaurant macros are estimates and change by chain and portion, so use the restaurant's nutrition calculator when you can.",
+  "grocIntro": "Quantities are for the 7 days above. Portion and freeze the extra steak, salmon, shrimp and thigh packs. Each item links to that store's search page for it, so pick the pack size that fits and check the label. Stock and prices vary by location.",
+  "stores": [
+    {
+      "name": "Costco / Sam's Club",
+      "items": [
+        "[[NY strip|https://www.costco.com/CatalogSearch?keyword=ny+strip+steak]], one 200 g (7 oz) steak [[(Sam's)|https://www.samsclub.com/s/ny%20strip%20steak]]",
+        "[[Ribeye|https://www.costco.com/CatalogSearch?keyword=ribeye+steak]], one 140 g (5 oz) steak [[(Sam's)|https://www.samsclub.com/s/ribeye%20steak]]",
+        "[[Sirloin|https://www.costco.com/CatalogSearch?keyword=sirloin+steak]], 490 g (about 1.1 lb), for 3 meals [[(Sam's)|https://www.samsclub.com/s/sirloin%20steak]]",
+        "[[Chicken thighs|https://www.costco.com/CatalogSearch?keyword=boneless+skinless+chicken+thighs]], boneless skinless, 400 g [[(Sam's)|https://www.samsclub.com/s/boneless%20skinless%20chicken%20thighs]]",
+        "[[Atlantic salmon|https://www.costco.com/CatalogSearch?keyword=atlantic+salmon]], one 160 g piece [[(Sam's)|https://www.samsclub.com/s/atlantic%20salmon]]",
+        "[[Shrimp|https://www.costco.com/CatalogSearch?keyword=raw+peeled+shrimp]], about 1.5 lb raw peeled (or 490 g if precooked) [[(Sam's)|https://www.samsclub.com/s/raw%20peeled%20shrimp]]",
+        "[[Eggs|https://www.costco.com/CatalogSearch?keyword=eggs+18+count]], 18 (one 18-count carton) [[(Sam's)|https://www.samsclub.com/s/eggs%2018%20count]]",
+        "[[Liquid egg whites|https://www.costco.com/CatalogSearch?keyword=liquid+egg+whites]], 1.2 kg (two 32 oz cartons) [[(Sam's)|https://www.samsclub.com/s/liquid%20egg%20whites]]",
+        "[[Strawberries|https://www.costco.com/CatalogSearch?keyword=strawberries]], about 2 lb (900 g) [[(Sam's)|https://www.samsclub.com/s/strawberries]]",
+        "[[Bananas|https://www.costco.com/CatalogSearch?keyword=bananas]], 4 [[(Sam's)|https://www.samsclub.com/s/bananas]]",
+        "[[Frozen broccoli|https://www.costco.com/CatalogSearch?keyword=frozen+broccoli]], 1 kg, and [[frozen asparagus|https://www.costco.com/CatalogSearch?keyword=frozen+asparagus]], 1 kg",
+        "[[Avocado oil|https://www.costco.com/CatalogSearch?keyword=avocado+oil]], one bottle (about 5 tbsp a week) [[(Sam's)|https://www.samsclub.com/s/avocado%20oil]]",
+        "[[Chobani plain nonfat Greek yogurt|https://www.costco.com/CatalogSearch?keyword=chobani+plain+nonfat+greek+yogurt]], 2.4 kg (tubs), if carried (otherwise [[Walmart|https://www.walmart.com/search?q=chobani+plain+nonfat+greek+yogurt]]) [[(Sam's)|https://www.samsclub.com/s/chobani%20plain%20nonfat%20greek%20yogurt]]"
+      ]
+    },
+    {
+      "name": "H Mart",
+      "items": [
+        "[[White rice|https://www.hmart.com/white%20rice?_q=white%20rice&map=ft]], 1 lb bag (you use 1 cup dry a week, which makes about 3 cups cooked)",
+        "[[Potatoes|https://www.hmart.com/potatoes?_q=potatoes&map=ft]], 1.2 kg (about 2.6 lb)",
+        "[[Frozen sweet potato cubes|https://www.hmart.com/frozen%20sweet%20potato?_q=frozen%20sweet%20potato&map=ft]], 350 g (one 12 to 16 oz bag) (any store; pick a bag with no added sauce or oil)",
+        "[[Green beans|https://www.hmart.com/green%20beans?_q=green%20beans&map=ft]], 600 g, and [[frozen chopped spinach|https://www.hmart.com/frozen%20chopped%20spinach?_q=frozen%20chopped%20spinach&map=ft]], 360 g (spinach: any store)",
+        "[[Cantaloupe|https://www.hmart.com/cantaloupe?_q=cantaloupe&map=ft]], 1 large (about 900 g of flesh)",
+        "[[Low-sodium soy sauce|https://www.hmart.com/low%20sodium%20soy%20sauce?_q=low%20sodium%20soy%20sauce&map=ft]], [[garlic|https://www.hmart.com/garlic?_q=garlic&map=ft]], and 2 [[lemons|https://www.hmart.com/lemons?_q=lemons&map=ft]]"
+      ]
+    },
+    {
+      "name": "Walmart",
+      "items": [
+        "[[Beef bacon|https://www.walmart.com/search?q=beef+bacon]], one pack (you use 4 slices a week); check the label for fat and sodium. Costco/Sam's carries it too",
+        "[[Lean ground beef|https://www.walmart.com/search?q=93%2F7+lean+ground+beef]], 320 g, 93/7 (check the label)",
+        "[[Extra-lean ground chicken breast|https://www.walmart.com/search?q=extra+lean+ground+chicken+breast]], 150 g (breast, not regular ground chicken)",
+        "[[Protein pasta|https://www.walmart.com/search?q=protein+pasta]], one 8 oz box",
+        "[[Low-carb tortillas|https://www.walmart.com/search?q=low+carb+tortillas]], one pack of 8 to 10 (for B7 and L5; check the label)",
+        "[[Canned black beans|https://www.walmart.com/search?q=canned+black+beans]], 1 can, plus [[salsa|https://www.walmart.com/search?q=salsa]], hot sauce and spices",
+        "[[Chobani plain nonfat Greek yogurt|https://www.walmart.com/search?q=chobani+plain+nonfat+greek+yogurt]], 2.4 kg, if Costco/Sam's does not have it (tubs are cheaper than cups)"
+      ]
+    },
+    {
+      "name": "Whole Foods (only if needed)",
+      "items": [
+        "[[Lean ground beef|https://www.amazon.com/s?k=lean+ground+beef&i=wholefoods]], [[extra-lean ground chicken|https://www.amazon.com/s?k=extra+lean+ground+chicken&i=wholefoods]] or [[beef bacon|https://www.amazon.com/s?k=beef+bacon&i=wholefoods]], if Walmart and Costco/Sam's do not have them."
+      ]
+    }
+  ],
+  "medical": "Medical note: this is general guidance, not medical advice. If you have a medical condition or take medications, check with a doctor before starting."
+};

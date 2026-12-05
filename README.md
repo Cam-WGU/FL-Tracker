@@ -1,2 +1,66 @@
 # FL-Tracker
-Fat Loss Tracker
+
+A phone-friendly fat loss plan tracker: today's session and meals, a weekly
+schedule with done-on-a-different-day tracking, a calendar, lift logs, a meal
+builder, groceries and weight tracking. No build step and no libraries: it is
+plain HTML, CSS and JavaScript.
+
+## Files
+
+| File | What it is | Edit it to... |
+| --- | --- | --- |
+| `index.html` | The page skeleton: header, one empty section per tab, script tags. | add a tab section or change the page title |
+| `style.css` | All the looks. Colours are variables at the top; dark mode overrides them. | change colours, spacing, layout |
+| `data.js` | All the plan content (meals, schedules, lifts, groceries, guide text). | change exercises, meals, text, links |
+| `app.js` | All the logic. Commented section by section. | change how something behaves |
+| `sync.js` | Keeps your log the same on phone and laptop through a secret GitHub Gist. Loads after `app.js`. | change what syncs or how conflicts resolve |
+
+## Run it on your computer
+
+Double-click `index.html`. No server is needed. Edit a file, save, refresh the
+browser (Ctrl+F5 if you do not see the change).
+
+If something breaks, press F12, open the Console tab and read the first red
+error. It names the file and line. A missing comma or quote in `data.js` is the
+usual cause.
+
+## Your saved log
+
+Everything you log is saved in the browser under the key `flp_streamlined_v1`
+(see the top of `app.js`). Do not rename that key or your old log will look
+empty. Saved data belongs to the web address, so the copy on your computer
+(`file://`) and the copy on GitHub Pages have separate logs. Use Export my log and
+Import log on the Lifts tab to move a log between them.
+
+## Sync between devices
+
+Open the Sync tab and follow the steps: make a GitHub token (classic, with only
+the `gist` box ticked), paste it, press Connect, and repeat on each device with
+the same token. After that every change is merged through a secret Gist.
+
+- Each item (a finished session, a set, a weigh-in...) is stored with a
+  timestamp; when two devices differ, the newest edit wins. Deletions are
+  stored as markers so they spread too.
+- The token lives in the browser under `flp_sync_v1`, separate from your log, so
+  an exported log never contains it.
+- To sync more or fewer things, edit `flat()` and `applyEntry()` in `sync.js`.
+- `sync.js` has a long comment at the top explaining the design.
+
+## Publish on GitHub Pages
+
+1. Open your FL-Tracker repo on GitHub, choose Add file, then Upload files.
+2. Drag in `index.html`, `style.css`, `data.js`, `app.js` and `sync.js` (and this
+   README if you like). Keep the same names. Commit.
+3. Wait about a minute, then reload the site.
+
+Browsers cache CSS and JS files. If you publish a change and still see the old
+version, raise the number in `index.html`, for example `app.js?v=1` to
+`app.js?v=2` (do this for each file you changed).
+
+## Tips for editing
+
+- Change a number or sentence in `data.js` first. It is the safest place to learn.
+- Targets, start weight and goal are constants near the top of `app.js`.
+- Keep a copy of the folder before big changes. An editor such as VS Code helps
+  (it shows missing brackets and can format the code).
+- Idea list: rest timer, a notes box per exercise, sync between phone and laptop.
