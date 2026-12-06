@@ -56,12 +56,14 @@ const TABS=[['home','Today'],['week','Schedule'],['cal','Calendar'],['lifts','Li
      exnote  status of an exercise for one week, keyed like lifts (program|session|index|week):
              {st: 'changed' | 'skipped' | 'sub', n: note text, sub: substitute name,
               o: true when 'Other' was picked in the substitute drop-down}.
-             No entry means done as planned. */
+             No entry means done as planned.
+     archive finished 4-week lift blocks saved by the Start new block button (not used anywhere else). */
 let S={wt:'five',wk:1,prog:{five:'five1',two:'two',three:'three'},sess:{},lifts:{},groc:{},weights:[]};
 try{const raw=localStorage.getItem('flp_streamlined_v1');if(raw)S=Object.assign(S,JSON.parse(raw))}catch(e){}
 S.done=S.done||{};
 S.sides=S.sides||{}; // per-exercise override of the 'Reps per arm' setting (see renderLifts)
 S.exnote=S.exnote||{}; // changed / skipped / substituted exercises (see renderLifts)
+S.archive=S.archive||{}; // finished lift blocks, keyed by id: {d: date, lifts: {...}, exnote: {...}} (see startNewBlock)
 // Write S to localStorage and tell sync.js about the change. Call this after every change to S.
 function save(){try{localStorage.setItem('flp_streamlined_v1',JSON.stringify(S))}catch(e){}
  if(typeof Sync!=='undefined')Sync.changed()} // Sync (sync.js) uploads the change if sync is on
@@ -282,6 +284,46 @@ function noteText(x){                                     // "Substituted with M
  const base=x.st==='sub'?'substituted'+(x.sub?' with '+x.sub:''):x.st==='skipped'?'skipped':'changed';
  return base+(x.n?' ('+x.n+')':'');
 }
+// startNewBlock: finish a 4-week block. Copies the whole lift log (weights, reps and status
+// notes) into S.archive, empties S.lifts and S.exnote, and goes back to week 1.
+// It does NOT touch S.done (your calendar and ticked sessions), S.sides (Reps per arm),
+// groceries or weigh-ins. Because the lift entries are removed, Sync deletes them on your other
+// device too, and the archive entry syncs so both devices keep the old block.
+function startNewBlock(){
+ const n=Object.keys(S.lifts).length+Object.keys(S.exnote).length;
+ if(!n){alert('There is nothing to archive yet. Log some lifts first.');return}
+ if(!confirm('Start a new block? Your current weights, reps and notes ('+n+' entries) are saved under Past blocks, then cleared, and you go back to Wk 1. Your calendar and ticked sessions stay.'))return;
+ const id=todayStr()+'-'+Date.now().toString(36);
+ S.archive[id]={d:todayStr(),lifts:Object.assign({},S.lifts),exnote:Object.assign({},S.exnote)};
+ S.lifts={};S.exnote={};S.wk=1;
+ save();renderLifts();
+}
+// blockLines: turns one archived block into readable lines, "Push | Bench press | Wk 1: 135 x 8, 135 x 8 ...".
+// It looks the program, session and exercise up from the saved key (program|session|exercise|week).
+function blockLines(b){
+ const rows={};
+ Object.keys(b.lifts||{}).forEach(k=>{
+  if(k[0]!=='r'||!Array.isArray(b.lifts[k]))return;
+  const f=k.slice(1).split('|');const p=DATA.programs.find(q=>q.id===f[0]);const s=p&&p.sessions.find(q=>q.name===f[1]);const e=s&&s.ex[+f[2]];
+  if(!e)return;
+  const txt=[];exParts(e).forEach((_,pi)=>{const t=b.lifts[k].map(x=>setText(x,pi,isSide(p,s,+f[2],e))).filter(Boolean).join(', ');if(t)txt.push(t)});
+  if(!txt.length)return;
+  const rk=p.name+' | '+s.name+' | '+(+f[2]+100)+e.name;
+  (rows[rk]=rows[rk]||[]).push([+f[3],'Wk '+f[3]+': '+txt.join(' / ')]);
+ });
+ return Object.keys(rows).sort().map(rk=>{const q=rk.split(' | ');return [q[0]+', '+q[1]+', '+q[2].slice(3),rows[rk].sort((x,y)=>x[0]-y[0]).map(x=>x[1])]});
+}
+// renderPastBlocks: the "Past blocks" list under the lift log. Each block opens to read-only numbers
+// and has a Delete button.
+function renderPastBlocks(){
+ const ids=Object.keys(S.archive).sort().reverse();if(!ids.length)return [];
+ const out=[el('h3',null,'Past blocks')];
+ ids.forEach((id,n)=>{const b=S.archive[id];const lines=blockLines(b);
+  out.push(el('details',{class:'card'},el('summary',null,el('b',null,'Block ended '+nice(parseD(b.d))),el('span',{class:'tag'},Object.keys(b.lifts||{}).length+' logged')),
+   lines.length?lines.map(l=>el('div',{style:'margin:8px 0'},el('b',null,l[0]),l[1].map(t=>el('div',{class:'small mute'},t)))):el('p',{class:'small mute'},'No set details in this block.'),
+   el('button',{class:'btn small',onclick:()=>{if(confirm('Delete this saved block for good?')){delete S.archive[id];save();renderLifts()}}},'Delete this block')))});
+ return out;
+}
 // renderLifts: the Lifts tab. Pick a program, a week (1 to 4) and a session.
 // Each exercise gets a Weight and Reps box per set (Reps L and Reps R when
 // per arm; one section per part for a superset). Typing a weight fills the
@@ -310,6 +352,7 @@ function renderLifts(){
   // last week's numbers as one line, e.g. "Triceps: 40 x 10, 40 x 9 | Biceps: 25 x 12/11"
   const prevTxt=parts.map((pn,pi)=>{const t=prevArr.map(x=>x?setText(x,pi,side):'').filter(Boolean).join(',  ');return t?(pn?pn+': ':'')+t:''}).filter(Boolean).join('   |   ');
   const box=el('div',{class:'ex2'},el('div',{class:'exh'},el('div',{class:'nm'},e.name),el('div',{class:'rp'},e.sets+' sets x '+e.reps+' reps'+(parts.length>1?' of each':'')+(side?', each arm':''))));
+  if(e.tip)box.append(el('div',{class:'small mute',style:'margin:2px 0 6px'},e.tip));   // how to do it / easier and harder versions (calisthenics)
   box.append(el('label',{class:'chk small mute',style:'margin:2px 0'},el('input',{type:'checkbox',checked:side,onchange:ev=>{S.sides[sideKey(p,s,i)]=ev.target.checked;save();renderLifts()}}),' Reps per arm'));
   if(prevTxt)box.append(el('div',{class:'prev'},'Wk '+(S.wk-1)+':  '+prevTxt));
   else if(legacyW)box.append(el('div',{class:'prev'},'Wk '+(S.wk-1)+':  '+legacyW+' lb'));
@@ -321,7 +364,7 @@ function renderLifts(){
   parts.forEach((pn,pi)=>{
    const f=sfx(pi);
    if(pn)box.append(el('div',{class:'psub'},pn));
-   box.append(el('div',{class:'setrow hd'+(side?' side':'')},el('span',{class:'sl'}),el('span',{class:'w'},'Weight (lb)'),el('span',{class:'x'}),el('span',{class:'r'},side?'Reps L':'Reps'),side?el('span',{class:'r'},'Reps R'):null));
+   box.append(el('div',{class:'setrow hd'+(side?' side':'')},el('span',{class:'sl'}),el('span',{class:'w'},p.cal?'Added lb':'Weight (lb)'),el('span',{class:'x'}),el('span',{class:'r'},side?'Reps L':'Reps'),side?el('span',{class:'r'},'Reps R'):null));
    for(let j=0;j<e.sets;j++){
     const pv=prevArr[j]||{};const cv=cur[j]||{};
     const lab=(pn?pn+' ':'')+e.name+' set '+(j+1);
@@ -363,9 +406,11 @@ function renderLifts(){
  kids.push(card);upd();
  kids.push(el('p',{class:'small mute'},'Type the weight once and it fills the empty sets below it, so you only change the sets that differ. Last week\'s numbers show in the boxes until you enter new ones.'));
  kids.push(el('div',{class:'sr'},el('button',{class:'btn small',onclick:()=>{if(confirm('Clear all weights, reps and status notes for '+s.name+', week '+S.wk+'?')){s.ex.forEach((_,i)=>{delete S.lifts['r'+lk(p,s,i,S.wk)];delete S.exnote[lk(p,s,i,S.wk)]});save();renderLifts()}}},'Clear this session'),
+  el('button',{class:'btn small',onclick:startNewBlock},'Start new block'),
   el('button',{class:'btn small',onclick:exportLog},'Export my log'),
   el('label',{class:'btn small'},'Import log',el('input',{type:'file',accept:'application/json',style:'display:none',onchange:importLog}))));
  kids.push(el('p',{class:'small mute'},'Logs save in this browser only. Export to move them to another device.'));
+ kids.push(...renderPastBlocks());
  kids.push(el('div',{class:'callout'},el('b',null,'Rules. '),'Stop each exercise 1 to 3 reps short of failure. The last set of isolation lifts can go to failure. Warm up with 1 to 2 lighter sets on the first lift, and keep the order as written.'));
  kids.push(el('h3',null,'Progression and recovery'));
  kids.push(bullets(DATA.progression));

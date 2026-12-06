@@ -68,6 +68,7 @@ const Sync = (function () {
     for (const k in S.groc || {}) o['groc|' + k] = S.groc[k];
     for (const k in S.sides || {}) o['sides|' + k] = S.sides[k];
     for (const k in S.exnote || {}) o['exnote|' + k] = S.exnote[k];
+    for (const k in S.archive || {}) o['archive|' + k] = S.archive[k];   // past lift blocks
     (S.weights || []).forEach(x => { o['weights|' + x.d] = +x.w; });
     return o;
   }
@@ -82,7 +83,7 @@ const Sync = (function () {
     } else if (sec === 'weights') {
       S.weights = (S.weights || []).filter(x => x.d !== k);
       if (val !== null) S.weights.push({ d: k, w: val });
-    } else if (sec === 'done' || sec === 'lifts' || sec === 'groc' || sec === 'sides' || sec === 'exnote') {
+    } else if (sec === 'done' || sec === 'lifts' || sec === 'groc' || sec === 'sides' || sec === 'exnote' || sec === 'archive') {
       S[sec] = S[sec] || {};
       if (val === null) delete S[sec][k]; else S[sec][k] = val;
     }

@@ -8,7 +8,7 @@
      schedules   five / two / three: each has a title and rows of
                  [day, session, notes]. The row ORDER is the day order, and
                  the app relies on it (do not reorder rows).
-     programs    lift programs. Each has id, group (five/two/three), name,
+     programs    lift programs (the three '*_cal' ones are the no-gym Calisthenics versions; exercises may have a tip line). Each has id, group (five/two/three), name,
                  note and sessions: [{name, sub, ex:[{name, sets, reps}]}].
                  Add or rename an exercise inside ex. Optional keys on an exercise:
                    "side": true     separate Reps L / Reps R boxes (one arm or leg at a time)
@@ -312,7 +312,10 @@ const DATA = {
               "sets": 2,
               "reps": "10-12",
               "side": true,
-              "parts": ["Triceps", "Biceps"]
+              "parts": [
+                "Triceps",
+                "Biceps"
+              ]
             },
             {
               "name": "Face pull",
@@ -625,7 +628,10 @@ const DATA = {
               "sets": 2,
               "reps": "10-12",
               "side": true,
-              "parts": ["Triceps", "Biceps"]
+              "parts": [
+                "Triceps",
+                "Biceps"
+              ]
             },
             {
               "name": "Face pull or rear-delt fly",
@@ -717,7 +723,10 @@ const DATA = {
               "sets": 2,
               "reps": "10-12",
               "side": true,
-              "parts": ["Triceps", "Biceps"]
+              "parts": [
+                "Triceps",
+                "Biceps"
+              ]
             }
           ]
         },
@@ -800,6 +809,589 @@ const DATA = {
               "name": "Hanging leg raise",
               "sets": 2,
               "reps": "10-15"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "five_cal",
+      "group": "five",
+      "name": "Calisthenics (no gym)",
+      "note": "No gym needed: floor, wall, a sturdy chair, and a backpack or water jugs for load. Same session names as your gym program. Log them the same way: put any added weight in the weight box, or leave it empty for bodyweight. Move to the harder version in the tip once you hit the top reps on every set.",
+      "cal": true,
+      "sessions": [
+        {
+          "name": "Push",
+          "sub": "chest, shoulders, triceps",
+          "ex": [
+            {
+              "name": "Push-ups",
+              "sets": 4,
+              "reps": "8-15",
+              "tip": "Easier: hands on a counter or table, or knees down. Harder: feet on a chair, a 3-second lowering, or a loaded backpack on your back."
+            },
+            {
+              "name": "Pike push-ups",
+              "sets": 3,
+              "reps": "6-12",
+              "tip": "Hips high, head moves toward the floor between your hands. Easier: feet on the floor. Harder: feet on a chair."
+            },
+            {
+              "name": "Chair dips",
+              "sets": 3,
+              "reps": "8-15",
+              "tip": "Hands on the edge of a sturdy chair or bench, legs bent. Harder: legs straight, or a loaded backpack on your lap."
+            },
+            {
+              "name": "Diamond push-ups",
+              "sets": 3,
+              "reps": "8-15",
+              "tip": "Hands close together under your chest. Easier: on your knees or hands on a counter."
+            },
+            {
+              "name": "Lateral raise (water jugs, loaded bag or band)",
+              "sets": 3,
+              "reps": "12-20",
+              "tip": "Hold water jugs, or stand on a band. Lift to shoulder height, lower slowly. Do each arm.",
+              "side": true
+            },
+            {
+              "name": "Plank",
+              "sets": 3,
+              "reps": "30-60 s",
+              "tip": "Straight line from head to heels. Type the seconds in the Reps box."
+            }
+          ]
+        },
+        {
+          "name": "Pull",
+          "sub": "back, biceps",
+          "ex": [
+            {
+              "name": "Pull-ups or inverted rows (sturdy table)",
+              "sets": 4,
+              "reps": "5-12",
+              "tip": "With a bar: pull-ups, or band-assisted. No bar: lie under a very sturdy table, hold the edge and pull your chest up, body straight. Only use a table that cannot slide or tip."
+            },
+            {
+              "name": "One-arm row (backpack or jug)",
+              "sets": 3,
+              "reps": "10-15",
+              "tip": "Hinge forward with one hand on a chair. Pull a loaded backpack or water jug to your hip. Do each arm.",
+              "side": true
+            },
+            {
+              "name": "Prone Y raise",
+              "sets": 3,
+              "reps": "10-15",
+              "tip": "Face down on the floor, lift your arms in a Y with thumbs up. Hold the top for 1 second."
+            },
+            {
+              "name": "Backpack or band curl",
+              "sets": 3,
+              "reps": "12-20",
+              "tip": "Hold a loaded backpack by its handle, or stand on a band. Elbows stay at your sides."
+            },
+            {
+              "name": "Superman hold",
+              "sets": 3,
+              "reps": "20-40 s",
+              "tip": "Lift arms and legs off the floor and hold. Type the seconds in the Reps box."
+            },
+            {
+              "name": "Dead bug",
+              "sets": 3,
+              "reps": "10-15",
+              "tip": "Lower back pressed to the floor. Extend the opposite arm and leg slowly. Do each side.",
+              "side": true
+            }
+          ]
+        },
+        {
+          "name": "Lower 1",
+          "sub": "quads",
+          "ex": [
+            {
+              "name": "Tempo bodyweight squat",
+              "sets": 4,
+              "reps": "15-25",
+              "tip": "3 seconds down, pause at the bottom. Harder: hold a loaded backpack at your chest."
+            },
+            {
+              "name": "Bulgarian split squat (back foot on a chair)",
+              "sets": 3,
+              "reps": "8-15",
+              "tip": "Easier: hold a wall or chair. Harder: loaded backpack. Do each leg.",
+              "side": true
+            },
+            {
+              "name": "Reverse lunge",
+              "sets": 3,
+              "reps": "10-15",
+              "tip": "Step back, knee just above the floor. Harder: loaded backpack. Do each leg.",
+              "side": true
+            },
+            {
+              "name": "Wall sit",
+              "sets": 3,
+              "reps": "40-60 s",
+              "tip": "Thighs parallel to the floor, back flat on the wall. Type the seconds in the Reps box."
+            },
+            {
+              "name": "Step-up (sturdy chair or stairs)",
+              "sets": 3,
+              "reps": "10-15",
+              "tip": "Press through the front heel, no push from the back foot. Do each leg.",
+              "side": true
+            },
+            {
+              "name": "Single-leg calf raise",
+              "sets": 3,
+              "reps": "15-25",
+              "tip": "On a stair edge for the full range, hold the top for 1 second. Do each leg.",
+              "side": true
+            }
+          ]
+        },
+        {
+          "name": "Upper",
+          "sub": "upper body",
+          "ex": [
+            {
+              "name": "Decline push-ups (feet on a chair)",
+              "sets": 4,
+              "reps": "8-15",
+              "tip": "Easier: feet on the floor. Harder: slow 3-second lowering, or a loaded backpack."
+            },
+            {
+              "name": "Pull-ups or inverted rows (sturdy table)",
+              "sets": 4,
+              "reps": "5-12",
+              "tip": "With a bar: pull-ups, or band-assisted. No bar: lie under a very sturdy table, hold the edge and pull your chest up, body straight. Only use a table that cannot slide or tip."
+            },
+            {
+              "name": "Pike push-ups",
+              "sets": 3,
+              "reps": "6-12",
+              "tip": "Hips high, head moves toward the floor between your hands. Easier: feet on the floor. Harder: feet on a chair."
+            },
+            {
+              "name": "Reverse snow angel",
+              "sets": 3,
+              "reps": "12-15",
+              "tip": "Face down, arms by your hips, sweep them overhead with thumbs up and back."
+            },
+            {
+              "name": "Chair dips",
+              "sets": 3,
+              "reps": "8-15",
+              "tip": "Hands on the edge of a sturdy chair or bench, legs bent. Harder: legs straight, or a loaded backpack on your lap."
+            },
+            {
+              "name": "Hollow body hold",
+              "sets": 3,
+              "reps": "20-40 s",
+              "tip": "Lower back flat on the floor, arms and legs low. Easier: bend your knees. Type the seconds in the Reps box."
+            }
+          ]
+        },
+        {
+          "name": "Lower 2",
+          "sub": "hinge and glutes",
+          "ex": [
+            {
+              "name": "Single-leg Romanian deadlift",
+              "sets": 3,
+              "reps": "8-12",
+              "tip": "Hinge at the hip, back leg long. Add a loaded backpack in one hand to progress. Do each leg.",
+              "side": true
+            },
+            {
+              "name": "Single-leg glute bridge",
+              "sets": 3,
+              "reps": "10-15",
+              "tip": "Pause 1 second at the top. Do each leg.",
+              "side": true
+            },
+            {
+              "name": "Hip thrust (shoulders on the couch)",
+              "sets": 4,
+              "reps": "12-20",
+              "tip": "Backpack across your hips to add load. Squeeze at the top."
+            },
+            {
+              "name": "Backpack good morning",
+              "sets": 3,
+              "reps": "12-15",
+              "tip": "Backpack on your back or held on your chest, hinge at the hips with a flat back."
+            },
+            {
+              "name": "Towel hamstring curl",
+              "sets": 3,
+              "reps": "6-12",
+              "tip": "On a smooth floor, heels on a towel. Bridge up, then slide your heels out and back in."
+            },
+            {
+              "name": "Side plank",
+              "sets": 3,
+              "reps": "30-45 s",
+              "tip": "Type the seconds in the Reps box. Do each side.",
+              "side": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "two_cal",
+      "group": "two",
+      "name": "Calisthenics (no gym)",
+      "note": "No gym needed: floor, wall, a sturdy chair, and a backpack or water jugs for load. Same session names as your gym program. Log them the same way: put any added weight in the weight box, or leave it empty for bodyweight. Move to the harder version in the tip once you hit the top reps on every set.",
+      "cal": true,
+      "sessions": [
+        {
+          "name": "Upper A",
+          "sub": "upper body",
+          "ex": [
+            {
+              "name": "Push-ups",
+              "sets": 4,
+              "reps": "8-15",
+              "tip": "Easier: hands on a counter or table, or knees down. Harder: feet on a chair, a 3-second lowering, or a loaded backpack on your back."
+            },
+            {
+              "name": "Pull-ups or inverted rows (sturdy table)",
+              "sets": 4,
+              "reps": "5-12",
+              "tip": "With a bar: pull-ups, or band-assisted. No bar: lie under a very sturdy table, hold the edge and pull your chest up, body straight. Only use a table that cannot slide or tip."
+            },
+            {
+              "name": "Pike push-ups",
+              "sets": 3,
+              "reps": "6-12",
+              "tip": "Hips high, head moves toward the floor between your hands. Easier: feet on the floor. Harder: feet on a chair."
+            },
+            {
+              "name": "One-arm row (backpack or jug)",
+              "sets": 3,
+              "reps": "10-15",
+              "tip": "Hinge forward with one hand on a chair. Pull a loaded backpack or water jug to your hip. Do each arm.",
+              "side": true
+            },
+            {
+              "name": "Lateral raise (water jugs, loaded bag or band)",
+              "sets": 3,
+              "reps": "12-20",
+              "tip": "Hold water jugs, or stand on a band. Lift to shoulder height, lower slowly. Do each arm.",
+              "side": true
+            },
+            {
+              "name": "Chair dips",
+              "sets": 3,
+              "reps": "8-15",
+              "tip": "Hands on the edge of a sturdy chair or bench, legs bent. Harder: legs straight, or a loaded backpack on your lap."
+            },
+            {
+              "name": "Backpack or band curl",
+              "sets": 3,
+              "reps": "12-20",
+              "tip": "Hold a loaded backpack by its handle, or stand on a band. Elbows stay at your sides."
+            }
+          ]
+        },
+        {
+          "name": "Lower A",
+          "sub": "legs",
+          "ex": [
+            {
+              "name": "Tempo bodyweight squat",
+              "sets": 4,
+              "reps": "15-25",
+              "tip": "3 seconds down, pause at the bottom. Harder: hold a loaded backpack at your chest."
+            },
+            {
+              "name": "Reverse lunge",
+              "sets": 3,
+              "reps": "10-15",
+              "tip": "Step back, knee just above the floor. Harder: loaded backpack. Do each leg.",
+              "side": true
+            },
+            {
+              "name": "Single-leg Romanian deadlift",
+              "sets": 3,
+              "reps": "8-12",
+              "tip": "Hinge at the hip, back leg long. Add a loaded backpack in one hand to progress. Do each leg.",
+              "side": true
+            },
+            {
+              "name": "Single-leg glute bridge",
+              "sets": 3,
+              "reps": "10-15",
+              "tip": "Pause 1 second at the top. Do each leg.",
+              "side": true
+            },
+            {
+              "name": "Single-leg calf raise",
+              "sets": 3,
+              "reps": "15-25",
+              "tip": "On a stair edge for the full range, hold the top for 1 second. Do each leg.",
+              "side": true
+            },
+            {
+              "name": "Hollow body hold",
+              "sets": 3,
+              "reps": "20-40 s",
+              "tip": "Lower back flat on the floor, arms and legs low. Easier: bend your knees. Type the seconds in the Reps box."
+            }
+          ]
+        },
+        {
+          "name": "Upper B",
+          "sub": "upper body",
+          "ex": [
+            {
+              "name": "Decline push-ups (feet on a chair)",
+              "sets": 4,
+              "reps": "8-15",
+              "tip": "Easier: feet on the floor. Harder: slow 3-second lowering, or a loaded backpack."
+            },
+            {
+              "name": "Pull-ups or inverted rows (sturdy table)",
+              "sets": 4,
+              "reps": "5-12",
+              "tip": "With a bar: pull-ups, or band-assisted. No bar: lie under a very sturdy table, hold the edge and pull your chest up, body straight. Only use a table that cannot slide or tip."
+            },
+            {
+              "name": "Diamond push-ups",
+              "sets": 3,
+              "reps": "8-15",
+              "tip": "Hands close together under your chest. Easier: on your knees or hands on a counter."
+            },
+            {
+              "name": "Prone Y raise",
+              "sets": 3,
+              "reps": "10-15",
+              "tip": "Face down on the floor, lift your arms in a Y with thumbs up. Hold the top for 1 second."
+            },
+            {
+              "name": "Superman hold",
+              "sets": 3,
+              "reps": "20-40 s",
+              "tip": "Lift arms and legs off the floor and hold. Type the seconds in the Reps box."
+            },
+            {
+              "name": "Dead bug",
+              "sets": 3,
+              "reps": "10-15",
+              "tip": "Lower back pressed to the floor. Extend the opposite arm and leg slowly. Do each side.",
+              "side": true
+            }
+          ]
+        },
+        {
+          "name": "Lower B",
+          "sub": "legs",
+          "ex": [
+            {
+              "name": "Bulgarian split squat (back foot on a chair)",
+              "sets": 3,
+              "reps": "8-15",
+              "tip": "Easier: hold a wall or chair. Harder: loaded backpack. Do each leg.",
+              "side": true
+            },
+            {
+              "name": "Hip thrust (shoulders on the couch)",
+              "sets": 4,
+              "reps": "12-20",
+              "tip": "Backpack across your hips to add load. Squeeze at the top."
+            },
+            {
+              "name": "Step-up (sturdy chair or stairs)",
+              "sets": 3,
+              "reps": "10-15",
+              "tip": "Press through the front heel, no push from the back foot. Do each leg.",
+              "side": true
+            },
+            {
+              "name": "Towel hamstring curl",
+              "sets": 3,
+              "reps": "6-12",
+              "tip": "On a smooth floor, heels on a towel. Bridge up, then slide your heels out and back in."
+            },
+            {
+              "name": "Wall sit",
+              "sets": 3,
+              "reps": "40-60 s",
+              "tip": "Thighs parallel to the floor, back flat on the wall. Type the seconds in the Reps box."
+            },
+            {
+              "name": "Side plank",
+              "sets": 3,
+              "reps": "30-45 s",
+              "tip": "Type the seconds in the Reps box. Do each side.",
+              "side": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "three_cal",
+      "group": "three",
+      "name": "Calisthenics (no gym)",
+      "note": "No gym needed: floor, wall, a sturdy chair, and a backpack or water jugs for load. Same session names as your gym program. Log them the same way: put any added weight in the weight box, or leave it empty for bodyweight. Move to the harder version in the tip once you hit the top reps on every set.",
+      "cal": true,
+      "sessions": [
+        {
+          "name": "Lift A",
+          "sub": "upper emphasis",
+          "ex": [
+            {
+              "name": "Push-ups",
+              "sets": 4,
+              "reps": "8-15",
+              "tip": "Easier: hands on a counter or table, or knees down. Harder: feet on a chair, a 3-second lowering, or a loaded backpack on your back."
+            },
+            {
+              "name": "Pull-ups or inverted rows (sturdy table)",
+              "sets": 4,
+              "reps": "5-12",
+              "tip": "With a bar: pull-ups, or band-assisted. No bar: lie under a very sturdy table, hold the edge and pull your chest up, body straight. Only use a table that cannot slide or tip."
+            },
+            {
+              "name": "Pike push-ups",
+              "sets": 3,
+              "reps": "6-12",
+              "tip": "Hips high, head moves toward the floor between your hands. Easier: feet on the floor. Harder: feet on a chair."
+            },
+            {
+              "name": "One-arm row (backpack or jug)",
+              "sets": 3,
+              "reps": "10-15",
+              "tip": "Hinge forward with one hand on a chair. Pull a loaded backpack or water jug to your hip. Do each arm.",
+              "side": true
+            },
+            {
+              "name": "Lateral raise (water jugs, loaded bag or band)",
+              "sets": 3,
+              "reps": "12-20",
+              "tip": "Hold water jugs, or stand on a band. Lift to shoulder height, lower slowly. Do each arm.",
+              "side": true
+            },
+            {
+              "name": "Chair dips",
+              "sets": 3,
+              "reps": "8-15",
+              "tip": "Hands on the edge of a sturdy chair or bench, legs bent. Harder: legs straight, or a loaded backpack on your lap."
+            },
+            {
+              "name": "Plank",
+              "sets": 3,
+              "reps": "30-60 s",
+              "tip": "Straight line from head to heels. Type the seconds in the Reps box."
+            }
+          ]
+        },
+        {
+          "name": "Lift B",
+          "sub": "legs emphasis",
+          "ex": [
+            {
+              "name": "Tempo bodyweight squat",
+              "sets": 4,
+              "reps": "15-25",
+              "tip": "3 seconds down, pause at the bottom. Harder: hold a loaded backpack at your chest."
+            },
+            {
+              "name": "Bulgarian split squat (back foot on a chair)",
+              "sets": 3,
+              "reps": "8-15",
+              "tip": "Easier: hold a wall or chair. Harder: loaded backpack. Do each leg.",
+              "side": true
+            },
+            {
+              "name": "Hip thrust (shoulders on the couch)",
+              "sets": 4,
+              "reps": "12-20",
+              "tip": "Backpack across your hips to add load. Squeeze at the top."
+            },
+            {
+              "name": "Reverse lunge",
+              "sets": 3,
+              "reps": "10-15",
+              "tip": "Step back, knee just above the floor. Harder: loaded backpack. Do each leg.",
+              "side": true
+            },
+            {
+              "name": "Single-leg calf raise",
+              "sets": 3,
+              "reps": "15-25",
+              "tip": "On a stair edge for the full range, hold the top for 1 second. Do each leg.",
+              "side": true
+            },
+            {
+              "name": "Wall sit",
+              "sets": 3,
+              "reps": "40-60 s",
+              "tip": "Thighs parallel to the floor, back flat on the wall. Type the seconds in the Reps box."
+            },
+            {
+              "name": "Dead bug",
+              "sets": 3,
+              "reps": "10-15",
+              "tip": "Lower back pressed to the floor. Extend the opposite arm and leg slowly. Do each side.",
+              "side": true
+            }
+          ]
+        },
+        {
+          "name": "Lift C",
+          "sub": "hinge and upper",
+          "ex": [
+            {
+              "name": "Single-leg Romanian deadlift",
+              "sets": 3,
+              "reps": "8-12",
+              "tip": "Hinge at the hip, back leg long. Add a loaded backpack in one hand to progress. Do each leg.",
+              "side": true
+            },
+            {
+              "name": "Decline push-ups (feet on a chair)",
+              "sets": 4,
+              "reps": "8-15",
+              "tip": "Easier: feet on the floor. Harder: slow 3-second lowering, or a loaded backpack."
+            },
+            {
+              "name": "Pull-ups or inverted rows (sturdy table)",
+              "sets": 4,
+              "reps": "5-12",
+              "tip": "With a bar: pull-ups, or band-assisted. No bar: lie under a very sturdy table, hold the edge and pull your chest up, body straight. Only use a table that cannot slide or tip."
+            },
+            {
+              "name": "Single-leg glute bridge",
+              "sets": 3,
+              "reps": "10-15",
+              "tip": "Pause 1 second at the top. Do each leg.",
+              "side": true
+            },
+            {
+              "name": "Backpack good morning",
+              "sets": 3,
+              "reps": "12-15",
+              "tip": "Backpack on your back or held on your chest, hinge at the hips with a flat back."
+            },
+            {
+              "name": "Prone Y raise",
+              "sets": 3,
+              "reps": "10-15",
+              "tip": "Face down on the floor, lift your arms in a Y with thumbs up. Hold the top for 1 second."
+            },
+            {
+              "name": "Hollow body hold",
+              "sets": 3,
+              "reps": "20-40 s",
+              "tip": "Lower back flat on the floor, arms and legs low. Easier: bend your knees. Type the seconds in the Reps box."
             }
           ]
         }
