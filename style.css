@@ -142,3 +142,7 @@ input.pin{display:block;width:150px;margin-top:4px;font:700 28px/1 var(--body);l
 .pvbar{display:flex;gap:8px;align-items:center;margin-bottom:10px}.pvbar .sp{flex:1}
 .pbig{display:block;max-width:100%;max-height:72vh;margin:0 auto;border-radius:4px}
 .pcmp{display:flex;gap:8px;align-items:flex-start}.pcol{flex:1;min-width:0;text-align:center}.pcol .pbig{max-height:80vh;width:100%;object-fit:contain}
+
+.rs{display:flex;gap:12px;align-items:center}
+.rs .ico{flex:none;width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:#111;border:1px solid var(--line);border-radius:10px}
+.rimg{width:100%;max-height:220px;object-fit:cover;border-radius:var(--r);margin:8px 0}

@@ -20,7 +20,7 @@
                  id, name, items (description), kcal, p (protein), f (fat),
                  c (carbs). Ids such as "B3" are referenced by the week table.
      week        the meal week table: [day, B, L, S, D, "P/F/C", "kcal"].
-     trendyRecipes  Recipes tab: [{name, tag, kcal, p, f, c, per, time, fits, ingredients, steps, tip}], plus trendyIntro and targets
+     trendyRecipes  Recipes tab (optional img: a photo URL or file name per recipe): [{name, tag, kcal, p, f, c, per, time, fits, ingredients, steps, tip}], plus trendyIntro and targets
    stores      grocery lists: [{name, items:[text]}]. Write a link as
                  [[label|https://...]]; it becomes a clickable link.
      swaps       equipment swaps: [exercise, alternative].
@@ -1318,6 +1318,148 @@ const DATA = {
       "tip": "Use corn flakes instead of panko for extra crunch."
     },
     {
+      "name": "Buffalo ranch chicken tenders",
+      "tag": "Chicken",
+      "kcal": 395,
+      "p": 65,
+      "f": 5,
+      "c": 17,
+      "per": "per serving, serves 1",
+      "time": "25 min",
+      "fits": "High protein. Very low fat. Works as a meal.",
+      "ingredients": [
+        "250 g chicken tenderloins",
+        "1 egg white",
+        "20 g panko",
+        "2 tbsp hot sauce",
+        "40 g Greek yogurt ranch (see Sauces)"
+      ],
+      "steps": [
+        "Heat the oven to 220 C (425 F).",
+        "Coat the tenders in egg white, then panko with garlic powder and paprika. Bake on a sprayed tray 15 minutes, flipping once.",
+        "Toss in the hot sauce and serve with the ranch."
+      ],
+      "tip": "Use corn flakes in place of panko for more crunch."
+    },
+    {
+      "name": "Chicken Caesar lettuce boats",
+      "tag": "Chicken",
+      "kcal": 254,
+      "p": 42,
+      "f": 6,
+      "c": 6,
+      "per": "per serving, serves 1",
+      "time": "15 min",
+      "fits": "High protein.",
+      "ingredients": [
+        "150 g chicken breast, grilled and sliced",
+        "100 g romaine leaves",
+        "40 g Greek yogurt",
+        "8 g grated parmesan",
+        "1 tbsp lemon juice, garlic, pepper"
+      ],
+      "steps": [
+        "Whisk the yogurt, lemon, garlic, parmesan and pepper into a dressing.",
+        "Grill the chicken 5 to 6 minutes a side, then slice.",
+        "Spoon chicken and dressing into romaine leaves."
+      ],
+      "tip": ""
+    },
+    {
+      "name": "Sheet-pan chicken fajitas",
+      "tag": "Chicken",
+      "kcal": 368,
+      "p": 40,
+      "f": 16,
+      "c": 17,
+      "per": "per serving, serves 1",
+      "time": "25 min",
+      "fits": "High protein. Works as a meal.",
+      "ingredients": [
+        "200 g chicken thighs, sliced",
+        "200 g sliced peppers and onion",
+        "1 tsp avocado oil",
+        "Juice of half a lime",
+        "1 tsp each chili powder, cumin, paprika, garlic powder"
+      ],
+      "steps": [
+        "Heat the oven to 230 C (450 F).",
+        "Toss everything on a tray. Roast 20 minutes, stirring once.",
+        "Eat as is or with lettuce or low-carb tortillas."
+      ],
+      "tip": "Tortillas are extra: 70 kcal each."
+    },
+    {
+      "name": "Honey garlic chicken and broccoli",
+      "tag": "Chicken",
+      "kcal": 323,
+      "p": 42,
+      "f": 11,
+      "c": 16,
+      "per": "per serving, serves 1",
+      "time": "25 min",
+      "fits": "High protein. Works as a meal.",
+      "ingredients": [
+        "200 g chicken thighs, cubed",
+        "100 g broccoli",
+        "10 g honey",
+        "15 g soy sauce, garlic, ginger"
+      ],
+      "steps": [
+        "Brown the chicken in a nonstick pan 6 to 7 minutes.",
+        "Add the broccoli and a splash of water, cover 3 minutes.",
+        "Stir in the honey, soy, garlic and ginger and cook until glossy."
+      ],
+      "tip": "Cut the honey to 5 g to save about 4 g of carbs."
+    },
+    {
+      "name": "Greek chicken skewers with tzatziki",
+      "tag": "Chicken",
+      "kcal": 331,
+      "p": 44,
+      "f": 16,
+      "c": 5,
+      "per": "per serving, serves 2",
+      "time": "30 min plus marinating",
+      "fits": "High protein. Works as a meal.",
+      "ingredients": [
+        "400 g chicken thighs, cubed",
+        "120 g Greek yogurt, split between marinade and sauce",
+        "80 g cucumber, grated",
+        "2 tbsp lemon juice, garlic, oregano",
+        "2 tsp avocado oil"
+      ],
+      "steps": [
+        "Marinate the chicken with half the yogurt, lemon, oil, garlic and oregano for 30 minutes or overnight.",
+        "Thread on skewers. Grill or air-fry at 200 C for 12 minutes, turning once.",
+        "Stir the rest of the yogurt with the cucumber and a pinch of salt for tzatziki."
+      ],
+      "tip": ""
+    },
+    {
+      "name": "Popcorn chicken bites",
+      "tag": "Chicken",
+      "kcal": 350,
+      "p": 50,
+      "f": 4,
+      "c": 26,
+      "per": "per serving, serves 1",
+      "time": "20 min",
+      "fits": "High protein. Very low fat. Works as a meal.",
+      "ingredients": [
+        "200 g chicken tenderloins, cut into bites",
+        "1 egg white",
+        "30 g plain corn flakes, crushed",
+        "Garlic powder, paprika, salt"
+      ],
+      "steps": [
+        "Dip the bites in egg white, then the seasoned crumbs.",
+        "Air-fry at 200 C for 8 to 10 minutes, shaking halfway.",
+        "Serve with the Cane's style sauce."
+      ],
+      "tip": ""
+    },
+    {
       "name": "Crunchy corn flake shrimp",
       "tag": "Seafood",
       "kcal": 325,
@@ -1340,6 +1482,173 @@ const DATA = {
         "Cook 6 to 8 minutes, turning once, until pink and crisp. Serve with the ranch."
       ],
       "tip": ""
+    },
+    {
+      "name": "Garlic shrimp zucchini noodles",
+      "tag": "Seafood",
+      "kcal": 280,
+      "p": 41,
+      "f": 9,
+      "c": 9,
+      "per": "per serving, serves 1",
+      "time": "15 min",
+      "fits": "High protein.",
+      "ingredients": [
+        "200 g raw shrimp",
+        "250 g spiralized zucchini",
+        "1 tsp avocado oil",
+        "1 tbsp lemon juice, garlic, chili flakes",
+        "5 g parmesan"
+      ],
+      "steps": [
+        "Saute the garlic in the oil, add the shrimp and cook 2 minutes a side.",
+        "Toss in the zucchini noodles 1 to 2 minutes, then the lemon.",
+        "Top with parmesan."
+      ],
+      "tip": ""
+    },
+    {
+      "name": "Salmon sushi bowl",
+      "tag": "Seafood",
+      "kcal": 498,
+      "p": 35,
+      "f": 24,
+      "c": 34,
+      "per": "per serving, serves 1",
+      "time": "20 min",
+      "fits": "Works as a meal.",
+      "ingredients": [
+        "150 g Atlantic salmon, baked or air-fried",
+        "100 g cooked rice",
+        "60 g cucumber",
+        "30 g avocado",
+        "10 g soy sauce",
+        "5 g sriracha"
+      ],
+      "steps": [
+        "Air-fry the salmon at 200 C for 8 minutes, then flake it.",
+        "Stack rice, cucumber, avocado and salmon.",
+        "Drizzle with soy and sriracha."
+      ],
+      "tip": "Mash the salmon with sriracha for a spicy salmon topping."
+    },
+    {
+      "name": "Hot honey salmon bites",
+      "tag": "Seafood",
+      "kcal": 326,
+      "p": 30,
+      "f": 20,
+      "c": 7,
+      "per": "per serving, serves 1",
+      "time": "15 min",
+      "fits": "Works as a meal.",
+      "ingredients": [
+        "150 g Atlantic salmon, cubed",
+        "8 g honey",
+        "15 g hot sauce",
+        "Garlic powder, salt"
+      ],
+      "steps": [
+        "Season the salmon cubes and air-fry at 200 C for 6 to 7 minutes.",
+        "Toss with the honey and hot sauce."
+      ],
+      "tip": "Salmon is higher in fat, so keep the rest of the meal lean."
+    },
+    {
+      "name": "Tuna salad cucumber boats",
+      "tag": "Seafood",
+      "kcal": 186,
+      "p": 36,
+      "f": 2,
+      "c": 8,
+      "per": "per serving, serves 1",
+      "time": "10 min",
+      "fits": "Very low fat. Light enough for a snack.",
+      "ingredients": [
+        "120 g canned tuna in water, drained",
+        "50 g Greek yogurt",
+        "5 g mustard",
+        "150 g cucumber",
+        "20 g diced pickles"
+      ],
+      "steps": [
+        "Mix the tuna, yogurt, mustard and pickles.",
+        "Halve the cucumber lengthwise, scoop the seeds and fill."
+      ],
+      "tip": "Add hot sauce or dill."
+    },
+    {
+      "name": "Crispy fish tacos with slaw",
+      "tag": "Seafood",
+      "kcal": 384,
+      "p": 46,
+      "f": 7,
+      "c": 45,
+      "per": "per serving, serves 1",
+      "time": "25 min",
+      "fits": "High protein. Works as a meal.",
+      "ingredients": [
+        "150 g cod",
+        "1 egg white",
+        "20 g corn flakes, crushed",
+        "2 low-carb tortillas",
+        "50 g shredded cabbage",
+        "30 g Greek yogurt and lime"
+      ],
+      "steps": [
+        "Cut the cod into strips, dip in egg white, then in crumbs.",
+        "Air-fry at 200 C for 8 minutes.",
+        "Fill tortillas with fish, slaw and the yogurt mixed with lime."
+      ],
+      "tip": ""
+    },
+    {
+      "name": "Shrimp fajita skillet",
+      "tag": "Seafood",
+      "kcal": 288,
+      "p": 38,
+      "f": 7,
+      "c": 17,
+      "per": "per serving, serves 1",
+      "time": "15 min",
+      "fits": "",
+      "ingredients": [
+        "200 g raw shrimp",
+        "200 g peppers and onion",
+        "1 tsp avocado oil",
+        "Juice of half a lime",
+        "Chili powder, cumin, garlic powder"
+      ],
+      "steps": [
+        "Cook the vegetables in a hot pan 5 minutes.",
+        "Add the shrimp and spices for 3 minutes.",
+        "Finish with lime."
+      ],
+      "tip": ""
+    },
+    {
+      "name": "Lemon salmon and sweet potato tray",
+      "tag": "Seafood",
+      "kcal": 507,
+      "p": 35,
+      "f": 25,
+      "c": 37,
+      "per": "per serving, serves 1",
+      "time": "30 min",
+      "fits": "Works as a meal.",
+      "ingredients": [
+        "150 g Atlantic salmon",
+        "150 g sweet potato, cubed",
+        "100 g broccoli",
+        "1 tsp avocado oil",
+        "Lemon, garlic, salt"
+      ],
+      "steps": [
+        "Heat the oven to 220 C (425 F).",
+        "Roast the sweet potato and oil 15 minutes.",
+        "Add the salmon and broccoli. Roast 10 to 12 minutes more."
+      ],
+      "tip": "Higher carb, so use it on a training day."
     },
     {
       "name": "Greek yogurt ranch",
@@ -1409,6 +1718,132 @@ const DATA = {
       "steps": [
         "Stir together and chill.",
         "Taste and add pepper until it has some bite."
+      ],
+      "tip": ""
+    },
+    {
+      "name": "Hot honey sauce",
+      "tag": "Sauces",
+      "kcal": 61,
+      "p": 0,
+      "f": 0,
+      "c": 16,
+      "per": "per 2 tbsp, makes about 4 tbsp",
+      "time": "5 min",
+      "fits": "Very low fat. Light enough for a snack.",
+      "ingredients": [
+        "40 g honey",
+        "30 g hot sauce",
+        "1 tsp apple cider vinegar"
+      ],
+      "steps": [
+        "Warm the honey 15 seconds.",
+        "Stir in the hot sauce and vinegar."
+      ],
+      "tip": "The sweet, spicy glaze for tenders, salmon and shrimp. Use 1 tbsp per serving to halve these numbers."
+    },
+    {
+      "name": "Buffalo ranch",
+      "tag": "Sauces",
+      "kcal": 16,
+      "p": 3,
+      "f": 0,
+      "c": 1,
+      "per": "per 2 tbsp, makes about 12 tbsp",
+      "time": "5 min",
+      "fits": "Very low fat. Light enough for a snack.",
+      "ingredients": [
+        "170 g Greek yogurt",
+        "45 g hot sauce",
+        "Dill, garlic powder, onion powder"
+      ],
+      "steps": [
+        "Stir everything together and chill."
+      ],
+      "tip": ""
+    },
+    {
+      "name": "Chipotle ranch",
+      "tag": "Sauces",
+      "kcal": 17,
+      "p": 3,
+      "f": 0,
+      "c": 1,
+      "per": "per 2 tbsp, makes about 12 tbsp",
+      "time": "5 min",
+      "fits": "Very low fat. Light enough for a snack.",
+      "ingredients": [
+        "170 g Greek yogurt",
+        "20 g chipotle in adobo, minced",
+        "1 tbsp lime juice",
+        "Garlic powder"
+      ],
+      "steps": [
+        "Blend or stir until smooth."
+      ],
+      "tip": ""
+    },
+    {
+      "name": "Burger sauce",
+      "tag": "Sauces",
+      "kcal": 17,
+      "p": 2,
+      "f": 0,
+      "c": 2,
+      "per": "per 2 tbsp, makes about 12 tbsp",
+      "time": "5 min",
+      "fits": "Very low fat. Light enough for a snack.",
+      "ingredients": [
+        "120 g Greek yogurt",
+        "30 g ketchup",
+        "10 g mustard",
+        "20 g diced pickles",
+        "Paprika, onion powder"
+      ],
+      "steps": [
+        "Mix and chill 10 minutes."
+      ],
+      "tip": "Works on smash burger burritos and bowls."
+    },
+    {
+      "name": "Tzatziki",
+      "tag": "Sauces",
+      "kcal": 21,
+      "p": 3,
+      "f": 0,
+      "c": 2,
+      "per": "per 2 tbsp, makes about 12 tbsp",
+      "time": "5 min",
+      "fits": "Very low fat. Light enough for a snack.",
+      "ingredients": [
+        "200 g Greek yogurt",
+        "100 g cucumber, grated and squeezed",
+        "1 tbsp lemon juice",
+        "Garlic, dill, salt"
+      ],
+      "steps": [
+        "Squeeze the water from the cucumber.",
+        "Stir everything together."
+      ],
+      "tip": ""
+    },
+    {
+      "name": "Honey mustard",
+      "tag": "Sauces",
+      "kcal": 23,
+      "p": 2,
+      "f": 0,
+      "c": 4,
+      "per": "per 2 tbsp, makes about 12 tbsp",
+      "time": "5 min",
+      "fits": "Very low fat. Light enough for a snack.",
+      "ingredients": [
+        "120 g Greek yogurt",
+        "20 g mustard",
+        "20 g honey"
+      ],
+      "steps": [
+        "Whisk together and chill."
       ],
       "tip": ""
     },
@@ -1489,6 +1924,127 @@ const DATA = {
       "tip": ""
     },
     {
+      "name": "Chicken fajita burrito",
+      "tag": "Burritos",
+      "kcal": 387,
+      "p": 43,
+      "f": 14,
+      "c": 35,
+      "per": "per burrito",
+      "time": "20 min",
+      "fits": "High protein. Works as a meal. Uses 2 low-carb tortillas (70 kcal each, check your label).",
+      "ingredients": [
+        "150 g chicken thighs, sliced",
+        "100 g peppers and onion",
+        "2 low-carb tortillas",
+        "30 g Greek yogurt",
+        "30 g salsa"
+      ],
+      "steps": [
+        "Saute the chicken with fajita seasoning 6 minutes, add the vegetables for 4 more.",
+        "Fill the tortillas, add yogurt and salsa, roll."
+      ],
+      "tip": ""
+    },
+    {
+      "name": "Smash burger burrito",
+      "tag": "Burritos",
+      "kcal": 437,
+      "p": 47,
+      "f": 20,
+      "c": 29,
+      "per": "per burrito",
+      "time": "20 min",
+      "fits": "High protein. Works as a meal. Uses 2 low-carb tortillas (70 kcal each, check your label).",
+      "ingredients": [
+        "150 g 93/7 ground beef",
+        "2 low-carb tortillas",
+        "20 g part-skim mozzarella",
+        "20 g pickles",
+        "10 g ketchup",
+        "5 g mustard",
+        "20 g lettuce"
+      ],
+      "steps": [
+        "Smash the beef thin in a hot pan with salt and pepper, 2 minutes a side.",
+        "Melt the cheese on top.",
+        "Chop and roll in the tortillas with pickles, lettuce, ketchup and mustard."
+      ],
+      "tip": "Use the Burger sauce in place of ketchup."
+    },
+    {
+      "name": "Buffalo chicken burrito",
+      "tag": "Burritos",
+      "kcal": 333,
+      "p": 47,
+      "f": 9,
+      "c": 27,
+      "per": "per burrito",
+      "time": "20 min",
+      "fits": "High protein. Works as a meal. Uses 2 low-carb tortillas (70 kcal each, check your label).",
+      "ingredients": [
+        "150 g chicken tenderloins, cooked and shredded",
+        "20 g hot sauce",
+        "40 g Greek yogurt ranch",
+        "2 low-carb tortillas",
+        "30 g lettuce"
+      ],
+      "steps": [
+        "Toss the chicken with the hot sauce.",
+        "Add ranch and lettuce, roll up."
+      ],
+      "tip": ""
+    },
+    {
+      "name": "Crispy shrimp burrito",
+      "tag": "Burritos",
+      "kcal": 387,
+      "p": 45,
+      "f": 8,
+      "c": 45,
+      "per": "per burrito",
+      "time": "20 min",
+      "fits": "High protein. Works as a meal. Uses 2 low-carb tortillas (70 kcal each, check your label).",
+      "ingredients": [
+        "150 g shrimp",
+        "2 low-carb tortillas",
+        "40 g cabbage slaw",
+        "30 g Greek yogurt",
+        "10 g hot sauce",
+        "20 g corn flakes, crushed",
+        "1 egg white"
+      ],
+      "steps": [
+        "Coat the shrimp in egg white and crumbs, air-fry at 200 C for 6 minutes.",
+        "Roll with slaw and the yogurt mixed with hot sauce."
+      ],
+      "tip": ""
+    },
+    {
+      "name": "Steak and egg breakfast burrito",
+      "tag": "Burritos",
+      "kcal": 402,
+      "p": 49,
+      "f": 15,
+      "c": 27,
+      "per": "per burrito",
+      "time": "20 min",
+      "fits": "High protein. Works as a meal. Uses 2 low-carb tortillas (70 kcal each, check your label).",
+      "ingredients": [
+        "100 g sirloin, diced",
+        "1 egg",
+        "100 g egg whites",
+        "2 low-carb tortillas",
+        "30 g salsa"
+      ],
+      "steps": [
+        "Sear the steak 2 minutes and set aside.",
+        "Scramble the eggs, add the steak and salsa.",
+        "Roll in the tortillas."
+      ],
+      "tip": ""
+    },
+    {
       "name": "Cottage cheese chicken wrap",
       "tag": "Wraps and bowls",
       "kcal": 335,
@@ -1537,6 +2093,152 @@ const DATA = {
       "tip": ""
     },
     {
+      "name": "Teriyaki-style chicken rice bowl",
+      "tag": "Wraps and bowls",
+      "kcal": 411,
+      "p": 36,
+      "f": 9,
+      "c": 48,
+      "per": "per bowl",
+      "time": "25 min",
+      "fits": "Works as a meal.",
+      "ingredients": [
+        "150 g chicken thighs",
+        "120 g cooked rice",
+        "100 g broccoli",
+        "15 g soy sauce",
+        "8 g honey",
+        "Garlic and ginger"
+      ],
+      "steps": [
+        "Cook the chicken 6 minutes, add the broccoli and sauce, cook 3 minutes.",
+        "Serve over rice."
+      ],
+      "tip": "Use cauliflower rice to cut the carbs by about 30 g."
+    },
+    {
+      "name": "Greek chicken bowl",
+      "tag": "Wraps and bowls",
+      "kcal": 306,
+      "p": 38,
+      "f": 13,
+      "c": 12,
+      "per": "per bowl",
+      "time": "25 min",
+      "fits": "Works as a meal.",
+      "ingredients": [
+        "150 g chicken thighs, grilled",
+        "100 g cauliflower rice",
+        "60 g cucumber",
+        "60 g tomato",
+        "20 g feta",
+        "40 g Greek yogurt"
+      ],
+      "steps": [
+        "Build the bowl and spoon the yogurt over the top.",
+        "Season with lemon, oregano and salt."
+      ],
+      "tip": ""
+    },
+    {
+      "name": "Big Mac lettuce bowl",
+      "tag": "Wraps and bowls",
+      "kcal": 342,
+      "p": 42,
+      "f": 14,
+      "c": 11,
+      "per": "per bowl",
+      "time": "25 min",
+      "fits": "High protein. Works as a meal.",
+      "ingredients": [
+        "150 g 93/7 ground beef",
+        "100 g romaine, chopped",
+        "20 g pickles",
+        "20 g part-skim mozzarella",
+        "20 g ketchup",
+        "40 g Greek yogurt",
+        "5 g mustard"
+      ],
+      "steps": [
+        "Brown the beef and drain.",
+        "Top the lettuce with beef, cheese and pickles, then drizzle the sauce (yogurt, ketchup, mustard)."
+      ],
+      "tip": ""
+    },
+    {
+      "name": "Egg roll in a bowl",
+      "tag": "Wraps and bowls",
+      "kcal": 276,
+      "p": 38,
+      "f": 9,
+      "c": 11,
+      "per": "per bowl",
+      "time": "25 min",
+      "fits": "",
+      "ingredients": [
+        "150 g extra-lean ground chicken",
+        "150 g cabbage slaw mix",
+        "15 g soy sauce",
+        "5 g sriracha",
+        "1 tsp avocado oil",
+        "Garlic and ginger"
+      ],
+      "steps": [
+        "Brown the chicken in the oil.",
+        "Add the slaw, soy, garlic and ginger, cook until just wilted.",
+        "Finish with sriracha."
+      ],
+      "tip": ""
+    },
+    {
+      "name": "Steak fajita bowl, cauliflower rice",
+      "tag": "Wraps and bowls",
+      "kcal": 328,
+      "p": 36,
+      "f": 12,
+      "c": 21,
+      "per": "per bowl",
+      "time": "25 min",
+      "fits": "Works as a meal.",
+      "ingredients": [
+        "150 g sirloin, sliced",
+        "150 g cauliflower rice",
+        "100 g peppers and onion",
+        "40 g salsa",
+        "30 g avocado"
+      ],
+      "steps": [
+        "Sear the steak 2 minutes a side and slice.",
+        "Cook the vegetables and cauliflower rice 5 minutes.",
+        "Top with steak, salsa and avocado."
+      ],
+      "tip": ""
+    },
+    {
+      "name": "Greek yogurt chicken salad wrap",
+      "tag": "Wraps and bowls",
+      "kcal": 376,
+      "p": 50,
+      "f": 10,
+      "c": 33,
+      "per": "per bowl",
+      "time": "25 min",
+      "fits": "High protein. Works as a meal.",
+      "ingredients": [
+        "150 g cooked chicken breast, shredded (raw weight)",
+        "50 g Greek yogurt",
+        "5 g mustard",
+        "50 g apple, diced",
+        "2 low-carb tortillas",
+        "Celery, pepper"
+      ],
+      "steps": [
+        "Mix the chicken, yogurt, mustard and apple.",
+        "Spoon into the tortillas and fold."
+      ],
+      "tip": "Make a double batch for lunches."
+    },
+    {
       "name": "Strawberry protein ice cream",
       "tag": "Dessert",
       "kcal": 130,
@@ -1557,6 +2259,159 @@ const DATA = {
         "Let it sit 5 minutes before scooping."
       ],
       "tip": "Blend it in a food processor right before eating for a soft-serve texture."
+    },
+    {
+      "name": "Greek yogurt bark",
+      "tag": "Dessert",
+      "kcal": 92,
+      "p": 10,
+      "f": 2,
+      "c": 9,
+      "per": "per serving, serves 2",
+      "time": "10 min plus freezing",
+      "fits": "Very low fat. Light enough for a snack.",
+      "ingredients": [
+        "200 g Greek yogurt",
+        "40 g blueberries",
+        "10 g dark chocolate chips",
+        "Cinnamon"
+      ],
+      "steps": [
+        "Spread the yogurt on parchment, 1 cm thick.",
+        "Top with the fruit and chocolate.",
+        "Freeze 2 hours and break into pieces."
+      ],
+      "tip": ""
+    },
+    {
+      "name": "Chocolate mousse",
+      "tag": "Dessert",
+      "kcal": 124,
+      "p": 20,
+      "f": 1,
+      "c": 12,
+      "per": "per serving",
+      "time": "10 min",
+      "fits": "Very low fat. Light enough for a snack.",
+      "ingredients": [
+        "200 g Greek yogurt",
+        "8 g cocoa powder",
+        "Sweetener and vanilla to taste"
+      ],
+      "steps": [
+        "Whisk everything until smooth.",
+        "Chill 20 minutes."
+      ],
+      "tip": ""
+    },
+    {
+      "name": "Cinnamon roll yogurt bowl",
+      "tag": "Dessert",
+      "kcal": 159,
+      "p": 20,
+      "f": 2,
+      "c": 17,
+      "per": "per serving",
+      "time": "10 min",
+      "fits": "Very low fat. Light enough for a snack.",
+      "ingredients": [
+        "200 g Greek yogurt",
+        "15 g light cream cheese",
+        "8 g honey",
+        "1 tsp cinnamon"
+      ],
+      "steps": [
+        "Stir the cream cheese and honey into the yogurt.",
+        "Swirl the cinnamon through the top."
+      ],
+      "tip": ""
+    },
+    {
+      "name": "Frozen yogurt strawberries",
+      "tag": "Dessert",
+      "kcal": 150,
+      "p": 9,
+      "f": 4,
+      "c": 19,
+      "per": "per serving",
+      "time": "10 min plus freezing",
+      "fits": "Very low fat. Light enough for a snack.",
+      "ingredients": [
+        "150 g fresh strawberries",
+        "80 g Greek yogurt",
+        "10 g dark chocolate"
+      ],
+      "steps": [
+        "Dip the strawberries in the yogurt.",
+        "Freeze 1 hour on parchment.",
+        "Drizzle with melted chocolate."
+      ],
+      "tip": ""
+    },
+    {
+      "name": "Chocolate banana nice cream",
+      "tag": "Dessert",
+      "kcal": 154,
+      "p": 12,
+      "f": 1,
+      "c": 29,
+      "per": "per serving",
+      "time": "10 min",
+      "fits": "Very low fat. Light enough for a snack.",
+      "ingredients": [
+        "100 g frozen banana",
+        "100 g Greek yogurt",
+        "5 g cocoa powder"
+      ],
+      "steps": [
+        "Blend all three until it looks like soft serve.",
+        "Eat right away or freeze 20 minutes."
+      ],
+      "tip": ""
+    },
+    {
+      "name": "Baked cinnamon apple with cream",
+      "tag": "Dessert",
+      "kcal": 169,
+      "p": 10,
+      "f": 0,
+      "c": 35,
+      "per": "per serving",
+      "time": "10 min",
+      "fits": "Very low fat. Light enough for a snack.",
+      "ingredients": [
+        "180 g apple, sliced",
+        "100 g Greek yogurt",
+        "5 g honey",
+        "1 tsp cinnamon"
+      ],
+      "steps": [
+        "Bake the apple with cinnamon at 190 C for 20 minutes.",
+        "Top with yogurt and a drizzle of honey."
+      ],
+      "tip": ""
+    },
+    {
+      "name": "Peanut butter cup yogurt",
+      "tag": "Dessert",
+      "kcal": 161,
+      "p": 19,
+      "f": 6,
+      "c": 11,
+      "per": "per serving",
+      "time": "10 min",
+      "fits": "Light enough for a snack.",
+      "ingredients": [
+        "170 g Greek yogurt",
+        "10 g peanut butter",
+        "5 g cocoa powder",
+        "Sweetener"
+      ],
+      "steps": [
+        "Stir the cocoa and sweetener into the yogurt.",
+        "Swirl in the peanut butter."
+      ],
+      "tip": "Peanut butter is the only added fat here, so measure it."
     }
   ],
   "stores": [
@@ -1601,7 +2456,8 @@ const DATA = {
         "[[Canned black beans|https://www.walmart.com/search?q=canned+black+beans]], 1 can, plus [[salsa|https://www.walmart.com/search?q=salsa]], hot sauce and spices",
         "[[Chobani plain nonfat Greek yogurt|https://www.walmart.com/search?q=chobani+plain+nonfat+greek+yogurt]], 2.4 kg, if Costco/Sam's does not have it (tubs are cheaper than cups)",
         "[[Chicken tenderloins|https://www.walmart.com/search?q=chicken+tenderloins]], 500 g for the hot honey tenders (or buy at Costco/Sam's)",
-        "Recipe extras (optional): [[plain corn flakes|https://www.walmart.com/search?q=plain+corn+flakes]], [[honey|https://www.walmart.com/search?q=honey]], [[hot sauce|https://www.walmart.com/search?q=frank%27s+hot+sauce]], [[chipotle in adobo|https://www.walmart.com/search?q=chipotle+in+adobo]], [[low-sugar marinara|https://www.walmart.com/search?q=low+sugar+marinara]], [[2% cottage cheese|https://www.walmart.com/search?q=2%25+cottage+cheese]]"
+        "Recipe extras (optional): [[plain corn flakes|https://www.walmart.com/search?q=plain+corn+flakes]], [[honey|https://www.walmart.com/search?q=honey]], [[hot sauce|https://www.walmart.com/search?q=frank%27s+hot+sauce]], [[chipotle in adobo|https://www.walmart.com/search?q=chipotle+in+adobo]], [[low-sugar marinara|https://www.walmart.com/search?q=low+sugar+marinara]], [[2% cottage cheese|https://www.walmart.com/search?q=2%25+cottage+cheese]]",
+        "Recipe extras, part 2 (optional): [[low-carb tortillas|https://www.walmart.com/search?q=low+carb+tortillas]], [[feta|https://www.walmart.com/search?q=feta+cheese]], [[unsweetened cocoa|https://www.walmart.com/search?q=unsweetened+cocoa+powder]], [[light cream cheese|https://www.walmart.com/search?q=light+cream+cheese]], [[pickles|https://www.walmart.com/search?q=dill+pickles]], [[coleslaw mix|https://www.walmart.com/search?q=coleslaw+mix]], [[cauliflower rice|https://www.walmart.com/search?q=cauliflower+rice]]"
       ]
     },
     {

@@ -555,6 +555,16 @@ function renderGuide(){
 
 /* ---------- RECIPES ----------
    Trendy recipes from DATA.trendyRecipes (your own estimates, see data.js). RF = active filter tag. */
+
+// Category icons for the Recipes tab (simple line drawings). A recipe can also have an img URL/file name in data.js.
+const RICON={
+ 'Chicken':'<path d="M32 8a10 10 0 0 1 8 14 10 10 0 0 1-12 5l-8 8a4 4 0 1 1-5-5l8-8a10 10 0 0 1 9-14z"/>',
+ 'Seafood':'<path d="M6 24c8-12 22-12 30 0-8 12-22 12-30 0zM36 24l8-8v16z"/><circle cx="15" cy="22" r="1.5"/>',
+ 'Sauces':'<path d="M18 6h12v6l4 6v24H14V18l4-6z"/><path d="M18 28h12"/>',
+ 'Burritos':'<rect x="5" y="15" width="38" height="18" rx="9"/><path d="M35 15c-4 4-4 14 0 18"/>',
+ 'Wraps and bowls':'<path d="M5 22h38a19 19 0 0 1-38 0z"/><path d="M17 16c-2-3 2-4 0-8M27 16c-2-3 2-4 0-8"/>',
+ 'Dessert':'<path d="M15 24l9 20 9-20z"/><circle cx="24" cy="15" r="9"/>'};
+function recIcon(tag){const s=el('span',{class:'ico'});s.innerHTML='<svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="#ff0000" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">'+(RICON[tag]||'')+'</svg>';return s}
 let RF='All';
 function renderRecipes(){
  const c=$('tab-recipes');if(!c)return;const R=DATA.trendyRecipes;const T=DATA.targets||{kcal:1617,p:163,f:41,c:148};
@@ -563,8 +573,9 @@ function renderRecipes(){
   el('div',{class:'pill'},tags.map(t=>el('button',{class:t===RF?'on':'',onclick:()=>{RF=t;renderRecipes()}},t)))];
  R.filter(r=>RF==='All'||r.tag===RF).forEach(r=>{
   const pc=(v,t)=>Math.round(v/t*100)+'%';
-  const d=el('details',{class:'card'},el('summary',null,el('b',null,r.name),el('span',{class:'tag'},r.tag),
-    el('div',{class:'chips',style:'margin-top:6px'},[r.kcal+' kcal',r.p+' P',r.f+' F',r.c+' C',r.per].map(x=>el('span',{class:'chip'},x)))),
+  const d=el('details',{class:'card'},el('summary',{class:'rs'},recIcon(r.tag),el('div',null,el('b',null,r.name),el('span',{class:'tag'},r.tag),
+    el('div',{class:'chips',style:'margin-top:6px'},[r.kcal+' kcal',r.p+' P',r.f+' F',r.c+' C',r.per].map(x=>el('span',{class:'chip'},x))))),
+   r.img?el('img',{class:'rimg',src:r.img,alt:r.name,loading:'lazy'}):null,
    el('p',{class:'small mute'},r.time+'. '+r.fits),
    el('p',{class:'small'},el('b',null,'Share of your day: '),pc(r.kcal,T.kcal)+' of calories, '+pc(r.p,T.p)+' of protein, '+pc(r.f,T.f)+' of fat, '+pc(r.c,T.c)+' of carbs.'),
    el('h4',null,'Ingredients'),bullets(r.ingredients),el('h4',null,'Method'),el('ol',null,r.steps.map(s=>el('li',null,s))),
