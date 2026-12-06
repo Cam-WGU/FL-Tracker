@@ -1545,11 +1545,11 @@ const DATA = {
       {
         "id": "B2",
         "name": "Yogurt bowl",
-        "items": "300 g Chobani plain nonfat Greek yogurt (or Zero Sugar vanilla), 1/2 banana, 150 g strawberries, 2 hard-boiled eggs. Pack the yogurt and berries in a jar the night before to grab and go.",
-        "kcal": 410,
-        "p": 44,
-        "f": 11,
-        "c": 41
+        "items": "300 g Chobani Zero Sugar vanilla Greek yogurt (about 1.6 cups of 190 g, 32 g protein). If you use Chobani nonfat vanilla (170 g cups) instead, 300 g is 469 kcal, 39/10/56. 1/2 banana, 150 g strawberries, 2 hard-boiled eggs. Pack the yogurt and berries in a jar the night before to grab and go.",
+        "kcal": 461,
+        "p": 46,
+        "f": 15,
+        "c": 40
       },
       {
         "id": "B3",
@@ -1657,11 +1657,11 @@ const DATA = {
       {
         "id": "S1",
         "name": "Yogurt and berries",
-        "items": "300 g plain nonfat Greek yogurt (Chobani), 150 g strawberries",
-        "kcal": 215,
-        "p": 31,
-        "f": 1,
-        "c": 27
+        "items": "300 g Chobani Zero Sugar vanilla Greek yogurt, 150 g strawberries. With Chobani nonfat vanilla instead: 277 kcal, 26/1/42.",
+        "kcal": 269,
+        "p": 33,
+        "f": 5,
+        "c": 26
       },
       {
         "id": "S2",
@@ -1783,7 +1783,7 @@ const DATA = {
     ],
     [
       "B2 yogurt jar",
-      "Put 300 g plain nonfat Greek yogurt and 150 g strawberries in a jar the night before. Half a banana and 2 hard-boiled eggs go in your bag.",
+      "Put 300 g Chobani vanilla Greek yogurt (nonfat or Zero Sugar) and 150 g strawberries in a jar the night before. Half a banana and 2 hard-boiled eggs go in your bag.",
       "Make it the night before."
     ],
     [
@@ -1794,13 +1794,13 @@ const DATA = {
   ],
   "extraGroc": "Extra groceries if you rotate these in (per batch of 2 portions, on top of the weekly list): B4 needs 150 g 93/7 beef and 200 g sweet potato. B5 needs 300 g extra-lean ground chicken and 300 g sweet potato. B6 needs 1 cup black beans, 100 g corn and 4 tbsp salsa. B7 needs the same bake without the potato, plus 2 low-carb tortillas. Buy less of the meal each one replaces.",
   "week": [
-    ["Mon", "B2", "L4", "S1", "D1b NY strip", "170/41/150", "1,570"],
+    ["Mon", "B2", "L4", "S1", "D1b NY strip", "174/49/148", "1,675"],
     ["Tue", "B3b", "L3", "S2", "D7 ground chicken", "163/43/147", "1,615"],
-    ["Wed", "B3", "L2", "S1", "D5 salmon", "168/39/147", "1,585"],
-    ["Thu", "B2", "L1", "S2", "D4 shrimp", "167/41/153", "1,590"],
+    ["Wed", "B3", "L2", "S1", "D5 salmon", "170/43/146", "1,639"],
+    ["Thu", "B2", "L1", "S2", "D4 shrimp", "169/45/152", "1,641"],
     ["Fri", "B3b", "L3", "S2", "D1 sirloin", "165/44/145", "1,630"],
-    ["Sat", "B3", "L2", "S1", "D2 ribeye", "165/46/147", "1,580"],
-    ["Sun", "B2", "L1", "S2", "D6 beef skillet", "168/43/151", "1,610"]
+    ["Sat", "B3", "L2", "S1", "D2 ribeye", "167/50/146", "1,634"],
+    ["Sun", "B2", "L1", "S2", "D6 beef skillet", "170/47/150", "1,661"]
   ],
   "mealRules": [
     "Beef bacon: 2 slices adds about 7 g fat and 80 kcal. It is on Tuesday and Friday, the two days with the most fat room. Cook it until crisp, and pour off the rendered fat rather than using it as cooking oil. Avoid adding it on Saturday (ribeye) or Wednesday (salmon).",
@@ -1866,7 +1866,7 @@ const DATA = {
       "About 450 kcal, 64/8/33"
     ],
     ["Frozen shrimp on hand", "D4 shrimp stir-fry. It takes about 12 minutes.", "435 kcal, 43/10/44"],
-    ["Nothing cooked, no time", "B2 yogurt jar, at any time of day.", "410 kcal, 44/11/41"],
+    ["Nothing cooked, no time", "B2 yogurt jar, at any time of day.", "461 kcal, 46/15/40"],
     [
       "Steakhouse",
       "6 oz sirloin or filet, small baked potato (or double vegetables), steamed vegetables, no butter.",
@@ -3109,7 +3109,7 @@ const DATA = {
         "[[Bananas|https://www.costco.com/CatalogSearch?keyword=bananas]], 4 [[(Sam's)|https://www.samsclub.com/s/bananas]]",
         "[[Frozen broccoli|https://www.costco.com/CatalogSearch?keyword=frozen+broccoli]], 1 kg, and [[frozen asparagus|https://www.costco.com/CatalogSearch?keyword=frozen+asparagus]], 1 kg",
         "[[Avocado oil|https://www.costco.com/CatalogSearch?keyword=avocado+oil]], one bottle (about 5 tbsp a week) [[(Sam's)|https://www.samsclub.com/s/avocado%20oil]]",
-        "[[Chobani plain nonfat Greek yogurt|https://www.costco.com/CatalogSearch?keyword=chobani+plain+nonfat+greek+yogurt]], 2.4 kg (tubs), if carried (otherwise [[Walmart|https://www.walmart.com/search?q=chobani+plain+nonfat+greek+yogurt]]) [[(Sam's)|https://www.samsclub.com/s/chobani%20plain%20nonfat%20greek%20yogurt]]",
+        "[[Chobani vanilla Greek yogurt (nonfat or Zero Sugar)|https://www.costco.com/CatalogSearch?keyword=chobani+vanilla+greek+yogurt]], 2.4 kg (tubs), if carried (otherwise [[Walmart|https://www.walmart.com/search?q=chobani+vanilla+greek+yogurt]]) [[(Sam's)|https://www.samsclub.com/s/chobani%20vanilla%20greek%20yogurt]]",
         "[[Chicken tenderloins|https://www.costco.com/CatalogSearch?keyword=chicken+tenderloins]], 500 g for the hot honey tenders [[(Sam's)|https://www.samsclub.com/s/chicken%20tenderloins]]"
       ]
     },
@@ -3133,7 +3133,7 @@ const DATA = {
         "[[Protein pasta|https://www.walmart.com/search?q=protein+pasta]], one 8 oz box",
         "[[Low-carb tortillas|https://www.walmart.com/search?q=low+carb+tortillas]], one pack of 8 to 10 (for B7 and L5; check the label)",
         "[[Canned black beans|https://www.walmart.com/search?q=canned+black+beans]], 1 can, plus [[salsa|https://www.walmart.com/search?q=salsa]], hot sauce and spices",
-        "[[Chobani plain nonfat Greek yogurt|https://www.walmart.com/search?q=chobani+plain+nonfat+greek+yogurt]], 2.4 kg, if Costco/Sam's does not have it (tubs are cheaper than cups)",
+        "[[Chobani vanilla Greek yogurt (nonfat or Zero Sugar)|https://www.walmart.com/search?q=chobani+vanilla+greek+yogurt]], 2.4 kg, if Costco/Sam's does not have it (tubs are cheaper than cups)",
         "[[Chicken tenderloins|https://www.walmart.com/search?q=chicken+tenderloins]], 500 g for the hot honey tenders (or buy at Costco/Sam's)",
         "Recipe extras (optional): [[plain corn flakes|https://www.walmart.com/search?q=plain+corn+flakes]], [[honey|https://www.walmart.com/search?q=honey]], [[hot sauce|https://www.walmart.com/search?q=frank%27s+hot+sauce]], [[chipotle in adobo|https://www.walmart.com/search?q=chipotle+in+adobo]], [[low-sugar marinara|https://www.walmart.com/search?q=low+sugar+marinara]], [[2% cottage cheese|https://www.walmart.com/search?q=2%25+cottage+cheese]]",
         "Recipe extras, part 2 (optional): [[low-carb tortillas|https://www.walmart.com/search?q=low+carb+tortillas]], [[feta|https://www.walmart.com/search?q=feta+cheese]], [[unsweetened cocoa|https://www.walmart.com/search?q=unsweetened+cocoa+powder]], [[light cream cheese|https://www.walmart.com/search?q=light+cream+cheese]], [[pickles|https://www.walmart.com/search?q=dill+pickles]], [[coleslaw mix|https://www.walmart.com/search?q=coleslaw+mix]], [[cauliflower rice|https://www.walmart.com/search?q=cauliflower+rice]]"
