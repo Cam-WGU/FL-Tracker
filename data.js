@@ -24,6 +24,7 @@
    stores      grocery lists: [{name, items:[text]}]. Write a link as
                  [[label|https://...]]; it becomes a clickable link.
      swaps       equipment swaps: [exercise, alternative].
+     calSwaps    calisthenics (no gym) replacements: [gym exercise, replacement, easier / harder]. calSwapsIntro is the lead-in text.
      subGroups   the Substituted drop-down on the Lifts tab: [{match, options}]. The first
                  group whose match (a regex, ignoring case) fits the exercise name supplies
                  the options. "Other" is always added at the end.
@@ -1406,23 +1407,23 @@ const DATA = {
     "Sleep: 7 or more hours. It protects muscle and keeps hunger in check."
   ],
   "subGroups": [
-    {"match": "superset", "options": ["Dumbbell curl + overhead dumbbell triceps extension", "EZ-bar curl + skull crusher", "Cable curl + triceps pushdown", "Hammer curl + close-grip push-up"]},
-    {"match": "lateral", "options": ["Dumbbell lateral raise", "Machine lateral raise", "Leaning one-arm cable lateral raise", "Band lateral raise"]},
-    {"match": "face pull|rear-delt|rear delt", "options": ["Rear-delt fly machine", "Dumbbell rear-delt fly", "Band pull-apart", "Reverse cable fly"]},
-    {"match": "hip thrust|bulgarian", "options": ["Barbell hip thrust", "Machine hip thrust", "Glute bridge", "Bulgarian split squat", "Walking lunge", "Leg press"]},
-    {"match": "leg curl", "options": ["Seated leg curl", "Lying leg curl", "Slider hamstring curl", "Stability-ball leg curl"]},
-    {"match": "leg extension", "options": ["Split squat", "Leg press with feet low", "Sissy squat", "Band terminal knee extension"]},
-    {"match": "calf", "options": ["Seated calf raise", "Leg-press calf raise", "Smith machine calf raise", "Single-leg calf raise on a step"]},
-    {"match": "crunch|leg raise", "options": ["Cable crunch", "Ab wheel", "Decline sit-up", "Hanging knee raise", "Captain's chair leg raise", "Plank"]},
-    {"match": "deadlift|romanian", "options": ["Dumbbell Romanian deadlift", "Back extension", "Cable pull-through", "Trap bar deadlift", "Hack squat", "Good morning"]},
-    {"match": "squat|hack|leg press|lunge", "options": ["Leg press", "Hack squat", "Goblet squat", "Smith machine squat", "Walking lunge", "Split squat"]},
-    {"match": "overhead press|shoulder press", "options": ["Machine shoulder press", "Standing dumbbell press", "Seated dumbbell press", "Landmine press", "Arnold press"]},
-    {"match": "curl", "options": ["Dumbbell curl", "EZ-bar curl", "Cable curl", "Preacher curl machine", "Incline dumbbell curl", "Hammer curl"]},
-    {"match": "pushdown|triceps", "options": ["Triceps pushdown (rope)", "Overhead cable triceps extension", "Overhead dumbbell triceps extension", "Skull crusher", "Close-grip push-up", "Bench dip"]},
-    {"match": "dip|chest press|close-grip", "options": ["Machine chest press", "Assisted dip machine", "Close-grip push-up", "Dumbbell bench press", "Push-up", "Close-grip bench press"]},
-    {"match": "bench|incline|press", "options": ["Dumbbell bench press", "Incline dumbbell press", "Machine chest press", "Incline machine press", "Smith machine bench press", "Push-up"]},
-    {"match": "pull-up|pulldown|chin", "options": ["Lat pulldown", "Assisted pull-up", "Neutral-grip pulldown", "Single-arm cable pulldown", "Machine high row"]},
-    {"match": "row", "options": ["Chest-supported row", "Seated cable row", "One-arm dumbbell row", "Machine row", "T-bar row", "Barbell row"]}
+    {"match": "superset", "options": ["Dumbbell curl + overhead dumbbell triceps extension", "EZ-bar curl + skull crusher", "Cable curl + triceps pushdown", "Hammer curl + close-grip push-up", "Backpack curl + chair dips"]},
+    {"match": "lateral", "options": ["Dumbbell lateral raise", "Machine lateral raise", "Leaning one-arm cable lateral raise", "Band lateral raise", "Water-jug lateral raise"]},
+    {"match": "face pull|rear-delt|rear delt", "options": ["Rear-delt fly machine", "Dumbbell rear-delt fly", "Band pull-apart", "Reverse cable fly", "Prone Y raise", "Reverse snow angel"]},
+    {"match": "hip thrust|bulgarian", "options": ["Barbell hip thrust", "Machine hip thrust", "Glute bridge", "Bulgarian split squat", "Walking lunge", "Leg press", "Single-leg glute bridge", "Couch hip thrust (shoulders on couch)", "Reverse lunge", "Step-up"]},
+    {"match": "leg curl", "options": ["Seated leg curl", "Lying leg curl", "Slider hamstring curl", "Stability-ball leg curl", "Towel hamstring curl", "Single-leg bridge"]},
+    {"match": "leg extension", "options": ["Split squat", "Leg press with feet low", "Sissy squat", "Band terminal knee extension", "Wall sit", "Tempo bodyweight squat"]},
+    {"match": "calf", "options": ["Seated calf raise", "Leg-press calf raise", "Smith machine calf raise", "Single-leg calf raise on a step", "Single-leg calf raise (bodyweight)"]},
+    {"match": "crunch|leg raise", "options": ["Cable crunch", "Ab wheel", "Decline sit-up", "Hanging knee raise", "Captain's chair leg raise", "Plank", "Dead bug", "Hollow hold", "Side plank"]},
+    {"match": "deadlift|romanian", "options": ["Dumbbell Romanian deadlift", "Back extension", "Cable pull-through", "Trap bar deadlift", "Hack squat", "Good morning", "Single-leg RDL (bodyweight)", "Backpack good morning", "Superman hold"]},
+    {"match": "squat|hack|leg press|lunge", "options": ["Leg press", "Hack squat", "Goblet squat", "Smith machine squat", "Walking lunge", "Split squat", "Tempo bodyweight squat", "Reverse lunge", "Step-up", "Wall sit"]},
+    {"match": "overhead press|shoulder press", "options": ["Machine shoulder press", "Standing dumbbell press", "Seated dumbbell press", "Landmine press", "Arnold press", "Pike push-up", "Wall handstand hold"]},
+    {"match": "curl", "options": ["Dumbbell curl", "EZ-bar curl", "Cable curl", "Preacher curl machine", "Incline dumbbell curl", "Hammer curl", "Backpack curl", "Towel isometric curl"]},
+    {"match": "pushdown|triceps", "options": ["Triceps pushdown (rope)", "Overhead cable triceps extension", "Overhead dumbbell triceps extension", "Skull crusher", "Close-grip push-up", "Bench dip", "Diamond push-up", "Chair dips", "Bodyweight triceps extension"]},
+    {"match": "dip|chest press|close-grip", "options": ["Machine chest press", "Assisted dip machine", "Close-grip push-up", "Dumbbell bench press", "Push-up", "Close-grip bench press", "Chair dips", "Decline push-up", "Diamond push-up"]},
+    {"match": "bench|incline|press", "options": ["Dumbbell bench press", "Incline dumbbell press", "Machine chest press", "Incline machine press", "Smith machine bench press", "Push-up", "Decline push-up", "Feet-elevated push-up", "Slow tempo push-up"]},
+    {"match": "pull-up|pulldown|chin", "options": ["Lat pulldown", "Assisted pull-up", "Neutral-grip pulldown", "Single-arm cable pulldown", "Machine high row", "Inverted row under sturdy table", "Towel door row", "Negative pull-up"]},
+    {"match": "row", "options": ["Chest-supported row", "Seated cable row", "One-arm dumbbell row", "Machine row", "T-bar row", "Barbell row", "Inverted row under sturdy table", "One-arm backpack row", "Towel door row"]}
   ],
   "swapIntro": "If a machine or bar is taken or missing, use the swap and keep the same sets and reps.",
   "swaps": [
@@ -1441,6 +1442,31 @@ const DATA = {
     ["Dips", "Machine chest press or close-grip push-up"],
     ["Face pull", "Rear-delt fly machine or band pull-apart"],
     ["Cable crunch / hanging leg raise", "Ab wheel or decline sit-up"]
+  ],
+  "calSwapsIntro": "No gym, or the equipment is busy? These use only your floor, a wall, a sturdy chair or table, and a backpack or water jugs. For full sessions, pick Calisthenics (no gym) on the Lifts tab. Timed holds: enter the seconds in the Reps box.",
+  "calSwaps": [
+    ["Bench press / incline press", "Push-ups: feet-elevated for incline-style, slow 3-second lowering", "Easier: hands on a counter. Harder: add a backpack, pause 2 seconds at the bottom, or go one-arm-assisted."],
+    ["Seated dumbbell overhead press", "Pike push-up (hips high, head toward floor)", "Easier: hands on a chair. Harder: feet on a couch, then wall handstand hold."],
+    ["Incline dumbbell press", "Feet-elevated push-up", "Easier: regular push-up. Harder: slower lowering, or backpack."],
+    ["Triceps pushdown / overhead triceps extension", "Diamond push-up or chair dips", "Easier: diamond push-up on knees or hands on a counter. Harder: feet up on the dips, backpack on lap."],
+    ["Dips", "Chair dips (very sturdy chair or bench)", "Easier: knees bent. Harder: legs straight, then feet on a second chair."],
+    ["Cable lateral raise", "Lateral raise with water jugs or a loaded backpack", "Easier: lighter jugs. Harder: slow 3-second lowering, or pause at the top."],
+    ["Pull-up / lat pulldown", "Pull-up bar if you have one, otherwise inverted row under a very sturdy table", "Easier: bend knees and plant feet. Harder: feet on a chair, then slow pull-ups with a 3-second lowering."],
+    ["Barbell row / chest-supported row / cable row", "One-arm backpack row, or inverted row under a table", "Easier: lighter bag. Harder: heavier bag, pause 1 second at the top."],
+    ["Curl / hammer curl", "Backpack curl (hold the bag by the handle)", "Easier: lighter bag. Harder: slow 3-second lowering, add books to the bag."],
+    ["Triceps and biceps superset", "Backpack curl + chair dips", "Same sets and reps; rest after the pair."],
+    ["Face pull / rear-delt fly", "Prone Y raise, or reverse snow angel", "Easier: no weight, short hold. Harder: hold 2 seconds at the top, or hold light jugs."],
+    ["Squat / hack squat / leg press / goblet squat", "Tempo bodyweight squat (3 seconds down, pause, up)", "Easier: sit to a chair. Harder: backpack at the chest, or switch to single-leg work."],
+    ["Bulgarian split squat", "Same move with the back foot on a couch or chair", "Easier: hold a wall. Harder: backpack, slower lowering."],
+    ["Walking lunge", "Reverse lunge or step-up on a sturdy step", "Easier: hold a wall. Harder: backpack, higher step."],
+    ["Leg extension", "Wall sit, or tempo squat", "Wall sit is a timed hold: enter the seconds in the Reps box. Harder: one leg at a time briefly, or add a backpack."],
+    ["Romanian deadlift / trap bar deadlift", "Single-leg RDL (bodyweight) or backpack good morning", "Easier: touch a wall for balance. Harder: hold a loaded backpack, slow 3-second lowering."],
+    ["Hip thrust", "Glute bridge, or hip thrust with shoulders on a couch", "Easier: two-leg bridge on the floor. Harder: single-leg, backpack on the hips, pause 2 seconds at the top."],
+    ["Leg curl", "Towel (or sock) hamstring curl on a smooth floor, or single-leg bridge", "Easier: two-leg bridge. Harder: single-leg, slow 3-second return."],
+    ["Calf raise", "Single-leg calf raise on a step", "Easier: two legs. Harder: backpack, slow lowering, pause at the top."],
+    ["Cable crunch", "Dead bug or hollow hold", "Easier: bent knees, shorter hold. Harder: legs straighter, longer hold. Holds use seconds in the Reps box."],
+    ["Hanging leg raise", "Hollow hold, or lying leg raise with hands under the hips", "Easier: bent knees. Harder: slower lowering, or hang from a pull-up bar."],
+    ["Plank / core finisher", "Plank, side plank, or superman hold", "Easier: knees down or hands on a chair. Harder: longer hold, or reach one arm forward. Enter seconds in the Reps box."]
   ],
   "gyms": [
     "Confirm the opening date before you plan around it. Stay at EOS until the new gym is open and your membership is active.",

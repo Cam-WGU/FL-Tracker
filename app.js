@@ -608,6 +608,11 @@ function renderGuide(){
  const q=el('input',{type:'search',placeholder:'Search an exercise, e.g. squat',style:'width:100%;max-width:360px;margin:6px 0',oninput:()=>draw()});
  function draw(){const t=q.value.toLowerCase();const rows=DATA.swaps.filter(r=>!t||(r[0]+' '+r[1]).toLowerCase().includes(t));list.replaceChildren(rows.length?table(['If you do not have','Use'],rows):el('p',{class:'mute'},'No match.'))}
  kids.push(q,list);draw();
+ kids.push(el('h2',null,'No gym? Calisthenics replacements'));kids.push(el('p',null,DATA.calSwapsIntro));
+ const list2=el('div');
+ const q2=el('input',{type:'search',placeholder:'Search, e.g. row or squat',style:'width:100%;max-width:360px;margin:6px 0',oninput:()=>draw2()});
+ function draw2(){const t=q2.value.toLowerCase();const rows=DATA.calSwaps.filter(r=>!t||r.join(' ').toLowerCase().includes(t));list2.replaceChildren(rows.length?table(['Gym exercise','Replace with','Easier / harder'],rows):el('p',{class:'mute'},'No match.'))}
+ kids.push(q2,list2);draw2();
  kids.push(el('h2',null,'Changing gyms (EOS to Absolute Recomp)'));kids.push(bullets(DATA.gyms));
  kids.push(el('h2',null,'Busy days and eating out'));kids.push(bullets(DATA.busy));
  kids.push(table(['Situation','What to eat','Rough macros'],DATA.busyTable));
