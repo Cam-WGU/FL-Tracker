@@ -578,7 +578,7 @@ function renderRecipes(){
    r.img?el('img',{class:'rimg',src:r.img,alt:r.name,loading:'lazy'}):null,
    el('p',{class:'small mute'},r.time+'. '+r.fits),
    el('p',{class:'small'},el('b',null,'Share of your day: '),pc(r.kcal,T.kcal)+' of calories, '+pc(r.p,T.p)+' of protein, '+pc(r.f,T.f)+' of fat, '+pc(r.c,T.c)+' of carbs.'),
-   el('h4',null,'Ingredients'),bullets(r.ingredients),el('h4',null,'Method'),el('ol',null,r.steps.map(s=>el('li',null,s))),
+   el('h4',null,'Ingredients'),bullets(r.ingredients),r.subs?el('div',{class:'callout'},el('b',null,'Possible swaps'),bullets(r.subs)):null,el('h4',null,'Method'),el('ol',null,r.steps.map(s=>el('li',null,s))),
    r.tip?el('div',{class:'callout'},r.tip):null);
   kids.push(d)});
  kids.push(el('p',{class:'small mute'},'Macros are estimates from standard food values for the amounts listed. Log what you actually use.'));

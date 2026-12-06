@@ -20,7 +20,7 @@
                  id, name, items (description), kcal, p (protein), f (fat),
                  c (carbs). Ids such as "B3" are referenced by the week table.
      week        the meal week table: [day, B, L, S, D, "P/F/C", "kcal"].
-     trendyRecipes  Recipes tab (optional img: a photo URL or file name per recipe): [{name, tag, kcal, p, f, c, per, time, fits, ingredients, steps, tip}], plus trendyIntro and targets
+     trendyRecipes  Recipes tab (optional img: a photo URL or file name, optional subs: list of swap suggestions): [{name, tag, kcal, p, f, c, per, time, fits, ingredients, steps, tip}], plus trendyIntro and targets
    stores      grocery lists: [{name, items:[text]}]. Write a link as
                  [[label|https://...]]; it becomes a clickable link.
      swaps       equipment swaps: [exercise, alternative].
@@ -1651,6 +1651,65 @@ const DATA = {
         "Stir in the soy and egg."
       ],
       "tip": "Swap half the rice for cauliflower rice to cut carbs."
+    },
+    {
+      "name": "Lemon salmon and sweet potato tray",
+      "tag": "Seafood",
+      "kcal": 507,
+      "p": 35,
+      "f": 25,
+      "c": 37,
+      "per": "per serving, serves 1",
+      "time": "30 min",
+      "fits": "Works as a meal.",
+      "ingredients": [
+        "150 g Atlantic salmon",
+        "150 g sweet potato, cubed",
+        "100 g broccoli",
+        "1 tsp avocado oil",
+        "Lemon wedge, garlic, salt"
+      ],
+      "steps": [
+        "Heat the oven to 220 C (425 F).",
+        "Roast the sweet potato and oil 15 minutes.",
+        "Add the salmon and broccoli. Roast 10 to 12 minutes more.",
+        "Squeeze the lemon over it at the end."
+      ],
+      "tip": "Higher carb, so use it on a training day.",
+      "subs": [
+        "Lemon: use white vinegar (1 tsp) or lime, or leave it out. Macros do not change.",
+        "Salmon: use 150 g shrimp (about 128 kcal, 27 P, 2 F), or chicken thighs, for a milder dish. Shrimp makes it far lower in fat."
+      ]
+    },
+    {
+      "name": "Crispy fish tacos with slaw",
+      "tag": "Seafood",
+      "kcal": 384,
+      "p": 46,
+      "f": 7,
+      "c": 45,
+      "per": "per serving, serves 1",
+      "time": "25 min",
+      "fits": "High protein. Works as a meal.",
+      "ingredients": [
+        "150 g cod",
+        "1 egg white",
+        "20 g corn flakes, crushed",
+        "2 low-carb tortillas",
+        "50 g shredded cabbage slaw",
+        "30 g Greek yogurt and lime"
+      ],
+      "steps": [
+        "Cut the cod into strips, dip in egg white, then in crumbs.",
+        "Air-fry at 200 C for 8 minutes.",
+        "Fill tortillas with fish, slaw and the yogurt mixed with lime."
+      ],
+      "tip": "",
+      "subs": [
+        "Cod: use 150 g shrimp or chicken tenderloins if you want something less fishy.",
+        "Slaw: use shredded romaine or lettuce instead (about 8 kcal less).",
+        "Lime in the yogurt: use hot sauce or a splash of white vinegar."
+      ]
     },
     {
       "name": "Greek yogurt ranch",
