@@ -33,13 +33,16 @@
    GOAL   = goal weight in lb.
    DAYS   = day names; index 0 is Sunday (matches JavaScript's getDay()).
    WT     = week types: [key, button label]. The keys match data.js schedules.
-   TABS   = tab list: [hash name, label]. Order here is the order on screen. */
+   TABS   = tab list: [hash name, label]. Every tab must be in TABS.
+   NAV    = what the top bar shows: a plain tab name (one button), or [group label, [tab names]]
+            (one button that opens a drop-down). Change the grouping or order here. */
 const TARGET={kcal:1617,p:163,f:41,c:148};
 const START={date:'2026-12-03',w:165};
 const GOAL=155;
 const DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 const WT=[['five','5-day split'],['two','2-class'],['three','3-class']];
 const TABS=[['home','Today'],['week','Schedule'],['cal','Calendar'],['lifts','Lifts'],['meals','Meals'],['recipes','Recipes'],['groc','Groceries'],['track','Tracking'],['photos','Photos'],['guide','Guide'],['sync','Sync']];
+const NAV=['home',['Train',['week','cal','lifts']],['Food',['meals','recipes','groc']],['Progress',['track','photos','guide']],'sync'];
 
 /* ---------- storage ----------
    S is the saved state. The line below sets safe defaults, the try block loads
@@ -97,14 +100,30 @@ const mealById=id=>allMeals().find(m=>m.id===id);
 function go(tab){location.hash=tab}
 
 /* ---------- shell ---------- */
-// showTab: draws the tab buttons and shows only the section that matches the
-// URL hash. Unknown or empty hashes fall back to Today (#home).
+// showTab: shows the tab named in the URL hash (unknown or empty falls back to Today) and redraws the top bar from NAV.
+// A group button (Train, Food, Progress) is highlighted when one of its tabs is open and
+// opens a small menu of its tabs when tapped. The menu is position:fixed so the bar's
+// sideways scrolling cannot clip it. It closes on a pick, an outside tap, Escape or a tab change.
+function closeMenu(){const m=document.getElementById('navmenu');if(m)m.remove();document.querySelectorAll('nav#tabs button[aria-expanded]').forEach(b=>b.setAttribute('aria-expanded','false'))}
+function openMenu(btn,keys,cur){
+ const was=document.getElementById('navmenu');closeMenu();if(was&&was.dataset.for===btn.textContent)return;   // second tap closes it
+ const m=el('div',{id:'navmenu',class:'menu',role:'menu'},keys.map(k=>el('button',{role:'menuitem',class:k===cur?'on':'',onclick:()=>{closeMenu();go(k)}},TABS.find(t=>t[0]===k)[1])));
+ m.dataset.for=btn.textContent;document.body.append(m);
+ const r=btn.getBoundingClientRect();m.style.top=r.bottom+'px';m.style.left=Math.max(6,Math.min(r.left,window.innerWidth-m.offsetWidth-6))+'px';
+ btn.setAttribute('aria-expanded','true');
+}
 function showTab(){
+ closeMenu();
  const cur=TABS.some(t=>t[0]===(location.hash||'').slice(1))?location.hash.slice(1):'home';
- $('tabs').replaceChildren(...TABS.map(([k,n])=>el('button',{class:cur===k?'on':'',onclick:()=>go(k)},n)));
+ $('tabs').replaceChildren(...NAV.map(n=>{
+  if(typeof n==='string')return el('button',{class:cur===n?'on':'',onclick:()=>go(n)},TABS.find(t=>t[0]===n)[1]);
+  const b=el('button',{class:'dd'+(n[1].includes(cur)?' on':''),'aria-haspopup':'true','aria-expanded':'false'},n[0]);
+  b.onclick=ev=>{ev.stopPropagation();openMenu(b,n[1],cur)};return b}));
  TABS.forEach(([k])=>$('tab-'+k).classList.toggle('on',cur===k));
  window.scrollTo(0,0);
 }
+document.addEventListener('click',closeMenu);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
 window.addEventListener('hashchange',showTab);
 
 /* ---------- schedule/session helpers ---------- */
