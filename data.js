@@ -1356,10 +1356,10 @@ const DATA = {
         "100 g romaine leaves",
         "40 g Greek yogurt",
         "8 g grated parmesan",
-        "1 tbsp lemon juice, garlic, pepper"
+        "1 tbsp white vinegar, garlic, pepper"
       ],
       "steps": [
-        "Whisk the yogurt, lemon, garlic, parmesan and pepper into a dressing.",
+        "Whisk the yogurt, vinegar, garlic, parmesan and pepper into a dressing.",
         "Grill the chicken 5 to 6 minutes a side, then slice.",
         "Spoon chicken and dressing into romaine leaves."
       ],
@@ -1426,11 +1426,11 @@ const DATA = {
         "400 g chicken thighs, cubed",
         "120 g Greek yogurt, split between marinade and sauce",
         "80 g cucumber, grated",
-        "2 tbsp lemon juice, garlic, oregano",
+        "2 tbsp white vinegar, garlic, oregano",
         "2 tsp avocado oil"
       ],
       "steps": [
-        "Marinate the chicken with half the yogurt, lemon, oil, garlic and oregano for 30 minutes or overnight.",
+        "Marinate the chicken with half the yogurt, vinegar, oil, garlic and oregano for 30 minutes or overnight.",
         "Thread on skewers. Grill or air-fry at 200 C for 12 minutes, turning once.",
         "Stir the rest of the yogurt with the cucumber and a pinch of salt for tzatziki."
       ],
@@ -1497,12 +1497,12 @@ const DATA = {
         "200 g raw shrimp",
         "250 g spiralized zucchini",
         "1 tsp avocado oil",
-        "1 tbsp lemon juice, garlic, chili flakes",
+        "1 tbsp white vinegar, garlic, chili flakes",
         "5 g parmesan"
       ],
       "steps": [
         "Saute the garlic in the oil, add the shrimp and cook 2 minutes a side.",
-        "Toss in the zucchini noodles 1 to 2 minutes, then the lemon.",
+        "Toss in the zucchini noodles 1 to 2 minutes, then the vinegar.",
         "Top with parmesan."
       ],
       "tip": ""
@@ -1575,32 +1575,7 @@ const DATA = {
         "Mix the tuna, yogurt, mustard and pickles.",
         "Halve the cucumber lengthwise, scoop the seeds and fill."
       ],
-      "tip": "Add hot sauce or dill."
-    },
-    {
-      "name": "Crispy fish tacos with slaw",
-      "tag": "Seafood",
-      "kcal": 384,
-      "p": 46,
-      "f": 7,
-      "c": 45,
-      "per": "per serving, serves 1",
-      "time": "25 min",
-      "fits": "High protein. Works as a meal.",
-      "ingredients": [
-        "150 g cod",
-        "1 egg white",
-        "20 g corn flakes, crushed",
-        "2 low-carb tortillas",
-        "50 g shredded cabbage",
-        "30 g Greek yogurt and lime"
-      ],
-      "steps": [
-        "Cut the cod into strips, dip in egg white, then in crumbs.",
-        "Air-fry at 200 C for 8 minutes.",
-        "Fill tortillas with fish, slaw and the yogurt mixed with lime."
-      ],
-      "tip": ""
+      "tip": "Add hot sauce or pepper."
     },
     {
       "name": "Shrimp fajita skillet",
@@ -1627,28 +1602,55 @@ const DATA = {
       "tip": ""
     },
     {
-      "name": "Lemon salmon and sweet potato tray",
+      "name": "Spicy shrimp lettuce wraps",
       "tag": "Seafood",
-      "kcal": 507,
-      "p": 35,
-      "f": 25,
-      "c": 37,
+      "kcal": 251,
+      "p": 39,
+      "f": 7,
+      "c": 6,
       "per": "per serving, serves 1",
-      "time": "30 min",
-      "fits": "Works as a meal.",
+      "time": "15 min",
+      "fits": "",
       "ingredients": [
-        "150 g Atlantic salmon",
-        "150 g sweet potato, cubed",
-        "100 g broccoli",
+        "200 g raw shrimp",
+        "100 g romaine leaves",
+        "40 g cucumber, sliced",
+        "15 g soy sauce",
+        "5 g sriracha",
         "1 tsp avocado oil",
-        "Lemon, garlic, salt"
+        "Garlic and ginger"
       ],
       "steps": [
-        "Heat the oven to 220 C (425 F).",
-        "Roast the sweet potato and oil 15 minutes.",
-        "Add the salmon and broccoli. Roast 10 to 12 minutes more."
+        "Cook the shrimp in the oil with garlic and ginger, 2 minutes a side.",
+        "Toss with the soy and sriracha.",
+        "Spoon into romaine leaves with cucumber."
       ],
-      "tip": "Higher carb, so use it on a training day."
+      "tip": ""
+    },
+    {
+      "name": "Shrimp fried rice",
+      "tag": "Seafood",
+      "kcal": 406,
+      "p": 40,
+      "f": 7,
+      "c": 43,
+      "per": "per serving, serves 1",
+      "time": "15 min",
+      "fits": "High protein. Works as a meal.",
+      "ingredients": [
+        "150 g raw shrimp",
+        "120 g cooked rice, day-old",
+        "66 g egg whites",
+        "100 g frozen mixed vegetables",
+        "15 g soy sauce",
+        "1 tsp avocado oil"
+      ],
+      "steps": [
+        "Scramble the egg whites in the oil and set aside.",
+        "Cook the shrimp 2 minutes a side, add the vegetables and rice, and fry until hot.",
+        "Stir in the soy and egg."
+      ],
+      "tip": "Swap half the rice for cauliflower rice to cut carbs."
     },
     {
       "name": "Greek yogurt ranch",
@@ -1662,9 +1664,9 @@ const DATA = {
       "fits": "A near-zero-fat swap for bottled ranch (about 140 kcal and 14 g fat per 2 tbsp).",
       "ingredients": [
         "170 g Chobani plain nonfat Greek yogurt",
-        "1 tsp dried dill",
+        "1 tsp dried chives or parsley",
         "1/2 tsp each garlic powder, onion powder and dried parsley",
-        "1 tsp lemon juice or vinegar",
+        "1 tsp white vinegar",
         "Salt, pepper",
         "1 to 2 tbsp water to thin"
       ],
@@ -1689,7 +1691,7 @@ const DATA = {
         "1 tbsp yellow mustard",
         "2 tsp honey",
         "1 tbsp BBQ sauce",
-        "1 tsp lemon juice"
+        "1 tsp white vinegar"
       ],
       "steps": [
         "Whisk everything until smooth.",
@@ -1755,7 +1757,7 @@ const DATA = {
       "ingredients": [
         "170 g Greek yogurt",
         "45 g hot sauce",
-        "Dill, garlic powder, onion powder"
+        "Garlic powder, onion powder, chives"
       ],
       "steps": [
         "Stir everything together and chill."
@@ -1818,8 +1820,8 @@ const DATA = {
       "ingredients": [
         "200 g Greek yogurt",
         "100 g cucumber, grated and squeezed",
-        "1 tbsp lemon juice",
-        "Garlic, dill, salt"
+        "1 tbsp white vinegar",
+        "Garlic, salt, pepper"
       ],
       "steps": [
         "Squeeze the water from the cucumber.",
@@ -2008,7 +2010,7 @@ const DATA = {
       "ingredients": [
         "150 g shrimp",
         "2 low-carb tortillas",
-        "40 g cabbage slaw",
+        "40 g shredded lettuce",
         "30 g Greek yogurt",
         "10 g hot sauce",
         "20 g corn flakes, crushed",
@@ -2016,7 +2018,7 @@ const DATA = {
       ],
       "steps": [
         "Coat the shrimp in egg white and crumbs, air-fry at 200 C for 6 minutes.",
-        "Roll with slaw and the yogurt mixed with hot sauce."
+        "Roll with lettuce and the yogurt mixed with hot sauce."
       ],
       "tip": ""
     },
@@ -2136,7 +2138,7 @@ const DATA = {
       ],
       "steps": [
         "Build the bowl and spoon the yogurt over the top.",
-        "Season with lemon, oregano and salt."
+        "Season with vinegar, oregano and salt."
       ],
       "tip": ""
     },
