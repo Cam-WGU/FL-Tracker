@@ -105,6 +105,15 @@ footer{max-width:1040px;margin:30px auto;padding:0 16px 40px;font-size:12.5px;co
 .cd{aspect-ratio:1;min-height:40px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:var(--r);font:inherit;font-size:14px;cursor:pointer;position:relative;padding:0}
 .cd.blank{border:0;background:none;cursor:default}
 .cd.done{background:var(--ok);border-color:var(--ok);color:#06210f;font-weight:700}
+.cd.rest{background:#1d4ed8;border-color:#3b82f6;color:#fff}
+.cd.skip{background:#c81e1e;border-color:#ff4d4d;color:#fff;font-weight:700}
+.cd.cls{background:#ffd400;border-color:#ffd400;color:#2a2200;font-weight:700}
+.cd.both{box-shadow:inset 0 -6px 0 var(--ok)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 0;font-size:12.5px;color:var(--mute)}
+.legend .sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px;background:var(--ok)}
+.legend .sw.rest{background:#3b82f6}.legend .sw.skip{background:#ff4d4d}.legend .sw.cls{background:#ffd400}
+.card summary{cursor:pointer;list-style:none}
+.card summary::-webkit-details-marker{display:none}
 .cd.today{outline:2px solid var(--red);outline-offset:1px}
 .cd.sel{border:2px solid var(--navy)}
 .cd .n{position:absolute;right:5px;bottom:2px;font-size:10px;font-weight:700}

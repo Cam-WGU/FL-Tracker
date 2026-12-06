@@ -73,3 +73,7 @@ version, raise the number in `index.html`, for example `app.js?v=1` to
 - Each photo is stamped with the date and time you added it. Use Save to device in the photo viewer to keep a copy, because clearing the browser's site data deletes them. On iPhone, adding the page to the Home Screen helps stop Safari clearing it.
 - The PIN is stored as a salted hash. It locks the screen but does not encrypt the files.
 - Forgot the PIN: use the link on the lock screen. It erases all photos and the PIN.
+
+## Recipes and calendar colours (Dec 2026)
+- Recipes tab: recipes live in data.js under trendyRecipes (name, tag, kcal, p, f, c, per, time, fits, ingredients, steps, tip). Macros are estimates.
+- Calendar: green trained, blue rest, red skipped (past scheduled session not done, after your first logged session), yellow combat class. Logic is dayInfo() in app.js.

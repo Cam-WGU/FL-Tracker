@@ -9,7 +9,7 @@
      browser's localStorage. Never rename the key 'flp_streamlined_v1' or
      existing logs will look empty.
    - Each tab has one render function (renderHome, renderWeek, renderLifts,
-     renderMeals, renderGroc, renderTrack, renderGuide, renderCal). A render
+     renderMeals, renderRecipes, renderGroc, renderTrack, renderGuide, renderCal). A render
      function builds the whole tab from DATA and S, then swaps it into the
      matching <section id="tab-..."> in index.html.
    - To change something on screen: update S, call save(), then call the
@@ -39,7 +39,7 @@ const START={date:'2026-12-03',w:165};
 const GOAL=155;
 const DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 const WT=[['five','5-day split'],['two','2-class'],['three','3-class']];
-const TABS=[['home','Today'],['week','Schedule'],['cal','Calendar'],['lifts','Lifts'],['meals','Meals'],['groc','Groceries'],['track','Tracking'],['photos','Photos'],['guide','Guide'],['sync','Sync']];
+const TABS=[['home','Today'],['week','Schedule'],['cal','Calendar'],['lifts','Lifts'],['meals','Meals'],['recipes','Recipes'],['groc','Groceries'],['track','Tracking'],['photos','Photos'],['guide','Guide'],['sync','Sync']];
 
 /* ---------- storage ----------
    S is the saved state. The line below sets safe defaults, the try block loads
@@ -552,14 +552,54 @@ function renderGuide(){
  c.replaceChildren(...kids);
 }
 
+
+/* ---------- RECIPES ----------
+   Trendy recipes from DATA.trendyRecipes (your own estimates, see data.js). RF = active filter tag. */
+let RF='All';
+function renderRecipes(){
+ const c=$('tab-recipes');if(!c)return;const R=DATA.trendyRecipes;const T=DATA.targets||{kcal:1617,p:163,f:41,c:148};
+ const tags=['All'].concat(R.map(r=>r.tag).filter((t,i,ar)=>ar.indexOf(t)===i));
+ const kids=[el('h2',null,'Recipes'),lead(DATA.trendyIntro),
+  el('div',{class:'pill'},tags.map(t=>el('button',{class:t===RF?'on':'',onclick:()=>{RF=t;renderRecipes()}},t)))];
+ R.filter(r=>RF==='All'||r.tag===RF).forEach(r=>{
+  const pc=(v,t)=>Math.round(v/t*100)+'%';
+  const d=el('details',{class:'card'},el('summary',null,el('b',null,r.name),el('span',{class:'tag'},r.tag),
+    el('div',{class:'chips',style:'margin-top:6px'},[r.kcal+' kcal',r.p+' P',r.f+' F',r.c+' C',r.per].map(x=>el('span',{class:'chip'},x)))),
+   el('p',{class:'small mute'},r.time+'. '+r.fits),
+   el('p',{class:'small'},el('b',null,'Share of your day: '),pc(r.kcal,T.kcal)+' of calories, '+pc(r.p,T.p)+' of protein, '+pc(r.f,T.f)+' of fat, '+pc(r.c,T.c)+' of carbs.'),
+   el('h4',null,'Ingredients'),bullets(r.ingredients),el('h4',null,'Method'),el('ol',null,r.steps.map(s=>el('li',null,s))),
+   r.tip?el('div',{class:'callout'},r.tip):null);
+  kids.push(d)});
+ kids.push(el('p',{class:'small mute'},'Macros are estimates from standard food values for the amounts listed. Log what you actually use.'));
+ c.replaceChildren(...kids);
+}
+
 /* ---------- CALENDAR ----------
    CM   = months from now being shown (0 = this month); CSEL = selected day. */
 const FULLMON=['January','February','March','April','May','June','July','August','September','October','November','December'];
 let CM=0,CSEL=todayStr();
 // doneByDate: groups S.done by the date you actually did each session -> {date: [sessions]}.
 function doneByDate(){const m={};Object.keys(S.done).forEach(k=>{const rec=S.done[k];if(!rec||!rec.d)return;const p=k.split('|');const sc=DATA.schedules[p[1]];const r=sc&&sc.rows[+p[2]];const sd=r?isoD(addD(parseD(p[0]),+p[2])):null;(m[rec.d]=m[rec.d]||[]).push({k:k,name:r?r[1]:'Session',sd:sd})});return m}
-// renderCal: the Calendar tab. Month grid with a green day wherever a session
-// was done ("x2" if two). Tap a day to see its sessions, remove one, or add
+// dayInfo: how to colour one calendar day.
+//  cls  (yellow) = a combat class was done      done (green) = a lift was done
+//  rest (blue)   = scheduled rest day, no class  skip (red)   = a past, scheduled session that was never done
+// The schedule for any date is read from the CURRENT week type (S.wt), a simplification for weeks
+// logged under another week type. Days before your first logged session never turn red.
+function dayInfo(ds,m){
+ const l=m[ds]||[];const cl=l.some(x=>/class/i.test(x.name)),lf=l.some(x=>!/class/i.test(x.name));
+ if(cl)return {c:'cls',t:'combat class',both:lf};
+ if(lf)return {c:'done',t:'trained'};
+ const d=parseD(ds),dow=d.getDay(),back=S.wt==='five'?dow:(dow+6)%7,ws=addD(d,-back),r=sched().rows[back];
+ if(!r)return {c:'',t:'no session'};
+ if(isRest(r))return {c:'rest',t:'rest day'};
+ if(ds<todayStr()&&!S.done[dkey(ws,back)]){
+  let first=null;Object.keys(m).forEach(k=>{if(!first||k<first)first=k});
+  if(first&&ds>first)return {c:'skip',t:'skipped'};
+ }
+ return {c:'',t:ds>todayStr()?'planned':'no session'};
+}
+// renderCal: the Calendar tab. Month grid coloured by dayInfo (green trained, blue rest,
+// red skipped, yellow combat class; "x2" if two sessions). Tap a day to see its sessions, remove one, or add
 // one from that week's list of sessions not yet done.
 function renderCal(){
  const c=$('tab-cal');if(!c)return;
@@ -577,10 +617,11 @@ function renderCal(){
  kids.push(el('div',{class:'calh'},DAYS.map(d=>el('div',null,d))));
  const g=el('div',{class:'cal'});
  for(let i=0;i<lead;i++)g.append(el('div',{class:'cd blank'}));
- for(let d=1;d<=dim;d++){const ds=pre+pad2(d);const l=m[ds];
-  g.append(el('button',{class:'cd'+(l?' done':'')+(ds===todayStr()?' today':'')+(ds===CSEL?' sel':''),'aria-label':ds+(l?': '+l.length+' session'+(l.length>1?'s':'')+' done':''),onclick:()=>{CSEL=ds;renderCal()}},String(d),l&&l.length>1?el('span',{class:'n'},'x'+l.length):null))}
+ for(let d=1;d<=dim;d++){const ds=pre+pad2(d);const l=m[ds];const di=dayInfo(ds,m);
+  g.append(el('button',{class:'cd'+(di.c?' '+di.c:'')+(di.both?' both':'')+(ds===todayStr()?' today':'')+(ds===CSEL?' sel':''),'aria-label':ds+': '+di.t+(l?' ('+l.length+' session'+(l.length>1?'s':'')+' done)':''),onclick:()=>{CSEL=ds;renderCal()}},String(d),l&&l.length>1?el('span',{class:'n'},'x'+l.length):null))}
  kids.push(g);
- kids.push(el('p',{class:'small mute'},'Green means at least one session was done that day. Tap a day to see it, remove it or add one.'));
+ kids.push(el('div',{class:'legend'},[['done','Trained'],['rest','Rest'],['skip','Skipped'],['cls','Combat class']].map(x=>el('span',null,el('i',{class:'sw '+x[0]}),x[1]))));
+ kids.push(el('p',{class:'small mute'},'Tap a day to see it, remove a session or add one.'));
  const sel=parseD(CSEL),list=m[CSEL]||[];
  const card=el('div',{class:'card'},el('h3',{style:'margin-top:0'},nice(sel)+(CSEL===todayStr()?' (today)':'')));
  if(!list.length)card.append(el('p',{class:'small mute'},'No session logged on this day.'));
@@ -601,7 +642,7 @@ const _renderWeek=renderWeek;renderWeek=function(){_renderWeek();renderCal()};
 // If you add a tab, call its render function here.
 function renderAll(){
  $('wtSeg').replaceChildren(...WT.map(([k,n])=>el('button',{class:S.wt===k?'on':'',onclick:()=>{S.wt=k;save();renderAll()}},n)));
- renderHome();renderWeek();renderLifts();renderMeals();renderGroc();renderTrack();renderGuide();
+ renderHome();renderWeek();renderLifts();renderMeals();renderRecipes();renderGroc();renderTrack();renderGuide();
 }
 // Text in the header and footer. Edit these when you update the plan.
 $('sub').textContent='Prepared 5 Dec 2026: 165 lb, 23.2% body fat (DEXA, 3 Dec), goal 155 lb';

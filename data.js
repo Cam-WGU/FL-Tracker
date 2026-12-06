@@ -20,7 +20,8 @@
                  id, name, items (description), kcal, p (protein), f (fat),
                  c (carbs). Ids such as "B3" are referenced by the week table.
      week        the meal week table: [day, B, L, S, D, "P/F/C", "kcal"].
-     stores      grocery lists: [{name, items:[text]}]. Write a link as
+     trendyRecipes  Recipes tab: [{name, tag, kcal, p, f, c, per, time, fits, ingredients, steps, tip}], plus trendyIntro and targets
+   stores      grocery lists: [{name, items:[text]}]. Write a link as
                  [[label|https://...]]; it becomes a clickable link.
      swaps       equipment swaps: [exercise, alternative].
      subGroups   the Substituted drop-down on the Lifts tab: [{match, options}]. The first
@@ -1139,6 +1140,7 @@ const DATA = {
     ]
   },
   "mornings": "Mornings: B1 and B1b are cooked fresh (about 10 minutes). Everything else is grab-and-go: B2 is packed the night before, and B3 to B7 are made ahead in small batches on Mon and Tue. B3 and B3b have the same macros as B1 and B1b, so the week table below uses them. B4 to B7 are within about 50 kcal and 4 g fat of B2 and B3, so swap them in on any day for variety. B6 is the lowest in fat. Use B1 and B1b whenever you do have time. Everything is fine cold, and the egg bakes are better after 60 seconds in a microwave.",
+  "targets": {"kcal":1617,"p":163,"f":41,"c":148},
   "recipeIntro": "Macros are estimates from standard food values, so log what you actually use. If you use cooking spray, log it.",
   "recipes": [
     [
@@ -1260,6 +1262,303 @@ const DATA = {
   ],
   "busyNote": "Restaurant macros are estimates and change by chain and portion, so use the restaurant's nutrition calculator when you can.",
   "grocIntro": "Quantities are for the 7 days above. Portion and freeze the extra steak, salmon, shrimp and thigh packs. Each item links to that store's search page for it, so pick the pack size that fits and check the label. Stock and prices vary by location.",
+  "trendyIntro": "Trendy recipes built from foods you already eat, with a few extras such as corn flakes and honey. Every macro is an estimate from standard food values for the amounts listed, so treat them as a guide. The percentages show how much of your day (1,617 kcal, 163 P, 41 F, 148 C) each one uses.",
+  "trendyRecipes": [
+    {
+      "name": "Hot honey chicken tenders",
+      "tag": "Chicken",
+      "kcal": 390,
+      "p": 60,
+      "f": 5,
+      "c": 23,
+      "per": "per serving, serves 2",
+      "time": "25 min, oven or air fryer",
+      "fits": "Swap for lunch or dinner protein. Very low fat, so it leaves room for avocado or an extra egg.",
+      "ingredients": [
+        "500 g chicken tenderloins",
+        "2 egg whites",
+        "40 g plain corn flakes, crushed (about 1 cup of flakes)",
+        "1 tsp each garlic powder and smoked paprika, salt, pepper",
+        "Oil spray (avocado oil)",
+        "Glaze: 2 tsp honey, 1 tbsp hot sauce (Frank's or Cholula), 1 tsp apple cider vinegar"
+      ],
+      "steps": [
+        "Heat the oven to 220 C (425 F) or the air fryer to 200 C. Line a tray and spray it.",
+        "Mix the crushed corn flakes with the spices. Whisk the egg whites in a bowl.",
+        "Dip each tender in the egg white, then press into the crumbs. Lay them in a single layer and spray the tops.",
+        "Bake 15 to 18 minutes, flipping once, until 74 C (165 F) inside and crisp.",
+        "Warm the glaze ingredients for 20 seconds in the microwave, toss the tenders in it and serve."
+      ],
+      "tip": "Honey adds only about 6 g of carbs per serving here. For zero added sugar, swap it for a sugar-free syrup."
+    },
+    {
+      "name": "Chicken parm tenders",
+      "tag": "Chicken",
+      "kcal": 490,
+      "p": 70,
+      "f": 11,
+      "c": 20,
+      "per": "per serving, serves 1",
+      "time": "25 min",
+      "fits": "A big high-protein dinner. Uses about a quarter of your fat for the day, so keep the other meals lean.",
+      "ingredients": [
+        "250 g chicken tenderloins",
+        "1 egg white",
+        "20 g panko",
+        "60 g low-sugar marinara",
+        "28 g part-skim mozzarella",
+        "5 g grated parmesan",
+        "Italian seasoning, garlic powder, salt"
+      ],
+      "steps": [
+        "Heat the oven to 220 C (425 F).",
+        "Dip the tenders in egg white, then panko mixed with the seasoning. Bake on a sprayed tray for 12 minutes.",
+        "Top with marinara, mozzarella and parmesan. Bake 4 to 5 minutes more until melted."
+      ],
+      "tip": "Use corn flakes instead of panko for extra crunch."
+    },
+    {
+      "name": "Crunchy corn flake shrimp",
+      "tag": "Seafood",
+      "kcal": 325,
+      "p": 49,
+      "f": 2,
+      "c": 24,
+      "per": "per serving, serves 1 (with 2 tbsp ranch dupe)",
+      "time": "20 min",
+      "fits": "Very lean dinner or big snack. Pair with a cup of vegetables.",
+      "ingredients": [
+        "200 g peeled raw shrimp",
+        "2 egg whites",
+        "25 g plain corn flakes, crushed",
+        "Garlic powder, paprika, salt",
+        "2 tbsp Greek yogurt ranch (below)"
+      ],
+      "steps": [
+        "Heat the air fryer to 200 C (or oven to 230 C).",
+        "Dip the shrimp in egg white, then in the seasoned crumbs. Spray lightly.",
+        "Cook 6 to 8 minutes, turning once, until pink and crisp. Serve with the ranch."
+      ],
+      "tip": ""
+    },
+    {
+      "name": "Greek yogurt ranch",
+      "tag": "Sauces",
+      "kcal": 25,
+      "p": 4,
+      "f": 0,
+      "c": 2,
+      "per": "per 2 tbsp, makes about 8 tbsp",
+      "time": "5 min",
+      "fits": "A near-zero-fat swap for bottled ranch (about 140 kcal and 14 g fat per 2 tbsp).",
+      "ingredients": [
+        "170 g Chobani plain nonfat Greek yogurt",
+        "1 tsp dried dill",
+        "1/2 tsp each garlic powder, onion powder and dried parsley",
+        "1 tsp lemon juice or vinegar",
+        "Salt, pepper",
+        "1 to 2 tbsp water to thin"
+      ],
+      "steps": [
+        "Stir everything together.",
+        "Rest 10 minutes so the herbs soften. Keeps 5 days in the fridge."
+      ],
+      "tip": "Thin it more for a salad dressing."
+    },
+    {
+      "name": "Chick-fil-A style sauce",
+      "tag": "Sauces",
+      "kcal": 42,
+      "p": 4,
+      "f": 0,
+      "c": 7,
+      "per": "per 2 tbsp, makes about 8 tbsp",
+      "time": "5 min",
+      "fits": "A dupe for the honey-mustard BBQ dipping sauce, for tenders or a burrito.",
+      "ingredients": [
+        "170 g Chobani plain nonfat Greek yogurt",
+        "1 tbsp yellow mustard",
+        "2 tsp honey",
+        "1 tbsp BBQ sauce",
+        "1 tsp lemon juice"
+      ],
+      "steps": [
+        "Whisk everything until smooth.",
+        "Chill 10 minutes."
+      ],
+      "tip": ""
+    },
+    {
+      "name": "Cane's style dipping sauce",
+      "tag": "Sauces",
+      "kcal": 28,
+      "p": 4,
+      "f": 0,
+      "c": 3,
+      "per": "per 2 tbsp, makes about 8 tbsp",
+      "time": "5 min",
+      "fits": "A lighter version of the peppery ketchup-mayo sauce.",
+      "ingredients": [
+        "170 g Chobani plain nonfat Greek yogurt",
+        "1 tbsp ketchup",
+        "1 tsp Worcestershire sauce",
+        "1/2 tsp garlic powder",
+        "1/2 tsp black pepper",
+        "1 tsp water"
+      ],
+      "steps": [
+        "Stir together and chill.",
+        "Taste and add pepper until it has some bite."
+      ],
+      "tip": ""
+    },
+    {
+      "name": "Breakfast burrito",
+      "tag": "Burritos",
+      "kcal": 385,
+      "p": 45,
+      "f": 15,
+      "c": 26,
+      "per": "per burrito",
+      "time": "10 min, or batch and freeze",
+      "fits": "Fits a breakfast slot. Uses your low-carb tortilla (70 kcal, 5 P, 3 F, 12 C each, check your brand's label).",
+      "ingredients": [
+        "2 low-carb tortillas",
+        "1 whole egg plus 150 g egg whites",
+        "60 g 93/7 lean ground beef",
+        "20 g salsa",
+        "Salt, pepper, cumin"
+      ],
+      "steps": [
+        "Brown the beef with cumin and drain any fat.",
+        "Add the eggs and egg whites and scramble until just set.",
+        "Overlap the two tortillas, fill, add salsa, fold and roll.",
+        "For freezer batches, wrap in foil, then reheat 90 seconds in the microwave."
+      ],
+      "tip": "Skip the cheese to save fat. Add hot sauce for free flavour."
+    },
+    {
+      "name": "Chipotle-style chicken burrito bowl",
+      "tag": "Burritos",
+      "kcal": 495,
+      "p": 39,
+      "f": 13,
+      "c": 51,
+      "per": "per bowl",
+      "time": "30 min, or batch the chicken",
+      "fits": "A full dinner. The carbs come from rice and beans, so skip a snack carb that day. Wrap it in tortillas to make a burrito.",
+      "ingredients": [
+        "150 g boneless skinless chicken thighs",
+        "1 tbsp chipotle in adobo sauce, 1 tsp oil, lime, garlic, cumin",
+        "120 g cooked rice",
+        "60 g black beans",
+        "50 g salsa",
+        "2 tbsp Greek yogurt as sour cream",
+        "Shredded romaine"
+      ],
+      "steps": [
+        "Mix the chipotle, oil, lime, garlic and cumin. Marinate the chicken at least 20 minutes.",
+        "Cook in a hot pan 5 to 6 minutes per side. Rest and slice.",
+        "Build the bowl: rice, beans, chicken, salsa, yogurt, romaine."
+      ],
+      "tip": "Use cauliflower rice to take carbs down to about 25 g."
+    },
+    {
+      "name": "Steak cheesesteak burrito",
+      "tag": "Burritos",
+      "kcal": 430,
+      "p": 48,
+      "f": 18,
+      "c": 29,
+      "per": "per burrito",
+      "time": "20 min",
+      "fits": "Dinner. Fat is moderate, so keep the rest of the day lean.",
+      "ingredients": [
+        "150 g sirloin, thinly sliced",
+        "2 low-carb tortillas",
+        "50 g onion and pepper, sliced",
+        "28 g part-skim mozzarella",
+        "Salt, pepper, garlic powder, spray oil"
+      ],
+      "steps": [
+        "Cook the onion and pepper in a hot pan until soft. Set aside.",
+        "Sear the steak 1 to 2 minutes with the seasoning.",
+        "Add the veg back, top with cheese until it melts.",
+        "Fill the tortillas and roll tightly. Toast seam-side down for a minute."
+      ],
+      "tip": ""
+    },
+    {
+      "name": "Cottage cheese chicken wrap",
+      "tag": "Wraps and bowls",
+      "kcal": 335,
+      "p": 47,
+      "f": 12,
+      "c": 9,
+      "per": "per wrap",
+      "time": "30 min (bake the wrap, then fill)",
+      "fits": "A low-carb lunch. The bake is the viral cottage cheese flatbread, made with egg whites.",
+      "ingredients": [
+        "113 g 2 percent cottage cheese",
+        "100 g egg whites",
+        "100 g cooked chicken thigh, shredded",
+        "30 g salsa",
+        "Garlic powder, salt"
+      ],
+      "steps": [
+        "Heat the oven to 200 C (400 F). Blend the cottage cheese and egg whites until smooth.",
+        "Pour a thin round on parchment and bake 12 to 15 minutes until set.",
+        "Fill with chicken and salsa, then fold."
+      ],
+      "tip": "Bake a few and keep them in the fridge for 3 days."
+    },
+    {
+      "name": "Taco bowl, ground chicken",
+      "tag": "Wraps and bowls",
+      "kcal": 410,
+      "p": 43,
+      "f": 5,
+      "c": 44,
+      "per": "per bowl",
+      "time": "20 min",
+      "fits": "A very lean dinner or lunch with room for extras like avocado.",
+      "ingredients": [
+        "150 g extra-lean ground chicken breast",
+        "1 tbsp taco seasoning",
+        "80 g cooked rice",
+        "50 g black beans",
+        "100 g shredded lettuce and tomato",
+        "2 tbsp Greek yogurt, salsa"
+      ],
+      "steps": [
+        "Brown the chicken with the taco seasoning and a splash of water.",
+        "Layer rice, beans, chicken and the veg. Top with yogurt and salsa."
+      ],
+      "tip": ""
+    },
+    {
+      "name": "Strawberry protein ice cream",
+      "tag": "Dessert",
+      "kcal": 130,
+      "p": 19,
+      "f": 0,
+      "c": 14,
+      "per": "per serving",
+      "time": "5 min plus 2 hours in the freezer",
+      "fits": "A snack that fits any day. No protein powder needed.",
+      "ingredients": [
+        "200 g Chobani plain nonfat Greek yogurt",
+        "80 g frozen strawberries, chopped",
+        "Vanilla and a zero-calorie sweetener to taste"
+      ],
+      "steps": [
+        "Mix everything and spread in a container.",
+        "Freeze 2 hours, stirring every 30 minutes for the first hour.",
+        "Let it sit 5 minutes before scooping."
+      ],
+      "tip": "Blend it in a food processor right before eating for a soft-serve texture."
+    }
+  ],
   "stores": [
     {
       "name": "Costco / Sam's Club",
@@ -1276,7 +1575,8 @@ const DATA = {
         "[[Bananas|https://www.costco.com/CatalogSearch?keyword=bananas]], 4 [[(Sam's)|https://www.samsclub.com/s/bananas]]",
         "[[Frozen broccoli|https://www.costco.com/CatalogSearch?keyword=frozen+broccoli]], 1 kg, and [[frozen asparagus|https://www.costco.com/CatalogSearch?keyword=frozen+asparagus]], 1 kg",
         "[[Avocado oil|https://www.costco.com/CatalogSearch?keyword=avocado+oil]], one bottle (about 5 tbsp a week) [[(Sam's)|https://www.samsclub.com/s/avocado%20oil]]",
-        "[[Chobani plain nonfat Greek yogurt|https://www.costco.com/CatalogSearch?keyword=chobani+plain+nonfat+greek+yogurt]], 2.4 kg (tubs), if carried (otherwise [[Walmart|https://www.walmart.com/search?q=chobani+plain+nonfat+greek+yogurt]]) [[(Sam's)|https://www.samsclub.com/s/chobani%20plain%20nonfat%20greek%20yogurt]]"
+        "[[Chobani plain nonfat Greek yogurt|https://www.costco.com/CatalogSearch?keyword=chobani+plain+nonfat+greek+yogurt]], 2.4 kg (tubs), if carried (otherwise [[Walmart|https://www.walmart.com/search?q=chobani+plain+nonfat+greek+yogurt]]) [[(Sam's)|https://www.samsclub.com/s/chobani%20plain%20nonfat%20greek%20yogurt]]",
+        "[[Chicken tenderloins|https://www.costco.com/CatalogSearch?keyword=chicken+tenderloins]], 500 g for the hot honey tenders [[(Sam's)|https://www.samsclub.com/s/chicken%20tenderloins]]"
       ]
     },
     {
@@ -1299,7 +1599,9 @@ const DATA = {
         "[[Protein pasta|https://www.walmart.com/search?q=protein+pasta]], one 8 oz box",
         "[[Low-carb tortillas|https://www.walmart.com/search?q=low+carb+tortillas]], one pack of 8 to 10 (for B7 and L5; check the label)",
         "[[Canned black beans|https://www.walmart.com/search?q=canned+black+beans]], 1 can, plus [[salsa|https://www.walmart.com/search?q=salsa]], hot sauce and spices",
-        "[[Chobani plain nonfat Greek yogurt|https://www.walmart.com/search?q=chobani+plain+nonfat+greek+yogurt]], 2.4 kg, if Costco/Sam's does not have it (tubs are cheaper than cups)"
+        "[[Chobani plain nonfat Greek yogurt|https://www.walmart.com/search?q=chobani+plain+nonfat+greek+yogurt]], 2.4 kg, if Costco/Sam's does not have it (tubs are cheaper than cups)",
+        "[[Chicken tenderloins|https://www.walmart.com/search?q=chicken+tenderloins]], 500 g for the hot honey tenders (or buy at Costco/Sam's)",
+        "Recipe extras (optional): [[plain corn flakes|https://www.walmart.com/search?q=plain+corn+flakes]], [[honey|https://www.walmart.com/search?q=honey]], [[hot sauce|https://www.walmart.com/search?q=frank%27s+hot+sauce]], [[chipotle in adobo|https://www.walmart.com/search?q=chipotle+in+adobo]], [[low-sugar marinara|https://www.walmart.com/search?q=low+sugar+marinara]], [[2% cottage cheese|https://www.walmart.com/search?q=2%25+cottage+cheese]]"
       ]
     },
     {
