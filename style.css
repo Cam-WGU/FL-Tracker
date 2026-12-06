@@ -150,3 +150,4 @@ input.pin{display:block;width:150px;margin-top:4px;font:700 28px/1 var(--body);l
 .rs{display:flex;gap:12px;align-items:center}
 .rs .ico{flex:none;width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:#111;border:1px solid var(--line);border-radius:10px}
 .rimg{width:100%;max-height:220px;object-fit:cover;border-radius:var(--r);margin:8px 0}
+.chk.done>span{text-decoration:line-through;color:var(--mute)}

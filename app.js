@@ -41,8 +41,8 @@ const START={date:'2026-12-03',w:165};
 const GOAL=155;
 const DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 const WT=[['five','5-day split'],['two','2-class'],['three','3-class']];
-const TABS=[['home','Today'],['week','Schedule'],['cal','Calendar'],['lifts','Lifts'],['meals','Meals'],['recipes','Recipes'],['groc','Groceries'],['track','Tracking'],['photos','Photos'],['guide','Guide'],['sync','Sync']];
-const NAV=['home',['Train',['week','cal','lifts']],['Food',['meals','recipes','groc']],['Progress',['track','photos','guide']],'sync'];
+const TABS=[['home','Today'],['week','Schedule'],['cal','Calendar'],['lifts','Lifts'],['warm','Warm-up'],['meals','Meals'],['recipes','Recipes'],['groc','Groceries'],['track','Tracking'],['photos','Photos'],['guide','Guide'],['sync','Sync']];
+const NAV=['home',['Train',['week','cal','lifts','warm']],['Food',['meals','recipes','groc']],['Progress',['track','photos','guide']],'sync'];
 
 /* ---------- storage ----------
    S is the saved state. The line below sets safe defaults, the try block loads
@@ -622,6 +622,29 @@ function renderGuide(){
 }
 
 
+/* ---------- WARM-UP ----------
+   renderWarm: the Warm-up tab. Pick a routine (DATA.warmup), tick moves as you go. Ticks live in WU only,
+   so they reset on reload or with the Reset button; nothing is saved or synced. */
+let WU={rt:'upper',done:{}};
+function renderWarm(){
+ const c=$('tab-warm');const W=DATA.warmup;const r=W.routines.find(x=>x.id===WU.rt)||W.routines[0];
+ const kids=[el('h2',null,'Warm-up and stretching'),el('p',null,W.intro),
+  el('div',{class:'pill'},W.routines.map(x=>el('button',{class:x.id===r.id?'on':'',onclick:()=>{WU.rt=x.id;renderWarm()}},x.name))),
+  el('p',{class:'small mute'},r.time+'. For: '+r.for+'.')];
+ function sec(title,key,steps){
+  const n=steps.filter((_,i)=>WU.done[r.id+key+i]).length;
+  kids.push(el('h3',null,title+' ('+n+'/'+steps.length+')'));
+  steps.forEach((s,i)=>{const k=r.id+key+i;
+   kids.push(el('label',{class:'chk'+(WU.done[k]?' done':''),style:'display:flex;align-items:flex-start;margin:6px 0'},
+    el('input',{type:'checkbox',checked:!!WU.done[k],onchange:ev=>{if(ev.target.checked)WU.done[k]=1;else delete WU.done[k];renderWarm()}}),
+    el('span',null,el('b',null,s[0]+': '),s[1]+'. ',el('span',{class:'small mute'},s[2]))))})}
+ sec('1. Dynamic (keep moving)','d',r.dynamic);
+ sec('2. Static (hold, no bouncing)','s',r.static);
+ kids.push(el('button',{class:'btn small',style:'margin-top:10px',onclick:()=>{WU.done={};renderWarm()}},'Reset'));
+ kids.push(el('div',{class:'callout'},bullets(W.notes)));
+ c.replaceChildren(...kids);
+}
+
 /* ---------- RECIPES ----------
    Trendy recipes from DATA.trendyRecipes (your own estimates, see data.js). RF = active filter tag. */
 
@@ -722,7 +745,7 @@ const _renderWeek=renderWeek;renderWeek=function(){_renderWeek();renderCal()};
 // If you add a tab, call its render function here.
 function renderAll(){
  $('wtSeg').replaceChildren(...WT.map(([k,n])=>el('button',{class:S.wt===k?'on':'',onclick:()=>{S.wt=k;save();renderAll()}},n)));
- renderHome();renderWeek();renderLifts();renderMeals();renderRecipes();renderGroc();renderTrack();renderGuide();
+ renderHome();renderWeek();renderLifts();renderMeals();renderRecipes();renderGroc();renderTrack();renderGuide();renderWarm();
 }
 // Text in the header and footer. Edit these when you update the plan.
 $('sub').textContent='Prepared 5 Dec 2026: 165 lb, 23.2% body fat (DEXA, 3 Dec), goal 155 lb';

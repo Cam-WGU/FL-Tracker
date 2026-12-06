@@ -24,6 +24,7 @@
    stores      grocery lists: [{name, items:[text]}]. Write a link as
                  [[label|https://...]]; it becomes a clickable link.
      swaps       equipment swaps: [exercise, alternative].
+     warmup      Warm-up tab: {intro, routines:[{id,name,time,for,dynamic,static}], notes}; each step is [move, dose, cue].
      calSwaps    calisthenics (no gym) replacements: [gym exercise, replacement, easier / harder]. calSwapsIntro is the lead-in text.
      subGroups   the Substituted drop-down on the Lifts tab: [{match, options}]. The first
                  group whose match (a regex, ignoring case) fits the exercise name supplies
@@ -1425,6 +1426,327 @@ const DATA = {
     {"match": "pull-up|pulldown|chin", "options": ["Lat pulldown", "Assisted pull-up", "Neutral-grip pulldown", "Single-arm cable pulldown", "Machine high row", "Inverted row under sturdy table", "Towel door row", "Negative pull-up"]},
     {"match": "row", "options": ["Chest-supported row", "Seated cable row", "One-arm dumbbell row", "Machine row", "T-bar row", "Barbell row", "Inverted row under sturdy table", "One-arm backpack row", "Towel door row"]}
   ],
+  "warmup": {
+    "intro": "Do the dynamic part first (moving, no holding), then the static part (hold still, no bouncing). Before lifting keep holds short, 20 to 30 seconds, because long holds can blunt power. Do the longer holds after training. Pain is a stop sign; a stretch should feel like tension only.",
+    "routines": [
+      {
+        "id": "upper",
+        "name": "Upper lift",
+        "time": "About 8 min",
+        "for": "Push, Pull, Upper A/B, Lift A/B/C",
+        "dynamic": [
+          [
+            "Easy cardio",
+            "2 min",
+            "Brisk walk, bike or jump rope until you feel warm."
+          ],
+          [
+            "Arm circles",
+            "10 forward, 10 back",
+            "Start small, get bigger."
+          ],
+          [
+            "Cat-cow",
+            "8 slow reps",
+            "Move the whole spine."
+          ],
+          [
+            "Thoracic open-book",
+            "8 per side",
+            "On your side, knees stacked, open the top arm and follow it with your eyes."
+          ],
+          [
+            "Scapular push-up",
+            "10",
+            "Arms straight, only the shoulder blades move."
+          ],
+          [
+            "Band pull-apart or wall slide",
+            "12",
+            "No band: slide arms up a wall, keep ribs down."
+          ],
+          [
+            "Inchworm to push-up",
+            "5",
+            "Walk out, one push-up, walk back."
+          ],
+          [
+            "Ramp-up sets of your first lift",
+            "2 sets",
+            "About 50% then 70% of the working weight, 5 reps each."
+          ]
+        ],
+        "static": [
+          [
+            "Doorway chest stretch",
+            "25 sec per side",
+            "Forearm on the frame, step through."
+          ],
+          [
+            "Cross-body shoulder stretch",
+            "25 sec per side",
+            "Keep the shoulder down."
+          ],
+          [
+            "Overhead triceps stretch",
+            "25 sec per side",
+            "Elbow up, hand down the back."
+          ],
+          [
+            "Lat stretch",
+            "25 sec per side",
+            "Hands on a rack or wall, sit the hips back."
+          ],
+          [
+            "Wrist flexor and extensor stretch",
+            "20 sec each side",
+            "Arm straight, gently pull the fingers back, then down."
+          ]
+        ]
+      },
+      {
+        "id": "lower",
+        "name": "Lower lift",
+        "time": "About 8 min",
+        "for": "Lower 1/2, Lower A/B, Lift B",
+        "dynamic": [
+          [
+            "Easy cardio",
+            "2 min",
+            "Bike, walk or march."
+          ],
+          [
+            "Leg swings, front to back",
+            "10 per leg",
+            "Hold a wall; swing freely, no forcing."
+          ],
+          [
+            "Leg swings, side to side",
+            "10 per leg",
+            "Stay tall."
+          ],
+          [
+            "Ankle rocks",
+            "10 per side",
+            "Knee over the toes, heel down."
+          ],
+          [
+            "Glute bridge",
+            "12",
+            "Squeeze at the top for 1 second."
+          ],
+          [
+            "Hip 90/90 switch",
+            "6 per side",
+            "Sit tall and rotate the knees side to side."
+          ],
+          [
+            "Walking lunge with a twist",
+            "6 per side",
+            "Rotate toward the front leg."
+          ],
+          [
+            "Bodyweight squat with a pause",
+            "10",
+            "Pause 2 seconds at the bottom, chest up."
+          ],
+          [
+            "Ramp-up sets of your first lift",
+            "2 sets",
+            "About 50% then 70% of the working weight, 5 reps each."
+          ]
+        ],
+        "static": [
+          [
+            "Half-kneeling hip flexor stretch",
+            "30 sec per side",
+            "Tuck the pelvis, squeeze the back glute."
+          ],
+          [
+            "Figure-4 glute stretch",
+            "30 sec per side",
+            "On your back or seated, ankle on the opposite knee."
+          ],
+          [
+            "Standing hamstring stretch",
+            "30 sec per side",
+            "Heel out front, hinge at the hips with a flat back."
+          ],
+          [
+            "Calf stretch at the wall",
+            "30 sec per side",
+            "Back heel down, knee straight."
+          ],
+          [
+            "Adductor rock-back",
+            "8 reps, 2 sec hold",
+            "On all fours, one leg out to the side, rock the hips back."
+          ]
+        ]
+      },
+      {
+        "id": "combat",
+        "name": "Combat class",
+        "time": "About 8 min",
+        "for": "Striking, grappling or mixed classes",
+        "dynamic": [
+          [
+            "Jump rope or light jog",
+            "2 min",
+            "Easy pace; you should still be able to talk."
+          ],
+          [
+            "Jumping jacks",
+            "30 sec",
+            "Loose and bouncy."
+          ],
+          [
+            "Arm circles and torso twists",
+            "10 each way, 10 per side",
+            "Let the hips turn with the twist."
+          ],
+          [
+            "Hip circles",
+            "8 per direction per leg",
+            "Standing, balance on a wall if needed."
+          ],
+          [
+            "Leg swings",
+            "10 per leg, both directions",
+            "Front-to-back and side-to-side."
+          ],
+          [
+            "High knees, then butt kicks",
+            "20 sec each",
+            "Quick feet."
+          ],
+          [
+            "Lateral shuffle",
+            "2 x 15 sec",
+            "Low stance, do not cross the feet."
+          ],
+          [
+            "Sprawl",
+            "5",
+            "Easy pace, hips to the floor, then pop up."
+          ],
+          [
+            "Hip escape (shrimp)",
+            "6 per side",
+            "Grappling days: heel in, bridge, slide the hips away."
+          ],
+          [
+            "Wrist circles and gentle neck rolls",
+            "8 each way",
+            "Slow and small; no hard neck circles."
+          ],
+          [
+            "Shadow boxing or light kicks",
+            "2 x 1 min",
+            "Build speed gradually."
+          ]
+        ],
+        "static": [
+          [
+            "Quad stretch",
+            "25 sec per side",
+            "Knees together, hips tucked."
+          ],
+          [
+            "Standing hamstring stretch",
+            "25 sec per side",
+            "Hinge at the hips."
+          ],
+          [
+            "Half-kneeling hip flexor stretch",
+            "25 sec per side",
+            "Tuck the pelvis."
+          ],
+          [
+            "Butterfly (groin) stretch",
+            "30 sec",
+            "Sit tall, knees fall out on their own."
+          ],
+          [
+            "Cross-body shoulder stretch",
+            "20 sec per side",
+            "Keep the shoulder down."
+          ],
+          [
+            "Neck side stretch",
+            "20 sec per side",
+            "Ear toward the shoulder, no hand pulling."
+          ],
+          [
+            "Wrist flexor and extensor stretch",
+            "20 sec each side",
+            "Important for strikers and grapplers."
+          ]
+        ]
+      },
+      {
+        "id": "quick",
+        "name": "Quick (5 min)",
+        "time": "About 5 min",
+        "for": "Short on time, or a lift on the same day as a class",
+        "dynamic": [
+          [
+            "Easy cardio",
+            "1 min",
+            "Walk, march or jump rope."
+          ],
+          [
+            "Arm circles",
+            "10 each way",
+            "Start small."
+          ],
+          [
+            "Leg swings",
+            "8 per leg",
+            "Front-to-back."
+          ],
+          [
+            "Bodyweight squat",
+            "10",
+            "Chest up."
+          ],
+          [
+            "Inchworm to push-up",
+            "5",
+            "Slow."
+          ],
+          [
+            "Ramp-up set of your first lift",
+            "1 to 2 sets",
+            "About 60% then 80%, 3 to 5 reps."
+          ]
+        ],
+        "static": [
+          [
+            "Half-kneeling hip flexor stretch",
+            "20 sec per side",
+            "Tuck the pelvis."
+          ],
+          [
+            "Doorway chest stretch",
+            "20 sec per side",
+            "Forearm on the frame."
+          ],
+          [
+            "Standing hamstring stretch",
+            "20 sec per side",
+            "Hinge at the hips."
+          ]
+        ]
+      }
+    ],
+    "notes": [
+      "Lift and class on the same day: do the class warm-up before class, then the Quick routine before the lift.",
+      "Cool-down: after a lift or class, repeat the static list and hold each stretch 30 to 45 seconds.",
+      "Timed holds: use the seconds, not reps. Stop any move that causes sharp or joint pain.",
+      "Pick the routine from the Warm-up tab, tick moves as you go, and press Reset for the next session."
+    ]
+  },
   "swapIntro": "If a machine or bar is taken or missing, use the swap and keep the same sets and reps.",
   "swaps": [
     ["Bench press", "Dumbbell bench press or machine chest press"],
