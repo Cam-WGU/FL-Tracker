@@ -69,7 +69,12 @@ const Sync = (function () {
     for (const k in S.sides || {}) o['sides|' + k] = S.sides[k];
     for (const k in S.exnote || {}) o['exnote|' + k] = S.exnote[k];
     for (const k in S.archive || {}) o['archive|' + k] = S.archive[k];   // past lift blocks
+    for (const k in S.warm || {}) o['warm|' + k] = S.warm[k];           // warm-ups marked done
+    for (const k in S.over || {}) o['over|' + k] = S.over[k];           // calendar days changed to rest / class / a lift
+    for (const k in S.carry || {}) o['carry|' + k] = S.carry[k];        // numbers carried over from the last block (week 1 targets)
     (S.weights || []).forEach(x => { o['weights|' + x.d] = +x.w; });
+    (S.waist || []).forEach(x => { o['waist|' + x.d] = +x.w; });
+    if (S.height) o['set|height'] = S.height;
     return o;
   }
 
@@ -80,10 +85,14 @@ const Sync = (function () {
     if (sec === 'set') {
       if (k === 'wt' && WEEK_TYPES.includes(val)) S.wt = val;
       if (k === 'wk' && val >= 1 && val <= 4) S.wk = +val;
+      if (k === 'height') { if (val > 40 && val < 90) S.height = +val; else delete S.height; }
     } else if (sec === 'weights') {
       S.weights = (S.weights || []).filter(x => x.d !== k);
       if (val !== null) S.weights.push({ d: k, w: val });
-    } else if (sec === 'done' || sec === 'lifts' || sec === 'groc' || sec === 'sides' || sec === 'exnote' || sec === 'archive') {
+    } else if (sec === 'waist') {
+      S.waist = (S.waist || []).filter(x => x.d !== k);
+      if (val !== null) S.waist.push({ d: k, w: val });
+    } else if (sec === 'done' || sec === 'over' || sec === 'warm' || sec === 'carry' || sec === 'lifts' || sec === 'groc' || sec === 'sides' || sec === 'exnote' || sec === 'archive') {
       S[sec] = S[sec] || {};
       if (val === null) delete S[sec][k]; else S[sec][k] = val;
     }
@@ -365,7 +374,7 @@ const Sync = (function () {
 
     kids.push(el('h3', null, 'Good to know'));
     kids.push(bullets([
-      'What syncs: finished sessions and their dates, lift weights and reps (including left and right arm reps), the Reps per arm choice, changed / skipped / substituted notes on exercises, ticked groceries, weigh-ins, the week type and the lift week. The selected program and session on the Lifts tab stay per device.',
+      'What syncs: finished sessions and their dates, lift weights and reps (including left and right arm reps), the Reps per arm choice, changed / skipped / substituted notes on exercises, ticked groceries, weigh-ins, waist measurements, warm-ups marked done, days you changed on the calendar, the numbers carried over from your last block, the week type and the lift week. The selected program and session on the Lifts tab stay per device.',
       'If two devices change the same item: the newest edit wins. The first device you connect wins ties.',
       'Offline: changes stay on the device and upload next time it can reach GitHub. Sync runs when you open the page, return to it, and every couple of minutes while it is open.',
       'Privacy: the data is in a secret Gist. It is not listed or searchable, but anyone who has its link could read it. The token stays in this browser only and is never put in an exported log.',

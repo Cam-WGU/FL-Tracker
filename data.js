@@ -24,7 +24,7 @@
    stores      grocery lists: [{name, items:[text]}]. Write a link as
                  [[label|https://...]]; it becomes a clickable link.
      swaps       equipment swaps: [exercise, alternative].
-     warmup      Warm-up tab: {intro, routines:[{id,name,time,for,dynamic,static}], notes}; each step is [move, dose, cue].
+     warmup      Warm-up tab: {intro, routines:[{id,name,time,for,dynamic,static}], notes}; each step is [move, dose, cue, photo id or "", extra how-to text or ""]. Photo ids are folders in the free-exercise-db project.
      calSwaps    calisthenics (no gym) replacements: [gym exercise, replacement, easier / harder]. calSwapsIntro is the lead-in text.
      subGroups   the Substituted drop-down on the Lifts tab: [{match, options}]. The first
                  group whose match (a regex, ignoring case) fits the exercise name supplies
@@ -1438,69 +1438,95 @@ const DATA = {
           [
             "Easy cardio",
             "2 min",
-            "Brisk walk, bike or jump rope until you feel warm."
+            "Brisk walk, bike or jump rope until you feel warm.",
+            "",
+            "Anything that gets you breathing a little harder: brisk walk, stationary bike, jump rope or marching in place."
           ],
           [
             "Arm circles",
             "10 forward, 10 back",
-            "Start small, get bigger."
+            "Start small, get bigger.",
+            "Arm_Circles",
+            ""
           ],
           [
             "Cat-cow",
             "8 slow reps",
-            "Move the whole spine."
+            "Move the whole spine.",
+            "Cat_Stretch",
+            ""
           ],
           [
             "Thoracic open-book",
             "8 per side",
-            "On your side, knees stacked, open the top arm and follow it with your eyes."
+            "On your side, knees stacked, open the top arm and follow it with your eyes.",
+            "",
+            "Lie on your side with hips and knees bent to 90 degrees and both arms straight out in front, palms together. Lift the top arm and open it toward the floor behind you while your knees stay stacked, following your hand with your eyes. Come back and repeat."
           ],
           [
             "Scapular push-up",
             "10",
-            "Arms straight, only the shoulder blades move."
+            "Arms straight, only the shoulder blades move.",
+            "",
+            "Start in a push-up position with straight arms. Without bending your elbows, let your chest sink between your shoulder blades, then push the floor away to spread them. It is a small, controlled move."
           ],
           [
             "Band pull-apart or wall slide",
             "12",
-            "No band: slide arms up a wall, keep ribs down."
+            "No band: slide arms up a wall, keep ribs down.",
+            "Band_Pull_Apart",
+            "With a band, hold it at chest height and pull it apart until your arms are straight out. No band: stand with your back and forearms against a wall and slide your arms up and down, keeping your ribs down."
           ],
           [
             "Inchworm to push-up",
             "5",
-            "Walk out, one push-up, walk back."
+            "Walk out, one push-up, walk back.",
+            "Inchworm",
+            ""
           ],
           [
             "Ramp-up sets of your first lift",
             "2 sets",
-            "About 50% then 70% of the working weight, 5 reps each."
+            "About 50% then 70% of the working weight, 5 reps each.",
+            "",
+            "Use your first lift with a lighter weight: about 50% for 5 reps, then 70% for 5 reps, then start your working sets."
           ]
         ],
         "static": [
           [
             "Doorway chest stretch",
             "25 sec per side",
-            "Forearm on the frame, step through."
+            "Forearm on the frame, step through.",
+            "One_Arm_Against_Wall",
+            ""
           ],
           [
             "Cross-body shoulder stretch",
             "25 sec per side",
-            "Keep the shoulder down."
+            "Keep the shoulder down.",
+            "Shoulder_Stretch",
+            ""
           ],
           [
             "Overhead triceps stretch",
             "25 sec per side",
-            "Elbow up, hand down the back."
+            "Elbow up, hand down the back.",
+            "Triceps_Stretch",
+            ""
           ],
           [
             "Lat stretch",
             "25 sec per side",
-            "Hands on a rack or wall, sit the hips back."
+            "Hands on a rack or wall, sit the hips back.",
+            "Standing_Lateral_Stretch",
+            ""
           ],
           [
             "Wrist flexor and extensor stretch",
             "20 sec each side",
-            "Arm straight, gently pull the fingers back, then down."
+            "Arm straight, gently pull the fingers back, then down.",
+            "Kneeling_Forearm_Stretch",
+            ""
           ]
         ]
       },
@@ -1513,74 +1539,102 @@ const DATA = {
           [
             "Easy cardio",
             "2 min",
-            "Bike, walk or march."
+            "Bike, walk or march.",
+            "",
+            "Anything that gets you breathing a little harder: brisk walk, stationary bike, jump rope or marching in place."
           ],
           [
             "Leg swings, front to back",
             "10 per leg",
-            "Hold a wall; swing freely, no forcing."
+            "Hold a wall; swing freely, no forcing.",
+            "Front_Leg_Raises",
+            ""
           ],
           [
             "Leg swings, side to side",
             "10 per leg",
-            "Stay tall."
+            "Stay tall.",
+            "Side_Leg_Raises",
+            ""
           ],
           [
             "Ankle rocks",
             "10 per side",
-            "Knee over the toes, heel down."
+            "Knee over the toes, heel down.",
+            "",
+            "Half-kneel facing a wall with the front foot flat. Drive the front knee forward over your toes without letting the heel lift, then return."
           ],
           [
             "Glute bridge",
             "12",
-            "Squeeze at the top for 1 second."
+            "Squeeze at the top for 1 second.",
+            "Butt_Lift_Bridge",
+            ""
           ],
           [
             "Hip 90/90 switch",
             "6 per side",
-            "Sit tall and rotate the knees side to side."
+            "Sit tall and rotate the knees side to side.",
+            "",
+            "Sit with both knees bent to 90 degrees and both legs resting to one side. Lift the knees and rotate them to the other side, keeping your chest tall. Use your hands for balance."
           ],
           [
             "Walking lunge with a twist",
             "6 per side",
-            "Rotate toward the front leg."
+            "Rotate toward the front leg.",
+            "Bodyweight_Walking_Lunge",
+            "Step into a lunge and rotate your upper body toward the front leg, then come back to centre and step through into the next lunge."
           ],
           [
             "Bodyweight squat with a pause",
             "10",
-            "Pause 2 seconds at the bottom, chest up."
+            "Pause 2 seconds at the bottom, chest up.",
+            "Bodyweight_Squat",
+            ""
           ],
           [
             "Ramp-up sets of your first lift",
             "2 sets",
-            "About 50% then 70% of the working weight, 5 reps each."
+            "About 50% then 70% of the working weight, 5 reps each.",
+            "",
+            "Use your first lift with a lighter weight: about 50% for 5 reps, then 70% for 5 reps, then start your working sets."
           ]
         ],
         "static": [
           [
             "Half-kneeling hip flexor stretch",
             "30 sec per side",
-            "Tuck the pelvis, squeeze the back glute."
+            "Tuck the pelvis, squeeze the back glute.",
+            "Kneeling_Hip_Flexor",
+            ""
           ],
           [
             "Figure-4 glute stretch",
             "30 sec per side",
-            "On your back or seated, ankle on the opposite knee."
+            "On your back or seated, ankle on the opposite knee.",
+            "Ankle_On_The_Knee",
+            ""
           ],
           [
             "Standing hamstring stretch",
             "30 sec per side",
-            "Heel out front, hinge at the hips with a flat back."
+            "Heel out front, hinge at the hips with a flat back.",
+            "Standing_Hamstring_and_Calf_Stretch",
+            ""
           ],
           [
             "Calf stretch at the wall",
             "30 sec per side",
-            "Back heel down, knee straight."
+            "Back heel down, knee straight.",
+            "Calf_Stretch_Hands_Against_Wall",
+            ""
           ],
           [
             "Adductor rock-back",
             "8 reps, 2 sec hold",
-            "On all fours, one leg out to the side, rock the hips back."
+            "On all fours, one leg out to the side, rock the hips back.",
+            "",
+            "On all fours, extend one leg straight out to the side with the foot flat. Sit your hips back toward your heel, pause 2 seconds, then rock forward. Keep your back long."
           ]
         ]
       },
@@ -1593,94 +1647,130 @@ const DATA = {
           [
             "Jump rope or light jog",
             "2 min",
-            "Easy pace; you should still be able to talk."
+            "Easy pace; you should still be able to talk.",
+            "Rope_Jumping",
+            ""
           ],
           [
             "Jumping jacks",
             "30 sec",
-            "Loose and bouncy."
+            "Loose and bouncy.",
+            "",
+            "Jump your feet apart while swinging your arms overhead, then jump them back together."
           ],
           [
             "Arm circles and torso twists",
             "10 each way, 10 per side",
-            "Let the hips turn with the twist."
+            "Let the hips turn with the twist.",
+            "Arm_Circles",
+            ""
           ],
           [
             "Hip circles",
             "8 per direction per leg",
-            "Standing, balance on a wall if needed."
+            "Standing, balance on a wall if needed.",
+            "Standing_Hip_Circles",
+            ""
           ],
           [
             "Leg swings",
             "10 per leg, both directions",
-            "Front-to-back and side-to-side."
+            "Front-to-back and side-to-side.",
+            "Front_Leg_Raises",
+            ""
           ],
           [
             "High knees, then butt kicks",
             "20 sec each",
-            "Quick feet."
+            "Quick feet.",
+            "",
+            "Jog in place driving your knees to hip height (high knees), then kick your heels toward your glutes with each step (butt kicks)."
           ],
           [
             "Lateral shuffle",
             "2 x 15 sec",
-            "Low stance, do not cross the feet."
+            "Low stance, do not cross the feet.",
+            "",
+            "Low athletic stance. Push off one foot and step the other out to the side without crossing your feet. Stay low with your chest up."
           ],
           [
             "Sprawl",
             "5",
-            "Easy pace, hips to the floor, then pop up."
+            "Easy pace, hips to the floor, then pop up.",
+            "",
+            "From standing, put your hands on the floor and kick both feet back into a push-up position with your hips low. Jump the feet back under you and stand up."
           ],
           [
             "Hip escape (shrimp)",
             "6 per side",
-            "Grappling days: heel in, bridge, slide the hips away."
+            "Grappling days: heel in, bridge, slide the hips away.",
+            "",
+            "Lie on your back with one foot planted. Bridge onto that foot and your shoulder, slide your hips out to the side, and turn onto your side to make space. Repeat on the other side."
           ],
           [
             "Wrist circles and gentle neck rolls",
             "8 each way",
-            "Slow and small; no hard neck circles."
+            "Slow and small; no hard neck circles.",
+            "Wrist_Circles",
+            "Make slow circles with both wrists in each direction. For the neck, tuck your chin slightly and tilt ear toward shoulder, rolling slowly through the front in small half-circles."
           ],
           [
             "Shadow boxing or light kicks",
             "2 x 1 min",
-            "Build speed gradually."
+            "Build speed gradually.",
+            "",
+            "Stand in your fighting stance and throw light punches or kicks at the air. Start slow and add speed each round, keeping your hands up."
           ]
         ],
         "static": [
           [
             "Quad stretch",
             "25 sec per side",
-            "Knees together, hips tucked."
+            "Knees together, hips tucked.",
+            "Standing_Elevated_Quad_Stretch",
+            ""
           ],
           [
             "Standing hamstring stretch",
             "25 sec per side",
-            "Hinge at the hips."
+            "Hinge at the hips.",
+            "Standing_Hamstring_and_Calf_Stretch",
+            ""
           ],
           [
             "Half-kneeling hip flexor stretch",
             "25 sec per side",
-            "Tuck the pelvis."
+            "Tuck the pelvis.",
+            "Kneeling_Hip_Flexor",
+            ""
           ],
           [
             "Butterfly (groin) stretch",
             "30 sec",
-            "Sit tall, knees fall out on their own."
+            "Sit tall, knees fall out on their own.",
+            "Groin_and_Back_Stretch",
+            ""
           ],
           [
             "Cross-body shoulder stretch",
             "20 sec per side",
-            "Keep the shoulder down."
+            "Keep the shoulder down.",
+            "Shoulder_Stretch",
+            ""
           ],
           [
             "Neck side stretch",
             "20 sec per side",
-            "Ear toward the shoulder, no hand pulling."
+            "Ear toward the shoulder, no hand pulling.",
+            "Side_Neck_Stretch",
+            ""
           ],
           [
             "Wrist flexor and extensor stretch",
             "20 sec each side",
-            "Important for strikers and grapplers."
+            "Important for strikers and grapplers.",
+            "Kneeling_Forearm_Stretch",
+            ""
           ]
         ]
       },
@@ -1693,49 +1783,67 @@ const DATA = {
           [
             "Easy cardio",
             "1 min",
-            "Walk, march or jump rope."
+            "Walk, march or jump rope.",
+            "",
+            "Anything that gets you breathing a little harder: brisk walk, stationary bike, jump rope or marching in place."
           ],
           [
             "Arm circles",
             "10 each way",
-            "Start small."
+            "Start small.",
+            "Arm_Circles",
+            ""
           ],
           [
             "Leg swings",
             "8 per leg",
-            "Front-to-back."
+            "Front-to-back.",
+            "Front_Leg_Raises",
+            ""
           ],
           [
             "Bodyweight squat",
             "10",
-            "Chest up."
+            "Chest up.",
+            "Bodyweight_Squat",
+            ""
           ],
           [
             "Inchworm to push-up",
             "5",
-            "Slow."
+            "Slow.",
+            "Inchworm",
+            ""
           ],
           [
             "Ramp-up set of your first lift",
             "1 to 2 sets",
-            "About 60% then 80%, 3 to 5 reps."
+            "About 60% then 80%, 3 to 5 reps.",
+            "",
+            "Use your first lift with a lighter weight: about 60% for 5 reps, then 80% for 3 reps, then start your working sets."
           ]
         ],
         "static": [
           [
             "Half-kneeling hip flexor stretch",
             "20 sec per side",
-            "Tuck the pelvis."
+            "Tuck the pelvis.",
+            "Kneeling_Hip_Flexor",
+            ""
           ],
           [
             "Doorway chest stretch",
             "20 sec per side",
-            "Forearm on the frame."
+            "Forearm on the frame.",
+            "One_Arm_Against_Wall",
+            ""
           ],
           [
             "Standing hamstring stretch",
             "20 sec per side",
-            "Hinge at the hips."
+            "Hinge at the hips.",
+            "Standing_Hamstring_and_Calf_Stretch",
+            ""
           ]
         ]
       }
@@ -1745,7 +1853,8 @@ const DATA = {
       "Cool-down: after a lift or class, repeat the static list and hold each stretch 30 to 45 seconds.",
       "Timed holds: use the seconds, not reps. Stop any move that causes sharp or joint pain.",
       "Pick the routine from the Warm-up tab, tick moves as you go, and press Reset for the next session."
-    ]
+    ],
+    "photoNote": "Photos are from the free-exercise-db project (public domain). A few moves have no photo, so each one also has a video link."
   },
   "swapIntro": "If a machine or bar is taken or missing, use the swap and keep the same sets and reps.",
   "swaps": [
@@ -1867,11 +1976,11 @@ const DATA = {
       {
         "id": "B2",
         "name": "Yogurt bowl",
-        "items": "300 g Chobani Zero Sugar vanilla Greek yogurt (about 1.6 cups of 190 g, 32 g protein). If you use Chobani nonfat vanilla (170 g cups) instead, 300 g is 469 kcal, 39/10/56. 1/2 banana, 150 g strawberries, 2 hard-boiled eggs. Pack the yogurt and berries in a jar the night before to grab and go.",
-        "kcal": 461,
-        "p": 46,
-        "f": 15,
-        "c": 40
+        "items": "250 g Chobani Zero Sugar vanilla Greek yogurt (one 190 g travel cup plus about a third of a second; 26 g protein). If you use the 32 oz tub of Chobani nonfat vanilla instead, weigh 250 g: that meal is 431 kcal, 35/10/51. 1/2 banana, 150 g strawberries, 2 hard-boiled eggs. Pack the yogurt and berries in a jar the night before to grab and go.",
+        "kcal": 424,
+        "p": 41,
+        "f": 14,
+        "c": 38
       },
       {
         "id": "B3",
@@ -1941,7 +2050,7 @@ const DATA = {
       {
         "id": "L2",
         "name": "Shrimp protein pasta",
-        "items": "170 g cooked shrimp, 56 g dry protein pasta, 80 g spinach, garlic, lemon, 1 tsp avocado oil, 100 g cantaloupe",
+        "items": "170 g cooked shrimp, 56 g dry protein pasta, 80 g spinach, garlic, chili flakes, a splash of white vinegar, 1 tsp avocado oil, 100 g cantaloupe",
         "kcal": 475,
         "p": 54,
         "f": 9,
@@ -1979,11 +2088,11 @@ const DATA = {
       {
         "id": "S1",
         "name": "Yogurt and berries",
-        "items": "300 g Chobani Zero Sugar vanilla Greek yogurt, 150 g strawberries. With Chobani nonfat vanilla instead: 277 kcal, 26/1/42.",
-        "kcal": 269,
-        "p": 33,
-        "f": 5,
-        "c": 26
+        "items": "250 g Chobani Zero Sugar vanilla Greek yogurt (a 190 g travel cup plus a few spoonfuls), 150 g strawberries. With the nonfat vanilla tub instead: 239 kcal, 22/1/36.",
+        "kcal": 232,
+        "p": 27,
+        "f": 4,
+        "c": 23
       },
       {
         "id": "S2",
@@ -2105,7 +2214,7 @@ const DATA = {
     ],
     [
       "B2 yogurt jar",
-      "Put 300 g Chobani vanilla Greek yogurt (nonfat or Zero Sugar) and 150 g strawberries in a jar the night before. Half a banana and 2 hard-boiled eggs go in your bag.",
+      "Put 250 g Chobani vanilla Greek yogurt (Zero Sugar cup, or nonfat vanilla from the tub) and 150 g strawberries in a jar the night before. Half a banana and 2 hard-boiled eggs go in your bag.",
       "Make it the night before."
     ],
     [
@@ -2116,13 +2225,13 @@ const DATA = {
   ],
   "extraGroc": "Extra groceries if you rotate these in (per batch of 2 portions, on top of the weekly list): B4 needs 150 g 93/7 beef and 200 g sweet potato. B5 needs 300 g extra-lean ground chicken and 300 g sweet potato. B6 needs 1 cup black beans, 100 g corn and 4 tbsp salsa. B7 needs the same bake without the potato, plus 2 low-carb tortillas. Buy less of the meal each one replaces.",
   "week": [
-    ["Mon", "B2", "L4", "S1", "D1b NY strip", "174/49/148", "1,675"],
+    ["Mon", "B2", "L4", "S1", "D1b NY strip", "163/47/143", "1,601"],
     ["Tue", "B3b", "L3", "S2", "D7 ground chicken", "163/43/147", "1,615"],
-    ["Wed", "B3", "L2", "S1", "D5 salmon", "170/43/146", "1,639"],
-    ["Thu", "B2", "L1", "S2", "D4 shrimp", "169/45/152", "1,641"],
+    ["Wed", "B3", "L2", "S1", "D5 salmon", "164/42/143", "1,602"],
+    ["Thu", "B2", "L1", "S2", "D4 shrimp", "164/44/150", "1,604"],
     ["Fri", "B3b", "L3", "S2", "D1 sirloin", "165/44/145", "1,630"],
-    ["Sat", "B3", "L2", "S1", "D2 ribeye", "167/50/146", "1,634"],
-    ["Sun", "B2", "L1", "S2", "D6 beef skillet", "170/47/150", "1,661"]
+    ["Sat", "B3", "L2", "S1", "D2 ribeye", "161/49/143", "1,597"],
+    ["Sun", "B2", "L1", "S2", "D6 beef skillet", "165/46/148", "1,624"]
   ],
   "mealRules": [
     "Beef bacon: 2 slices adds about 7 g fat and 80 kcal. It is on Tuesday and Friday, the two days with the most fat room. Cook it until crisp, and pour off the rendered fat rather than using it as cooking oil. Avoid adding it on Saturday (ribeye) or Wednesday (salmon).",
@@ -2188,7 +2297,7 @@ const DATA = {
       "About 450 kcal, 64/8/33"
     ],
     ["Frozen shrimp on hand", "D4 shrimp stir-fry. It takes about 12 minutes.", "435 kcal, 43/10/44"],
-    ["Nothing cooked, no time", "B2 yogurt jar, at any time of day.", "461 kcal, 46/15/40"],
+    ["Nothing cooked, no time", "B2 yogurt jar, at any time of day.", "424 kcal, 41/14/38"],
     [
       "Steakhouse",
       "6 oz sirloin or filet, small baked potato (or double vegetables), steamed vegetables, no butter.",
@@ -3167,27 +3276,27 @@ const DATA = {
       "tip": ""
     },
     {
-      "name": "Egg roll in a bowl",
+      "name": "Garlic chicken and broccoli rice bowl",
       "tag": "Wraps and bowls",
-      "kcal": 276,
-      "p": 38,
+      "kcal": 390,
+      "p": 41,
       "f": 9,
-      "c": 11,
+      "c": 35,
       "per": "per bowl",
-      "time": "25 min",
+      "time": "20 min",
       "fits": "",
       "ingredients": [
-        "150 g extra-lean ground chicken",
-        "150 g cabbage slaw mix",
-        "15 g soy sauce",
-        "5 g sriracha",
+        "150 g chicken tenderloins, cut in strips",
+        "150 g broccoli florets",
+        "80 g cooked rice (about 1/2 cup)",
+        "15 g low-sodium soy sauce",
         "1 tsp avocado oil",
         "Garlic and ginger"
       ],
       "steps": [
-        "Brown the chicken in the oil.",
-        "Add the slaw, soy, garlic and ginger, cook until just wilted.",
-        "Finish with sriracha."
+        "Brown the chicken in the oil for 5 to 6 minutes.",
+        "Add the broccoli, garlic, ginger and 2 tbsp water, cover and steam for 3 minutes.",
+        "Stir in the soy sauce and spoon over the rice."
       ],
       "tip": ""
     },
@@ -3431,7 +3540,7 @@ const DATA = {
         "[[Bananas|https://www.costco.com/CatalogSearch?keyword=bananas]], 4 [[(Sam's)|https://www.samsclub.com/s/bananas]]",
         "[[Frozen broccoli|https://www.costco.com/CatalogSearch?keyword=frozen+broccoli]], 1 kg, and [[frozen asparagus|https://www.costco.com/CatalogSearch?keyword=frozen+asparagus]], 1 kg",
         "[[Avocado oil|https://www.costco.com/CatalogSearch?keyword=avocado+oil]], one bottle (about 5 tbsp a week) [[(Sam's)|https://www.samsclub.com/s/avocado%20oil]]",
-        "[[Chobani vanilla Greek yogurt (nonfat or Zero Sugar)|https://www.costco.com/CatalogSearch?keyword=chobani+vanilla+greek+yogurt]], 2.4 kg (tubs), if carried (otherwise [[Walmart|https://www.walmart.com/search?q=chobani+vanilla+greek+yogurt]]) [[(Sam's)|https://www.samsclub.com/s/chobani%20vanilla%20greek%20yogurt]]",
+        "[[Chobani vanilla Greek yogurt (nonfat or Zero Sugar)|https://www.costco.com/CatalogSearch?keyword=chobani+vanilla+greek+yogurt]], 1.5 kg a week (two 32 oz tubs of nonfat vanilla, or 8 Zero Sugar cups), if carried (otherwise [[Walmart|https://www.walmart.com/search?q=chobani+vanilla+greek+yogurt]]) [[(Sam's)|https://www.samsclub.com/s/chobani%20vanilla%20greek%20yogurt]]",
         "[[Chicken tenderloins|https://www.costco.com/CatalogSearch?keyword=chicken+tenderloins]], 500 g for the hot honey tenders [[(Sam's)|https://www.samsclub.com/s/chicken%20tenderloins]]"
       ]
     },
@@ -3443,7 +3552,7 @@ const DATA = {
         "[[Frozen sweet potato cubes|https://www.hmart.com/frozen%20sweet%20potato?_q=frozen%20sweet%20potato&map=ft]], 350 g (one 12 to 16 oz bag) (any store; pick a bag with no added sauce or oil)",
         "[[Green beans|https://www.hmart.com/green%20beans?_q=green%20beans&map=ft]], 600 g, and [[frozen chopped spinach|https://www.hmart.com/frozen%20chopped%20spinach?_q=frozen%20chopped%20spinach&map=ft]], 360 g (spinach: any store)",
         "[[Cantaloupe|https://www.hmart.com/cantaloupe?_q=cantaloupe&map=ft]], 1 large (about 900 g of flesh)",
-        "[[Low-sodium soy sauce|https://www.hmart.com/low%20sodium%20soy%20sauce?_q=low%20sodium%20soy%20sauce&map=ft]], [[garlic|https://www.hmart.com/garlic?_q=garlic&map=ft]], and 2 [[lemons|https://www.hmart.com/lemons?_q=lemons&map=ft]]"
+        "[[Low-sodium soy sauce|https://www.hmart.com/low%20sodium%20soy%20sauce?_q=low%20sodium%20soy%20sauce&map=ft]], [[garlic|https://www.hmart.com/garlic?_q=garlic&map=ft]]"
       ]
     },
     {
@@ -3455,10 +3564,10 @@ const DATA = {
         "[[Protein pasta|https://www.walmart.com/search?q=protein+pasta]], one 8 oz box",
         "[[Low-carb tortillas|https://www.walmart.com/search?q=low+carb+tortillas]], one pack of 8 to 10 (for B7 and L5; check the label)",
         "[[Canned black beans|https://www.walmart.com/search?q=canned+black+beans]], 1 can, plus [[salsa|https://www.walmart.com/search?q=salsa]], hot sauce and spices",
-        "[[Chobani vanilla Greek yogurt (nonfat or Zero Sugar)|https://www.walmart.com/search?q=chobani+vanilla+greek+yogurt]], 2.4 kg, if Costco/Sam's does not have it (tubs are cheaper than cups)",
+        "[[Chobani vanilla Greek yogurt (nonfat or Zero Sugar)|https://www.walmart.com/search?q=chobani+vanilla+greek+yogurt]], 1.5 kg a week, if Costco/Sam's does not have it (the 32 oz tubs are cheaper than cups; Zero Sugar cups travel better)",
         "[[Chicken tenderloins|https://www.walmart.com/search?q=chicken+tenderloins]], 500 g for the hot honey tenders (or buy at Costco/Sam's)",
         "Recipe extras (optional): [[plain corn flakes|https://www.walmart.com/search?q=plain+corn+flakes]], [[honey|https://www.walmart.com/search?q=honey]], [[hot sauce|https://www.walmart.com/search?q=frank%27s+hot+sauce]], [[chipotle in adobo|https://www.walmart.com/search?q=chipotle+in+adobo]], [[low-sugar marinara|https://www.walmart.com/search?q=low+sugar+marinara]], [[2% cottage cheese|https://www.walmart.com/search?q=2%25+cottage+cheese]]",
-        "Recipe extras, part 2 (optional): [[low-carb tortillas|https://www.walmart.com/search?q=low+carb+tortillas]], [[feta|https://www.walmart.com/search?q=feta+cheese]], [[unsweetened cocoa|https://www.walmart.com/search?q=unsweetened+cocoa+powder]], [[light cream cheese|https://www.walmart.com/search?q=light+cream+cheese]], [[pickles|https://www.walmart.com/search?q=dill+pickles]], [[coleslaw mix|https://www.walmart.com/search?q=coleslaw+mix]], [[cauliflower rice|https://www.walmart.com/search?q=cauliflower+rice]]"
+        "Recipe extras, part 2 (optional): [[low-carb tortillas|https://www.walmart.com/search?q=low+carb+tortillas]], [[feta|https://www.walmart.com/search?q=feta+cheese]], [[unsweetened cocoa|https://www.walmart.com/search?q=unsweetened+cocoa+powder]], [[light cream cheese|https://www.walmart.com/search?q=light+cream+cheese]], [[bread and butter pickles (no dill)|https://www.walmart.com/search?q=bread+and+butter+pickles]], [[coleslaw mix|https://www.walmart.com/search?q=coleslaw+mix]] (fish tacos only), [[lemon|https://www.walmart.com/search?q=lemon]] (lemon salmon only, optional), [[cauliflower rice|https://www.walmart.com/search?q=cauliflower+rice]]"
       ]
     },
     {

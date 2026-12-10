@@ -112,10 +112,13 @@ footer{max-width:1040px;margin:30px auto;padding:0 16px 40px;font-size:12.5px;co
 .cd.rest{background:#1d4ed8;border-color:#3b82f6;color:#fff}
 .cd.skip{background:#c81e1e;border-color:#ff4d4d;color:#fff;font-weight:700}
 .cd.cls{background:#ffd400;border-color:#ffd400;color:#2a2200;font-weight:700}
+.cd.plan{border:2px solid var(--ok)}
+.cd.planc{border:2px solid #ffd400}
+.cd.chg::before{content:'';position:absolute;left:5px;top:5px;width:6px;height:6px;border-radius:50%;background:currentColor}
 .cd.both{box-shadow:inset 0 -6px 0 var(--ok)}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 0;font-size:12.5px;color:var(--mute)}
 .legend .sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px;background:var(--ok)}
-.legend .sw.rest{background:#3b82f6}.legend .sw.skip{background:#ff4d4d}.legend .sw.cls{background:#ffd400}
+.legend .sw.rest{background:#3b82f6}.legend .sw.skip{background:#ff4d4d}.legend .sw.cls{background:#ffd400}.legend .sw.plan{background:none;border:2px solid var(--ok)}.legend .sw.planc{background:none;border:2px solid #ffd400}
 .card summary{cursor:pointer;list-style:none}
 .card summary::-webkit-details-marker{display:none}
 .cd.today{outline:2px solid var(--red);outline-offset:1px}
@@ -151,3 +154,7 @@ input.pin{display:block;width:150px;margin-top:4px;font:700 28px/1 var(--body);l
 .rs .ico{flex:none;width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:#111;border:1px solid var(--line);border-radius:10px}
 .rimg{width:100%;max-height:220px;object-fit:cover;border-radius:var(--r);margin:8px 0}
 .chk.done>span{text-decoration:line-through;color:var(--mute)}
+
+.wrow{display:flex;align-items:flex-start;gap:8px;margin:6px 0}.wrow .chk{flex:1}.wbtn{flex:none;padding:4px 10px;font-size:12px}
+.wp{margin:2px 0 12px 26px;padding:8px 10px;background:var(--soft);border-left:3px solid var(--red)}
+.wimgs{display:flex;gap:6px}.wimgs img{width:calc(50% - 3px);max-width:260px;height:auto;border-radius:4px;background:#fff}

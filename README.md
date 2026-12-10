@@ -76,4 +76,4 @@ version, raise the number in `index.html`, for example `app.js?v=1` to
 
 ## Recipes and calendar colours (Dec 2026)
 - Recipes tab: recipes live in data.js under trendyRecipes (name, tag, kcal, p, f, c, per, time, fits, ingredients, steps, tip). Macros are estimates.
-- Calendar: green trained, blue rest, red skipped (past scheduled session not done, after your first logged session), yellow combat class. Logic is dayInfo() in app.js.
+- Calendar: green trained, blue rest, red skipped (past scheduled session not done, after your first logged session), yellow combat class. Logic is dayInfo() in app.js. Any day can be changed to Rest, Combat class or a lift from the day card (saved in S.over, synced); todayRow() then shows the change on the Today tab. Waist-to-height uses HEIGHT_DEFAULT (67 in) unless a height is typed.
