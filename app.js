@@ -69,7 +69,7 @@ S.sides=S.sides||{}; // per-exercise override of the 'Reps per arm' setting (see
 S.exnote=S.exnote||{}; // changed / skipped / substituted exercises (see renderLifts)
 S.warm=S.warm||{};   // warm-ups marked done: {'YYYY-MM-DD|routine id': 1} (see renderWarm)
 S.waist=S.waist||[]; // waist measurements as {d: date, w: inches} (Tracking tab)
-S.over=S.over||{};   // calendar changes: {'YYYY-MM-DD': 'rest' | 'class' | 'lift:Session name'} (see renderCal, dayInfo, todayRow)
+S.over=S.over||{};   // calendar changes: {'YYYY-MM-DD': 'rest' | 'class' | 'lift:Session name' | 'both:Session name' (class + lift)} (see renderCal, dayInfo, todayRow)
 S.carry=S.carry||{}; // last block's final numbers per exercise, shown as week 1 targets (see startNewBlock)
 S.archive=S.archive||{}; // finished lift blocks, keyed by id: {d: date, lifts: {...}, exnote: {...}} (see startNewBlock)
 // Write S to localStorage and tell sync.js about the change. Call this after every change to S.
@@ -143,10 +143,11 @@ const progsFor=wt=>DATA.programs.filter(p=>p.group===wt);
 const curProg=()=>{const l=progsFor(S.wt);return l.find(p=>p.id===S.prog[S.wt])||l[0]};
 function curSess(){const p=curProg();const n=S.sess[p.id];return p.sessions.find(s=>s.name===n)||p.sessions[0]}
 function matchSession(text){const p=curProg();let best=null;p.sessions.forEach(s=>{if(text.toLowerCase().startsWith(s.name.toLowerCase())&&(!best||s.name.length>best.name.length))best=s});return best}
-// Calendar changes (S.over). ovLabel is the display name; ovName is the short name stored on a finished session
+// Calendar changes (S.over). ovLabel is the display name; ovParts lists the sessions it stands for (stored on a finished session
 // (done key 'YYYY-MM-DD|ov|Name', used because a swapped-in session has no row in the schedule).
-function ovLabel(v){return v==='rest'?'Rest day (changed)':v==='class'?'Class (swapped in)':v.replace(/^lift:/,'')+' (swapped in)'}
-function ovName(v){return v==='class'?'Class':v.replace(/^lift:/,'')}
+function ovLabel(v){return v==='rest'?'Rest day (changed)':v==='class'?'Class (swapped in)':v.indexOf('both:')===0?v.slice(5)+' + class (swapped in)':v.replace(/^lift:/,'')+' (swapped in)'}
+// ovParts: the sessions a change stands for, as done-key names. Class + lift is two sessions, each logged on its own.
+function ovParts(v){return v==='rest'?[]:v==='class'?['Class']:v.indexOf('both:')===0?['Class',v.slice(5)]:[v.replace(/^lift:/,'')]}
 function planRow(ds){const d=parseD(ds),dow=d.getDay(),back=S.wt==='five'?dow:(dow+6)%7;return sched().rows[back]}
 // todayRow: today's schedule row, or, if you changed today on the Calendar, a made-up row for the change (row.ov is set).
 function todayRow(){
@@ -171,15 +172,16 @@ function renderHome(){
  const kids=[];
  kids.push(el('h2',null,'Today: '+d.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})));
  const sess=row?matchSession(row[1]):null;
- const ti=row?sched().rows.indexOf(row):-1;const tkey=row&&row.ov?(row.ov==='rest'?null:todayStr()+'|ov|'+ovName(row.ov)):(ti>=0&&trackable(row))?dkey(weekStart(0),ti):null;
- const classDay=row&&(row.ov?row.ov==='class':/class/i.test(row[1]+' '+row[2]))&&!sess;
+ const ti=row?sched().rows.indexOf(row):-1;const tkeys=row&&row.ov?ovParts(row.ov).map(n=>[todayStr()+'|ov|'+n,n]):(ti>=0&&trackable(row))?[[dkey(weekStart(0),ti),null]]:[];
+ const classDay=row&&(row.ov?(row.ov==='class'||row.ov.indexOf('both:')===0):/class/i.test(row[1]+' '+row[2])&&!sess);
  const wid=row?warmFor(row,sess):null;
  kids.push(el('div',{class:'grid'},
   el('div',{class:'card'},el('h3',{style:'margin-top:0'},'Training'),
     row?[el('p',null,el('b',null,row[1]),' ',el('span',{class:'tag'},row[0])),el('p',{class:'small mute'},rich(row[2]))]:el('p',null,'No session found.'),
     sess?el('button',{class:'btn primary',onclick:()=>{const p=curProg();S.sess[p.id]=sess.name;save();renderLifts();go('lifts')}},'Open '+sess.name+' lifts'):null,
-    tkey?el('label',{class:'chk',style:'display:block;margin:10px 0'},el('input',{type:'checkbox',checked:!!S.done[tkey],onchange:ev=>{if(ev.target.checked)S.done[tkey]={d:todayStr()};else delete S.done[tkey];save();renderHome();renderWeek()}}),S.done[tkey]&&S.done[tkey].d!==todayStr()?' Done (on '+nice(parseD(S.done[tkey].d))+')':' Mark done today'):null,
+    tkeys.map(tk=>{const tkey=tk[0];return el('label',{class:'chk',style:'display:block;margin:10px 0'},el('input',{type:'checkbox',checked:!!S.done[tkey],onchange:ev=>{if(ev.target.checked)S.done[tkey]={d:todayStr()};else delete S.done[tkey];save();renderHome();renderWeek()}}),S.done[tkey]&&S.done[tkey].d!==todayStr()?' Done (on '+nice(parseD(S.done[tkey].d))+')':' Mark '+(tk[1]?tk[1]+' ':'')+'done today')}),
     wid?el('button',{class:'btn',style:'margin-top:6px',onclick:()=>{WU.rt=wid;renderWarm();go('warm')}},'Warm-up: '+DATA.warmup.routines.find(x=>x.id===wid).name+(S.warm[todayStr()+'|'+wid]?' (done)':'')):null,
+    row&&row.ov&&row.ov.indexOf('both:')===0?el('button',{class:'btn',style:'margin-top:6px',onclick:()=>{WU.rt='combat';renderWarm();go('warm')}},'Warm-up: Combat class'+(S.warm[todayStr()+'|combat']?' (done)':'')):null,
     classDay?el('p',{class:'small'},'Snack (S1 or S2) 1 to 2 hours before class: about 11:30am for a 1pm class, 2:30 to 3:30pm for a 5pm class.'):null),
   el('div',{class:'card'},el('h3',{style:'margin-top:0'},'Meals today'),
     wr?mealList(wr):el('p',null,'No meal row found.'),
@@ -766,7 +768,7 @@ function dayInfo(ds,m){
  if(ov){
   if(ov==='rest')return {c:'rest',t:'rest day (changed)',chg:1};
   if(ds<todayStr())return {c:'skip',t:'skipped (changed plan)',chg:1};
-  return {c:ov==='class'?'planc':'plan',t:ovLabel(ov),chg:1};
+  return {c:ov==='class'?'planc':ov.indexOf('both:')===0?'planb':'plan',t:ovLabel(ov),chg:1};
  }
  const d=parseD(ds),dow=d.getDay(),back=S.wt==='five'?dow:(dow+6)%7,ws=addD(d,-back),r=sched().rows[back];
  if(!r)return {c:'',t:'no session'};
@@ -799,7 +801,7 @@ function renderCal(){
  for(let d=1;d<=dim;d++){const ds=pre+pad2(d);const l=m[ds];const di=dayInfo(ds,m);
   g.append(el('button',{class:'cd'+(di.c?' '+di.c:'')+(di.both?' both':'')+(di.chg?' chg':'')+(ds===todayStr()?' today':'')+(ds===CSEL?' sel':''),'aria-label':ds+': '+di.t+(l?' ('+l.length+' session'+(l.length>1?'s':'')+' done)':''),onclick:()=>{CSEL=ds;renderCal()}},String(d),l&&l.length>1?el('span',{class:'n'},'x'+l.length):null))}
  kids.push(g);
- kids.push(el('div',{class:'legend'},[['done','Trained'],['rest','Rest'],['skip','Skipped'],['cls','Combat class'],['plan','Planned lift'],['planc','Planned class']].map(x=>el('span',null,el('i',{class:'sw '+x[0]}),x[1]))));
+ kids.push(el('div',{class:'legend'},[['done','Trained'],['rest','Rest'],['skip','Skipped'],['cls','Combat class'],['both','Class + lift'],['plan','Planned lift'],['planc','Planned class'],['planb','Planned class + lift']].map(x=>el('span',null,el('i',{class:'sw '+x[0]}),x[1]))));
  kids.push(el('p',{class:'small mute'},'Tap a day to see it, remove a session, add one, or change what the day is (a dot in the corner marks a changed day).'));
  const sel=parseD(CSEL),list=m[CSEL]||[];
  const card=el('div',{class:'card'},el('h3',{style:'margin-top:0'},nice(sel)+(CSEL===todayStr()?' (today)':'')));
@@ -808,10 +810,10 @@ function renderCal(){
  if(wus.length)card.append(el('p',{class:'small'},el('b',null,'Warm-ups done: '),wus.join(', ')));
  const pr=planRow(CSEL),ovv=S.over[CSEL];
  card.append(el('p',{class:'small'},el('b',null,'Plan: '),ovv?ovLabel(ovv)+' (the schedule had: '+(pr?pr[1]:'nothing')+')':(pr?pr[1]:'no session')));
- {const chg=el('select',null,el('option',{value:''},ovv?'Back to the plan':'Change this day to...'),el('option',{value:'rest'},'Rest day'),el('option',{value:'class'},'Combat class'),curProg().sessions.map(s=>el('option',{value:'lift:'+s.name},'Lift: '+s.name)));
+ {const chg=el('select',null,el('option',{value:''},ovv?'Back to the plan':'Change this day to...'),el('option',{value:'rest'},'Rest day'),el('option',{value:'class'},'Combat class'),curProg().sessions.map(s=>el('option',{value:'lift:'+s.name},'Lift: '+s.name)),curProg().sessions.map(s=>el('option',{value:'both:'+s.name},'Class + lift: '+s.name)));
   if(ovv)chg.value=ovv;
   card.append(el('div',{class:'sr',style:'margin-top:8px'},el('label',null,'Change this day ',chg),el('button',{class:'btn primary',onclick:()=>{if(chg.value)S.over[CSEL]=chg.value;else delete S.over[CSEL];save();renderWeek();renderHome();renderWarm()}},'Save')));
-  if(ovv&&ovv!=='rest'&&CSEL<=todayStr()){const dk=CSEL+'|ov|'+ovName(ovv);if(!S.done[dk])card.append(el('div',{style:'margin-top:8px'},el('button',{class:'btn',onclick:()=>{S.done[dk]={d:CSEL};save();renderWeek();renderHome()}},'Mark '+ovName(ovv)+' done on this day')))}}
+  if(ovv&&ovv!=='rest'&&CSEL<=todayStr())ovParts(ovv).forEach(n=>{const dk=CSEL+'|ov|'+n;if(!S.done[dk])card.append(el('div',{style:'margin-top:8px'},el('button',{class:'btn',onclick:()=>{S.done[dk]={d:CSEL};save();renderWeek();renderHome()}},'Mark '+n+' done on this day')))})}
  list.forEach(x=>card.append(el('div',{class:'gi'},el('span',null,el('b',null,x.name),x.sd&&x.sd!==CSEL?el('span',{class:'tag'},'Scheduled for '+nice(parseD(x.sd))):null),el('button',{class:'btn small',style:'margin-left:auto',onclick:()=>{delete S.done[x.k];save();renderWeek();renderHome()}},'Remove'))));
  if(CSEL<=todayStr()){
   const dow=sel.getDay(),back=S.wt==='five'?dow:(dow+6)%7,ws=addD(sel,-back),opts=[];
