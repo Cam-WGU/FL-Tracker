@@ -837,4 +837,6 @@ function renderAll(){
 $('sub').textContent='Prepared 5 Dec 2026: 165 lb, 23.2% body fat (DEXA, 3 Dec), goal 155 lb';
 $('foot').textContent='Built from Fat_Loss_Plan_Streamlined.docx (5 Dec 2026). Macros are estimates from standard food values; log what you actually eat. This is general guidance, not medical advice.';
 // Start the app: draw everything, then show the tab named in the URL.
+// Always open on Today: drop any #tab left in the saved link or home-screen bookmark (for example #sync). Tab buttons still work.
+if(location.hash)history.replaceState(null,'',location.pathname+location.search);
 renderAll();showTab();
