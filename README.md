@@ -77,3 +77,9 @@ version, raise the number in `index.html`, for example `app.js?v=1` to
 ## Recipes and calendar colours (Dec 2026)
 - Recipes tab: recipes live in data.js under trendyRecipes (name, tag, kcal, p, f, c, per, time, fits, ingredients, steps, tip). Macros are estimates.
 - Calendar: green trained, blue rest, red skipped (past scheduled session not done, after your first logged session), yellow combat class. Logic is dayInfo() in app.js. Any day can be changed to Rest, Combat class or a lift from the day card (saved in S.over, synced); todayRow() then shows the change on the Today tab. Waist-to-height uses HEIGHT_DEFAULT (67 in) unless a height is typed.
+
+## Meal and recipe photos (Dec 2026)
+- mealimgs.js holds example photos from Wikimedia Commons (only public domain, CC0, CC BY and CC BY-SA). Keys are "m:<meal id>" for meals and "r:<recipe name>" for recipes. Each entry has u (image URL), a (author), l (licence) and p (Commons page). To change a photo, edit or delete its entry. Items with no entry show no picture (meals) or the line icon (recipes).
+- The photos are hot-linked, so they need an internet connection and are not stored in the app. The credit line under each one is required by the licences, so keep it.
+- mealphotos.js (MealPics) adds an "Add my photo" button to every meal and recipe. Your own photo is shrunk to 900 px and saved in this browser only (IndexedDB flp_mealpics). It is not synced and not in Export my log, and it replaces the example photo on that device.
+- Script order in index.html matters: data.js, app.js, photos.js, mealimgs.js, mealphotos.js, sync.js.

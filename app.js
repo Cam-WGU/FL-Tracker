@@ -485,7 +485,7 @@ function selFromDay(day){const r=weekRow(day);return r?{B:r[1],L:r[2],S:r[3],D:r
 BLD.day=dayAbbr();BLD.sel=selFromDay(BLD.day);
 let LIBCAT='All';
 // mealCard: one meal in the library (name, items, macros).
-function mealCard(m){return el('div',{class:'card meal'},el('div',{class:'top'},el('div',null,el('span',{class:'badge'},m.id),el('b',null,m.name)),el('span',{class:'mute small'},m.kcal+' kcal')),el('div',{class:'small'},m.items),el('div',{class:'chips'},el('span',{class:'chip'},'P '+m.p+' g'),el('span',{class:'chip'},'F '+m.f+' g'),el('span',{class:'chip'},'C '+m.c+' g')))}
+function mealCard(m){return el('div',{class:'card meal'},el('div',{class:'top'},el('div',null,el('span',{class:'badge'},m.id),el('b',null,m.name)),el('span',{class:'mute small'},m.kcal+' kcal')),el('div',{class:'small'},m.items),el('div',{class:'chips'},el('span',{class:'chip'},'P '+m.p+' g'),el('span',{class:'chip'},'F '+m.f+' g'),el('span',{class:'chip'},'C '+m.c+' g')),typeof MealPics!=='undefined'?MealPics.block('m:'+m.id,m.name):null)}
 // renderMeals: the Meals tab with five sub-tabs: library, day builder, the
 // week table, prep and recipes, cooking rules.
 function renderMeals(){
@@ -738,9 +738,9 @@ function renderRecipes(){
   el('div',{class:'pill'},tags.map(t=>el('button',{class:t===RF?'on':'',onclick:()=>{RF=t;renderRecipes()}},t)))];
  R.filter(r=>RF==='All'||r.tag===RF).forEach(r=>{
   const pc=(v,t)=>Math.round(v/t*100)+'%';
-  const d=el('details',{class:'card'},el('summary',{class:'rs'},recIcon(r.tag),el('div',null,el('b',null,r.name),el('span',{class:'tag'},r.tag),
+  const d=el('details',{class:'card'},el('summary',{class:'rs'},(typeof MealPics!=='undefined'&&MealPics.url('r:'+r.name))?el('img',{class:'rthumb',src:MealPics.url('r:'+r.name),alt:''}):recIcon(r.tag),el('div',null,el('b',null,r.name),el('span',{class:'tag'},r.tag),
     el('div',{class:'chips',style:'margin-top:6px'},[r.kcal+' kcal',r.p+' P',r.f+' F',r.c+' C',r.per].map(x=>el('span',{class:'chip'},x))))),
-   r.img?el('img',{class:'rimg',src:r.img,alt:r.name,loading:'lazy'}):null,
+   typeof MealPics!=='undefined'?MealPics.block('r:'+r.name,r.name):null,
    el('p',{class:'small mute'},r.time+'. '+r.fits),
    el('p',{class:'small'},el('b',null,'Share of your day: '),pc(r.kcal,T.kcal)+' of calories, '+pc(r.p,T.p)+' of protein, '+pc(r.f,T.f)+' of fat, '+pc(r.c,T.c)+' of carbs.'),
    el('h4',null,'Ingredients'),bullets(r.ingredients),r.subs?el('div',{class:'callout'},el('b',null,'Possible swaps'),bullets(r.subs)):null,el('h4',null,'Method'),el('ol',null,r.steps.map(s=>el('li',null,s))),
