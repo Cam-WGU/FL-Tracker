@@ -724,6 +724,7 @@ function renderWarm(){
 const RICON={
  'Chicken':'<path d="M32 8a10 10 0 0 1 8 14 10 10 0 0 1-12 5l-8 8a4 4 0 1 1-5-5l8-8a10 10 0 0 1 9-14z"/>',
  'Seafood':'<path d="M6 24c8-12 22-12 30 0-8 12-22 12-30 0zM36 24l8-8v16z"/><circle cx="15" cy="22" r="1.5"/>',
+ 'Beef':'<path d="M9 27c-1-10 8-17 19-17 9 0 13 6 11 14-2 10-11 15-20 14-6-1-9-4-10-11z"/><circle cx="26" cy="25" r="4.5"/>',
  'Sauces':'<path d="M18 6h12v6l4 6v24H14V18l4-6z"/><path d="M18 28h12"/>',
  'Burritos':'<rect x="5" y="15" width="38" height="18" rx="9"/><path d="M35 15c-4 4-4 14 0 18"/>',
  'Wraps and bowls':'<path d="M5 22h38a19 19 0 0 1-38 0z"/><path d="M17 16c-2-3 2-4 0-8M27 16c-2-3 2-4 0-8"/>',

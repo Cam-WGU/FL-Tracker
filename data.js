@@ -3522,6 +3522,319 @@ const DATA = {
         "Swirl in the peanut butter."
       ],
       "tip": "Peanut butter is the only added fat here, so measure it."
+    },
+    {
+      "name": "Garlic butter sirloin bites with potatoes and broccoli",
+      "tag": "Beef",
+      "time": "25 min, one pan plus the oven",
+      "fits": "A full dinner in one pan. Sirloin is lean, so one teaspoon of butter is all the fat it needs.",
+      "ingredients": [
+        "220 g top sirloin, trimmed, cut in 2.5 cm (1 inch) cubes",
+        "150 g baby potatoes, halved",
+        "150 g broccoli florets",
+        "1 tsp butter and 1 tsp avocado oil",
+        "2 cloves garlic, minced",
+        "Salt, black pepper, 1 tsp smoked paprika"
+      ],
+      "steps": [
+        "Heat the oven to 220 C (425 F). Toss the potatoes with the avocado oil, salt and paprika and roast 20 minutes on a tray.",
+        "Add the broccoli to the tray for the last 10 minutes.",
+        "Pat the steak cubes dry and season with salt and pepper. Heat a pan until very hot with a light spray of oil.",
+        "Sear the cubes in a single layer for 2 minutes, turn, and sear 1 to 2 minutes more. Add the butter and garlic for the last 30 seconds.",
+        "Serve over the potatoes and broccoli. Pull the steak at 54 C (130 F) for medium-rare."
+      ],
+      "tip": "Do not crowd the pan. If the cubes steam instead of browning, cook them in two batches.",
+      "kcal": 555,
+      "p": 54,
+      "f": 21,
+      "c": 38,
+      "per": "per serving, serves 1"
+    },
+    {
+      "name": "Chimichurri sirloin with roasted peppers and cauliflower rice",
+      "tag": "Beef",
+      "time": "25 min",
+      "fits": "Low carb dinner. The chimichurri adds flavour for only 1 tsp of olive oil, and leaves room for rice or potatoes if you need the carbs.",
+      "ingredients": [
+        "220 g top sirloin steak (about 2.5 cm / 1 inch thick)",
+        "Chimichurri: 15 g parsley, 10 g cilantro, 1 clove garlic, 1 tbsp red wine vinegar, 1 tsp olive oil, pinch of chili flakes, salt",
+        "150 g bell pepper strips",
+        "200 g cauliflower rice",
+        "Salt, pepper, oil spray"
+      ],
+      "steps": [
+        "Chop the parsley, cilantro and garlic very fine (or blitz in a mini processor). Stir in the vinegar, olive oil, chili flakes and a pinch of salt. Leave 10 minutes.",
+        "Roast or air-fry the pepper strips at 220 C (425 F) for 15 minutes.",
+        "Salt and pepper the steak. Sear in a very hot pan, 3 to 4 minutes a side, to 54 C (130 F). Rest 5 minutes.",
+        "Microwave or pan-fry the cauliflower rice for 3 to 4 minutes with salt.",
+        "Slice the steak against the grain and spoon the chimichurri over it."
+      ],
+      "tip": "Chimichurri keeps 4 days in the fridge. Make a double batch for the week.",
+      "kcal": 470,
+      "p": 53,
+      "f": 20,
+      "c": 22,
+      "per": "per serving, serves 1"
+    },
+    {
+      "name": "Steakhouse sirloin bowl with horseradish yogurt",
+      "tag": "Beef",
+      "time": "30 min",
+      "fits": "A balanced bowl: protein, a moderate carb and almost no added fat. Good after a lifting session.",
+      "ingredients": [
+        "200 g top sirloin steak",
+        "150 g sweet potato, cubed",
+        "120 g green beans",
+        "Horseradish yogurt: 60 g Chobani plain nonfat Greek, 1 tsp prepared horseradish, 1 tsp Dijon, salt and pepper",
+        "1 tsp avocado oil",
+        "Garlic powder, salt, pepper"
+      ],
+      "steps": [
+        "Roast the sweet potato with half the oil, salt and garlic powder at 220 C (425 F) for 25 minutes.",
+        "Steam or microwave the green beans for 4 minutes.",
+        "Season the steak and sear in a very hot pan with the remaining oil, 3 to 4 minutes a side. Rest 5 minutes.",
+        "Stir the yogurt, horseradish and Dijon together.",
+        "Slice the steak against the grain and build the bowl, with the yogurt on the side."
+      ],
+      "tip": "Use a spoonful of the sauce on a cold leftover steak sandwich or egg scramble.",
+      "kcal": 525,
+      "p": 53,
+      "f": 16,
+      "c": 41,
+      "per": "per serving, serves 1"
+    },
+    {
+      "name": "Sirloin street tacos with yogurt crema",
+      "tag": "Beef",
+      "time": "25 min",
+      "fits": "Three corn tortillas keep carbs in check. Good on a class day when you want a bigger, lean meal.",
+      "ingredients": [
+        "180 g top sirloin, cut across the grain in thin strips",
+        "3 small corn tortillas",
+        "100 g bell pepper and 50 g onion, sliced",
+        "2 tbsp salsa",
+        "Crema: 40 g Chobani plain nonfat Greek, a splash of hot sauce, pinch of salt",
+        "1 tsp avocado oil, cumin, chili powder, garlic powder, salt",
+        "Fresh cilantro"
+      ],
+      "steps": [
+        "Toss the steak strips with 1 tsp each cumin and chili powder, garlic powder and salt.",
+        "Cook the pepper and onion in a hot pan with the oil for 4 minutes. Move to the side.",
+        "Add the steak and cook 2 to 3 minutes until just browned.",
+        "Warm the tortillas directly over a flame or in a dry pan for 20 seconds a side.",
+        "Fill with the steak and vegetables, top with salsa, crema and cilantro."
+      ],
+      "tip": "Freeze steak strips in the marinade flat in a bag. They thaw in the fridge in a few hours.",
+      "kcal": 550,
+      "p": 49,
+      "f": 17,
+      "c": 51,
+      "per": "per serving, serves 1"
+    },
+    {
+      "name": "Philly sirloin peppers and mushrooms over cauliflower rice",
+      "tag": "Beef",
+      "time": "20 min",
+      "fits": "Cheesesteak flavour without the roll. The beef and the cheese make up almost all of the fat, so keep the cheese to one portion.",
+      "ingredients": [
+        "200 g top sirloin, shaved or sliced as thin as you can (freeze it 30 minutes first)",
+        "100 g bell pepper, 60 g onion, 100 g mushrooms, all sliced",
+        "28 g part-skim mozzarella",
+        "200 g cauliflower rice",
+        "1 tsp Worcestershire sauce, 1 tsp avocado oil, salt, pepper, garlic powder"
+      ],
+      "steps": [
+        "Cook the onion, pepper and mushrooms in the oil on high for 5 minutes until browned. Season and set aside.",
+        "Sear the steak slices with the Worcestershire in the same pan for 1 to 2 minutes only.",
+        "Return the vegetables, top with the mozzarella and cover for 1 minute to melt.",
+        "Serve over the cauliflower rice, or use a high-protein wrap or roll if you have the carbs."
+      ],
+      "tip": "Partly frozen steak slices thinner and cleaner.",
+      "kcal": 520,
+      "p": 58,
+      "f": 21,
+      "c": 27,
+      "per": "per serving, serves 1"
+    },
+    {
+      "name": "Pan-seared top sirloin, the basic method",
+      "tag": "Beef",
+      "time": "20 min plus 5 min rest",
+      "fits": "The reference steak. Eat it with any vegetable and a starch from the meal plan, and use the doneness temperatures in the method.",
+      "ingredients": [
+        "250 g top sirloin steak, 2.5 to 4 cm (1 to 1.5 inch) thick",
+        "1 tsp avocado oil",
+        "150 g asparagus",
+        "1 clove garlic (optional), salt, black pepper"
+      ],
+      "steps": [
+        "Take the steak out of the fridge 20 minutes ahead and pat it very dry. Salt generously on both sides.",
+        "Heat a cast-iron or heavy pan until it just starts to smoke. Add the oil.",
+        "Sear 3 to 4 minutes without moving, flip, and sear 3 minutes more. Add the garlic for the last minute.",
+        "Pull at 52 C (125 F) for rare, 54 C (130 F) for medium-rare, 60 C (140 F) for medium. The temperature rises about 3 C while it rests.",
+        "Rest 5 minutes, slice against the grain. Roast or pan-fry the asparagus 5 minutes while it rests."
+      ],
+      "tip": "The USDA safe minimum for whole beef cuts is 63 C (145 F) with a 3 minute rest, and 71 C (160 F) for ground beef. Medium-rare is your own call.",
+      "kcal": 425,
+      "p": 56,
+      "f": 18,
+      "c": 7,
+      "per": "per serving, serves 1"
+    },
+    {
+      "name": "Beef and broccoli",
+      "tag": "Beef",
+      "time": "25 min",
+      "fits": "The classic stir fry, with less sugar and oil than takeout. A good meal prep lunch for two days.",
+      "ingredients": [
+        "350 g beef stir fry strips (sirloin or flank, sliced thin against the grain)",
+        "400 g broccoli florets",
+        "200 g cooked jasmine rice for the two servings (about 70 g dry), or use cauliflower rice",
+        "Sauce: 3 tbsp low sodium soy sauce, 1 tbsp hoisin, 2 tsp cornstarch, 6 tbsp water, 3 cloves garlic, 10 g grated ginger",
+        "1 tsp avocado oil and 1 tsp sesame oil"
+      ],
+      "steps": [
+        "Stir the sauce ingredients together in a cup.",
+        "Steam or microwave the broccoli for 3 minutes. It should still be bright green.",
+        "Heat the avocado oil in a wok or large pan until smoking. Add the beef in a single layer and leave it for 1 minute, then stir for 1 to 2 minutes until just browned. Take it out.",
+        "Add the sauce to the pan and stir for 30 seconds until it thickens. Add the broccoli and beef back with the sesame oil and toss.",
+        "Serve over rice. Store the second portion in the fridge for up to 3 days."
+      ],
+      "tip": "For tender strips, toss them with 1/4 tsp baking soda and 1 tbsp water for 15 minutes, then rinse and pat dry. Always cook the beef in batches so the pan stays hot.",
+      "kcal": 550,
+      "p": 48,
+      "f": 18,
+      "c": 51,
+      "per": "per serving, serves 2"
+    },
+    {
+      "name": "Black pepper beef with snap peas and mushrooms",
+      "tag": "Beef",
+      "time": "20 min",
+      "fits": "A low carb, high volume stir fry. The carbs come mostly from vegetables, so you have room for rice if you want it.",
+      "ingredients": [
+        "350 g beef stir fry strips",
+        "250 g snap peas, 200 g mushrooms, 100 g onion",
+        "2 tbsp low sodium soy sauce, 2 tsp cornstarch, 2 tsp coarse black pepper, 3 cloves garlic, 4 tbsp water",
+        "2 tsp avocado oil",
+        "300 g cauliflower rice for the two servings"
+      ],
+      "steps": [
+        "Toss the beef with the cornstarch, 1 tbsp of the soy and the black pepper.",
+        "Heat 1 tsp of the oil in a wok until smoking. Sear the beef in a single layer for 2 minutes. Take it out.",
+        "Add the other tsp of oil, the mushrooms and onion for 3 minutes, then the garlic and snap peas for 2 minutes.",
+        "Return the beef, add the rest of the soy and the water. Toss for 1 minute until glossy.",
+        "Serve over the cauliflower rice, microwaved for 3 minutes."
+      ],
+      "tip": "Use plenty of pepper. Crack it fresh, it is the main flavour.",
+      "kcal": 465,
+      "p": 49,
+      "f": 18,
+      "c": 31,
+      "per": "per serving, serves 2"
+    },
+    {
+      "name": "Korean-style beef bowl",
+      "tag": "Beef",
+      "time": "25 min plus 15 min marinade",
+      "fits": "Bulgogi flavour with less sugar. The crisp cucumber and carrot make it feel like a bigger meal.",
+      "ingredients": [
+        "350 g beef stir fry strips",
+        "Marinade: 3 tbsp low sodium soy sauce, 2 tsp honey, 1 tsp sesame oil, 3 cloves garlic, 50 g grated onion, 1 tsp chili flakes (optional)",
+        "240 g cooked jasmine rice for the two servings",
+        "200 g cucumber and 100 g carrot, thinly sliced",
+        "30 g green onion, 2 tsp sesame seeds, 1 tsp avocado oil"
+      ],
+      "steps": [
+        "Mix the marinade and coat the beef. Leave 15 minutes, up to 24 hours.",
+        "Cook the beef in the oil in a very hot pan in 2 batches, 2 minutes each, until the edges caramelise.",
+        "Pile the rice, beef, cucumber and carrot into two bowls.",
+        "Top with green onion and sesame seeds."
+      ],
+      "tip": "Grated onion (or Asian pear, 30 g) softens the beef. The honey is only 1 tsp per serving, which is why this is a lower sugar version.",
+      "kcal": 570,
+      "p": 45,
+      "f": 19,
+      "c": 55,
+      "per": "per serving, serves 2"
+    },
+    {
+      "name": "Mongolian-style beef with bok choy",
+      "tag": "Beef",
+      "time": "25 min",
+      "fits": "The crisp-coated, sticky takeout style, with a lighter sauce. The cornstarch coating is what makes it work.",
+      "ingredients": [
+        "350 g beef stir fry strips",
+        "2 tbsp cornstarch (6 tsp) for coating",
+        "Sauce: 3 tbsp low sodium soy sauce, 1 tbsp hoisin, 1 tsp honey, 3 cloves garlic, 10 g grated ginger, 5 tbsp water",
+        "2 tsp avocado oil",
+        "60 g green onion cut in 4 cm pieces, 300 g baby bok choy",
+        "200 g cooked jasmine rice for the two servings"
+      ],
+      "steps": [
+        "Toss the dry beef in the cornstarch until coated. Shake off any extra.",
+        "Heat 1 tsp of the oil in a wok until smoking. Fry the beef in a single layer in 2 batches, 1 to 2 minutes a side. Take it out.",
+        "Add the other tsp of oil, garlic and ginger for 20 seconds, then pour in the sauce and let it bubble for 1 minute.",
+        "Return the beef with the green onion and toss for 30 seconds until sticky.",
+        "Steam the bok choy for 3 minutes and serve alongside the rice."
+      ],
+      "tip": "Cornstarch thickens the sauce in the pan, so there is no need for extra. Use cauliflower rice to take away about 28 g of carbs per serving.",
+      "kcal": 540,
+      "p": 45,
+      "f": 18,
+      "c": 50,
+      "per": "per serving, serves 2"
+    },
+    {
+      "name": "Beef and egg fried cauliflower rice",
+      "tag": "Beef",
+      "time": "15 min",
+      "fits": "A fast lunch that uses leftover steak. One egg and three whites keep the fat down.",
+      "ingredients": [
+        "150 g beef stir fry strips, or leftover sirloin",
+        "1 egg and 3 egg whites",
+        "250 g cauliflower rice",
+        "80 g frozen peas and carrots",
+        "1 tbsp low sodium soy sauce, 1 tsp sesame oil, 20 g green onion, 1 clove garlic",
+        "Oil spray"
+      ],
+      "steps": [
+        "Spray a hot wok or pan. Cook the beef 2 minutes, and take it out.",
+        "Add the garlic and the vegetables for 2 minutes. Push to the side and scramble the egg and whites in the gap.",
+        "Add the cauliflower rice and cook 3 minutes on high until the water has gone.",
+        "Return the beef, add the soy sauce and sesame oil, toss and top with green onion."
+      ],
+      "tip": "Cold rice-like vegetables and a very hot pan stop it going soggy. Pat the cauliflower rice dry if it is frozen.",
+      "kcal": 530,
+      "p": 59,
+      "f": 21,
+      "c": 28,
+      "per": "per serving, serves 1"
+    },
+    {
+      "name": "Low sugar stir fry sauce (makes 4 portions)",
+      "tag": "Sauces",
+      "time": "5 min",
+      "fits": "One jar, four stir fries. About 50 kcal per portion, so it adds almost nothing to your day.",
+      "ingredients": [
+        "4 tbsp low sodium soy sauce",
+        "2 tbsp rice vinegar",
+        "2 tsp honey and 2 tsp sesame oil",
+        "4 cloves garlic, grated and 15 g ginger, grated",
+        "2 tsp cornstarch and 6 tbsp water",
+        "Optional: chili flakes or 1 tbsp sriracha"
+      ],
+      "steps": [
+        "Whisk everything in a jar or cup until the cornstarch has dissolved.",
+        "Add to the pan at the end of a stir fry, with the heat on high for 30 to 45 seconds until it thickens.",
+        "Keeps in the fridge in a sealed jar for 5 days. Shake before use."
+      ],
+      "tip": "Use 4 tbsp (one quarter) per 150 g of beef and 200 g of vegetables.",
+      "kcal": 50,
+      "p": 2,
+      "f": 2,
+      "c": 7,
+      "per": "per serving, serves 4"
     }
   ],
   "stores": [
