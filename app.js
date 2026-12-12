@@ -310,6 +310,7 @@ function getSets(p,s,i,w){const a=S.lifts['r'+lk(p,s,i,w)];return Array.isArray(
 //  "Reps per arm" tick box), which shows separate Reps L and Reps R boxes.
 //  Saved fields for one set:  w, r, rr  (weight, reps left, reps right).
 //  A second part uses  w2, r2, rr2 .  exParts returns [null] when there are no parts.
+function muscleOf(name){const g=(DATA.muscles||[]).find(x=>new RegExp(x.match,'i').test(name));return g?g.m:''}   // muscles list (data.js muscles)
 function exParts(e){return e.parts&&e.parts.length?e.parts:[null]}
 function sfx(pi){return pi?String(pi+1):''}              // '' for the first part, '2' for the second
 function sideKey(p,s,i){return p.id+'|'+s.name+'|'+i}
@@ -404,7 +405,8 @@ function renderLifts(){
   const cur=getSets(p,s,i,S.wk);
   // last week's numbers as one line, e.g. "Triceps: 40 x 10, 40 x 9 | Biceps: 25 x 12/11"
   const prevTxt=parts.map((pn,pi)=>{const t=prevArr.map(x=>x?setText(x,pi,side):'').filter(Boolean).join(',  ');return t?(pn?pn+': ':'')+t:''}).filter(Boolean).join('   |   ');
-  const box=el('div',{class:'ex2'},el('div',{class:'exh'},el('div',{class:'nm'},e.name),el('div',{class:'rp'},e.sets+' sets x '+e.reps+' reps'+(parts.length>1?' of each':'')+(side?', each arm':''))));
+  const box=el('div',{class:'ex2'},el('div',{class:'exh'},el('div',{class:'nm'},e.name),el('div',{class:'rp'},e.sets+' sets x '+e.reps+(/[a-z]/i.test(e.reps)?'':' reps')+(parts.length>1?' of each':'')+(side?', each arm':''))));
+  const mus=muscleOf(e.name);if(mus)box.append(el('div',{class:'mus'},'Targets: '+mus));
   if(e.tip)box.append(el('div',{class:'small mute',style:'margin:2px 0 6px'},e.tip));   // how to do it / easier and harder versions (calisthenics)
   box.append(el('label',{class:'chk small mute',style:'margin:2px 0'},el('input',{type:'checkbox',checked:side,onchange:ev=>{S.sides[sideKey(p,s,i)]=ev.target.checked;save();renderLifts()}}),' Reps per arm'));
   if(prevTxt)box.append(el('div',{class:'prev'},(S.wk>1?'Wk '+(S.wk-1):'Last block')+':  '+prevTxt));

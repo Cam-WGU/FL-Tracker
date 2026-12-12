@@ -167,3 +167,5 @@ input.pin{display:block;width:150px;margin-top:4px;font:700 28px/1 var(--body);l
 .mrow{display:flex;gap:8px;flex-wrap:wrap}
 .mrow label.btn{cursor:pointer}
 .rthumb{flex:none;width:44px;height:44px;object-fit:cover;border:1px solid var(--line);border-radius:10px}
+
+.mus{color:var(--mute);font-size:12.5px;margin:2px 0 6px}

@@ -83,3 +83,7 @@ version, raise the number in `index.html`, for example `app.js?v=1` to
 - The photos are hot-linked, so they need an internet connection and are not stored in the app. The credit line under each one is required by the licences, so keep it.
 - mealphotos.js (MealPics) adds an "Add my photo" button to every meal and recipe. Your own photo is shrunk to 900 px and saved in this browser only (IndexedDB flp_mealpics). It is not synced and not in Export my log, and it replaces the example photo on that device.
 - Script order in index.html matters: data.js, app.js, photos.js, mealimgs.js, mealphotos.js, sync.js.
+
+## Muscles under each lift (Dec 2026)
+- data.js has a muscles list (match, m). The first entry whose match fits an exercise name is shown as "Targets: ..." under the exercise in the Lifts tab. Add or edit lines there; no per-exercise edits needed.
+- Pull day (Version 1) now ends with cable lateral raise, dumbbell shrug and farmer carry (added at the end, so logged numbers stay with the right exercise).

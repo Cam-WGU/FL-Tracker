@@ -214,7 +214,7 @@ const DATA = {
         },
         {
           "name": "Pull",
-          "sub": "back, rear delts, biceps",
+          "sub": "back, rear delts, biceps, traps, forearms",
           "ex": [
             {
               "name": "Pull-up (assisted if needed)",
@@ -245,6 +245,22 @@ const DATA = {
               "name": "Face pull or rear-delt fly",
               "sets": 3,
               "reps": "12-15"
+            },
+            {
+              "name": "Cable lateral raise",
+              "sets": 2,
+              "reps": "12-15",
+              "side": true
+            },
+            {
+              "name": "Dumbbell shrug",
+              "sets": 2,
+              "reps": "10-12"
+            },
+            {
+              "name": "Farmer carry",
+              "sets": 2,
+              "reps": "30-40 m"
             }
           ]
         },
@@ -1407,7 +1423,44 @@ const DATA = {
     "Cardio: optional, 1 to 2 easy sessions of 20 to 30 minutes (incline walk or bike), ideally after lifting or on a rest day. Skip it on class days.",
     "Sleep: 7 or more hours. It protects muscle and keeps hunger in check."
   ],
+  "muscles": [
+    {"match": "superset", "m": "Biceps, triceps"},
+    {"match": "triceps extension|pushdown", "m": "Triceps"},
+    {"match": "close-grip", "m": "Triceps, chest"},
+    {"match": "chair dips", "m": "Triceps, chest, front delts"},
+    {"match": "dips", "m": "Chest, triceps, front delts"},
+    {"match": "pike", "m": "Shoulders, triceps"},
+    {"match": "diamond", "m": "Triceps, chest"},
+    {"match": "push-up", "m": "Chest, front delts, triceps"},
+    {"match": "overhead press", "m": "Shoulders (front and side delts), triceps"},
+    {"match": "incline", "m": "Upper chest, front delts, triceps"},
+    {"match": "bench", "m": "Chest, front delts, triceps"},
+    {"match": "lateral raise", "m": "Side delts"},
+    {"match": "face pull|rear-delt|prone y|snow angel", "m": "Rear delts, upper back, traps"},
+    {"match": "pull-up|chin-up|pulldown", "m": "Lats, biceps, upper back"},
+    {"match": "row", "m": "Mid back, lats, rear delts, biceps"},
+    {"match": "hammer", "m": "Biceps, forearms"},
+    {"match": "hamstring curl|leg curl", "m": "Hamstrings"},
+    {"match": "curl", "m": "Biceps, forearms"},
+    {"match": "romanian|good morning", "m": "Hamstrings, glutes, lower back"},
+    {"match": "trap bar", "m": "Quads, glutes, hamstrings, lower back, traps"},
+    {"match": "bulgarian.*hip thrust|hip thrust.*bulgarian", "m": "Glutes, quads, hamstrings"},
+    {"match": "bulgarian", "m": "Quads, glutes, inner thighs"},
+    {"match": "hip thrust|glute bridge", "m": "Glutes, hamstrings"},
+    {"match": "lunge|step-up", "m": "Quads, glutes"},
+    {"match": "leg extension|wall sit", "m": "Quads"},
+    {"match": "squat|leg press", "m": "Quads, glutes, inner thighs"},
+    {"match": "calf", "m": "Calves"},
+    {"match": "side plank", "m": "Obliques, deep core"},
+    {"match": "crunch|plank|hollow|dead bug", "m": "Abs, deep core"},
+    {"match": "leg raise", "m": "Lower abs, hip flexors, grip"},
+    {"match": "superman", "m": "Lower back, glutes, rear delts"},
+    {"match": "shrug", "m": "Traps, forearms (grip)"},
+    {"match": "farmer|carry", "m": "Forearms (grip), traps, core"}
+  ],
   "subGroups": [
+    {"match": "shrug", "options": ["Dumbbell shrug", "Barbell shrug", "Machine shrug", "Trap bar shrug", "Upright row (light)"]},
+    {"match": "farmer|carry", "options": ["Farmer carry", "Suitcase carry (one hand)", "Dead hang", "Wrist curl", "Reverse curl", "Plate pinch hold"]},
     {"match": "superset", "options": ["Dumbbell curl + overhead dumbbell triceps extension", "EZ-bar curl + skull crusher", "Cable curl + triceps pushdown", "Hammer curl + close-grip push-up", "Backpack curl + chair dips"]},
     {"match": "lateral", "options": ["Dumbbell lateral raise", "Machine lateral raise", "Leaning one-arm cable lateral raise", "Band lateral raise", "Water-jug lateral raise"]},
     {"match": "face pull|rear-delt|rear delt", "options": ["Rear-delt fly machine", "Dumbbell rear-delt fly", "Band pull-apart", "Reverse cable fly", "Prone Y raise", "Reverse snow angel"]},
