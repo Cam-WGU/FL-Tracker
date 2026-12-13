@@ -87,3 +87,9 @@ version, raise the number in `index.html`, for example `app.js?v=1` to
 ## Muscles under each lift (Dec 2026)
 - data.js has a muscles list (match, m). The first entry whose match fits an exercise name is shown as "Targets: ..." under the exercise in the Lifts tab. Add or edit lines there; no per-exercise edits needed.
 - Pull day (Version 1) now ends with cable lateral raise, dumbbell shrug and farmer carry (added at the end, so logged numbers stay with the right exercise).
+
+## Recipe staples and recipe shopping list (Dec 2026)
+- Groceries tab, under the weekly list: "Recipe staples" (groups of sauces, oils, spices and dry goods to keep at home; ticks are saved under groc keys "fx.<id>") and "Recipe shopping list" (tick the recipes you plan to make, get a merged list by store with gram totals).
+- Both read DATA.grocItems at the end of data.js. Each row: id, n (name), s (0 Costco/Sam's, 1 H Mart, 2 Walmart), c (group), re (pattern matched against recipe ingredient lines), no (pattern that rules a line out), g (add up grams), wk (also on the weekly list), q (search words for the store link).
+- A recipe ingredient missing from the generated list means no row matches it: add a row. Salt, pepper, water and oil spray are skipped on purpose.
+- Picked recipes (S.gpick) and list ticks (S.gx) sync; sync.js v7.

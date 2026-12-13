@@ -62,7 +62,7 @@ const NAV=['home',['Train',['week','cal','lifts','warm']],['Food',['meals','reci
               o: true when 'Other' was picked in the substitute drop-down}.
              No entry means done as planned.
      archive finished 4-week lift blocks saved by the Start new block button (not used anywhere else). */
-let S={wt:'five',wk:1,prog:{five:'five1',two:'two',three:'three'},sess:{},lifts:{},groc:{},weights:[]};
+let S={wt:'five',wk:1,prog:{five:'five1',two:'two',three:'three'},sess:{},lifts:{},groc:{},gpick:{},gx:{},weights:[]};
 try{const raw=localStorage.getItem('flp_streamlined_v1');if(raw)S=Object.assign(S,JSON.parse(raw))}catch(e){}
 S.done=S.done||{};
 S.sides=S.sides||{}; // per-exercise override of the 'Reps per arm' setting (see renderLifts)
@@ -564,10 +564,123 @@ function renderGroc(){
   });
   kids.push(card);
  });
- kids.push(el('div',{class:'sr'},el('button',{class:'btn small',onclick:()=>{if(confirm('Uncheck everything?')){S.groc={};save();renderGroc()}}},'Uncheck all'),el('button',{class:'btn small',onclick:copyList},'Copy list as text')));
+ kids.push(el('div',{class:'sr'},el('button',{class:'btn small',onclick:()=>{if(confirm('Uncheck the weekly list?')){Object.keys(S.groc).forEach(k=>{if(k.indexOf('fx.')!==0)delete S.groc[k]});save();renderGroc()}}},'Uncheck all'),el('button',{class:'btn small',onclick:copyList},'Copy list as text')));
+ gStaples().forEach(n=>kids.push(n));
+ gPicker().forEach(n=>kids.push(n));
  kids.push(el('p',{class:'small mute'},'Links open each store\'s search page, not an exact product. Pick the pack size that fits and check the label.'));
  kids.push(el('p',{class:'small mute'},DATA.medical));
  c.replaceChildren(...kids);
+}
+// ---- Recipe staples and the recipe shopping list ----
+// DATA.grocItems (data.js) lists everything the recipes can call for. GFX are the
+// groups you keep at home (the "Recipe staples" block). gMatch/gBuild read the
+// ingredient lines of the recipes you picked (S.gpick) and add up what to buy.
+const GFX=["Dry, canned and fridge keepers","Sauces and condiments","Oils and vinegars","Baking and sweet","Spices"];
+const GSTORE=["Costco/Sam's","H Mart","Walmart"];
+function gText(it){
+ const q=encodeURIComponent(it.q||it.n),plus=q.replace(/%20/g,"+");
+ if(it.s===0)return "[["+it.n+"|https://www.costco.com/CatalogSearch?keyword="+plus+"]] [[(Sam's)|https://www.samsclub.com/s/"+q+"]]";
+ if(it.s===1)return "[["+it.n+"|https://www.hmart.com/"+q+"?_q="+q+"&map=ft]]";
+ return "[["+it.n+"|https://www.walmart.com/search?q="+plus+"]]";
+}
+// gRow: one tick-box row. sec is the name of the saved object in S (groc, gpick, gx).
+function gRow(sec,key,content,after){
+ S[sec]=S[sec]||{};
+ const row=el("label",{class:"gi"+(S[sec][key]?" done":"")});
+ const cb=el("input",{type:"checkbox",checked:!!S[sec][key],onchange:ev=>{S[sec]=S[sec]||{};if(ev.target.checked)S[sec][key]=1;else delete S[sec][key];row.classList.toggle("done",ev.target.checked);save();if(after)after()}});
+ row.append(cb,content);return row;
+}
+function gHit(it,t){return it.re.test(t)&&!(it.no&&it.no.test(t))}
+function gMatch(line){return DATA.grocItems.filter(it=>gHit(it,line))}
+// gBuild: for every picked recipe, match each ingredient line to the items. A line is
+// split at commas, "and" and colons so "200 g cucumber and 100 g carrot" gives each its own weight.
+function gBuild(){
+ const by={};
+ DATA.trendyRecipes.forEach(r=>{
+  if(!(S.gpick&&S.gpick[r.name]))return;
+  r.ingredients.forEach(line=>{
+   const segs=line.split(/,\s*|\s+and\s+|:\s*/);
+   gMatch(line).forEach(it=>{
+    const o=by[it.id]||(by[it.id]={it:it,recs:[],g:0,loose:0});
+    if(o.recs.indexOf(r.name)<0)o.recs.push(r.name);
+    let hit=false;
+    segs.forEach(sg=>{if(!gHit(it,sg))return;hit=true;const m=/^\s*(\d+(?:\.\d+)?) g /.exec(sg);if(m)o.g+=+m[1];else o.loose++});
+    if(!hit)o.loose++;
+   });
+  });
+ });
+ return DATA.grocItems.filter(it=>by[it.id]).map(it=>by[it.id]);
+}
+function gAmt(o){return (o.it.g&&o.g>0)?(o.loose?"at least ":"")+Math.round(o.g)+" g":""}
+function gBody(o,showStore){
+ const it=o.it,bits=[],amt=gAmt(o);
+ if(amt)bits.push(amt);
+ if(showStore&&it.s>0)bits.push(GSTORE[it.s]);
+ if(it.wk)bits.push("also on the weekly list");
+ const sp=el("span",null,rich(gText(it)));
+ if(bits.length)sp.append(" ("+bits.join(", ")+")");
+ sp.append(el("br"),el("small",{class:"mute"},"For: "+o.recs.join("; ")));
+ return sp;
+}
+function gStaples(){
+ const out=[el("h2",null,"Recipe staples (stock once)"),el("p",{class:"small mute"},"Sauces, oils, spices and dry goods the recipes use that are not on the weekly list. Open a group, then tick what you have or bought; ticks stay. The shopping list below shows which of these your picked recipes need.")];
+ GFX.forEach(cat=>{
+  const its=DATA.grocItems.filter(i=>i.c===cat),sum=el("summary",null);
+  const upd=()=>{sum.textContent=cat+" ("+its.filter(i=>S.groc["fx."+i.id]).length+" of "+its.length+" ticked)"};
+  const det=el("details",null,sum);
+  its.forEach(i=>{const sp=el("span",null,rich(gText(i)));if(i.s>0)sp.append(" ("+GSTORE[i.s]+")");det.append(gRow("groc","fx."+i.id,sp,upd))});
+  upd();out.push(det);
+ });
+ return out;
+}
+function gPicker(){
+ const out=[el("h2",null,"Recipe shopping list"),el("p",{class:"small mute"},"Tick the recipes you plan to make. The list below adds up what they need, grouped by store. Salt, pepper, water and oil spray are assumed on hand. Amounts are the weights each recipe lists for one batch.")];
+ const gen=el("div"),tags=[];
+ DATA.trendyRecipes.forEach(r=>{if(tags.indexOf(r.tag)<0)tags.push(r.tag)});
+ function build(){
+  const list=gBuild(),k=[];
+  const np=DATA.trendyRecipes.filter(r=>S.gpick&&S.gpick[r.name]).length;
+  if(!list.length){gen.replaceChildren(el("p",{class:"small mute"},"No recipes picked yet."));return}
+  const fresh=list.filter(o=>GFX.indexOf(o.it.c)<0),keep=list.filter(o=>GFX.indexOf(o.it.c)>=0);
+  k.push(el("p",{class:"small"},np+(np===1?" recipe":" recipes")+" picked: "+fresh.length+" things to buy, "+keep.length+" staples to check."));
+  [0,1,2].forEach(s=>{
+   const a=fresh.filter(o=>o.it.s===s);if(!a.length)return;
+   k.push(el("h3",null,DATA.stores[s].name+" (for your recipes)"));
+   const card=el("div",{class:"card"});let last="";
+   a.forEach(o=>{if(o.it.c!==last){last=o.it.c;card.append(el("div",{class:"small mute"},o.it.c))}card.append(gRow("gx",o.it.id,gBody(o,false)))});
+   k.push(card);
+  });
+  if(keep.length){
+   k.push(el("h3",null,"Staples your picks use (skip what you have)"));
+   const card=el("div",{class:"card"});
+   keep.forEach(o=>card.append(gRow("groc","fx."+o.it.id,gBody(o,true))));
+   k.push(card);
+  }
+  k.push(el("div",{class:"sr"},el("button",{class:"btn small",onclick:()=>{if(confirm("Clear all picked recipes and their ticks?")){S.gpick={};S.gx={};save();renderGroc()}}},"Clear picks"),el("button",{class:"btn small",onclick:copyGen},"Copy shopping list")));
+  k.push(el("p",{class:"small mute"},"The list is built from the recipe ingredient lines. If something a recipe needs is missing, add a row to DATA.grocItems in data.js."));
+  gen.replaceChildren(...k);
+ }
+ tags.forEach(t=>{
+  const rs=DATA.trendyRecipes.filter(r=>r.tag===t),sum=el("summary",null);
+  const upd=()=>{sum.textContent=t+" ("+rs.filter(r=>S.gpick&&S.gpick[r.name]).length+" picked of "+rs.length+")"};
+  const det=el("details",null,sum);
+  rs.forEach(r=>det.append(gRow("gpick",r.name,el("span",null,r.name),()=>{upd();build()})));
+  upd();out.push(det);
+ });
+ out.push(gen);build();
+ return out;
+}
+// copyGen: copies the recipe shopping list as text.
+function copyGen(){
+ const list=gBuild(),L=[];
+ [0,1,2].forEach(s=>{
+  const a=list.filter(o=>GFX.indexOf(o.it.c)<0&&o.it.s===s);if(!a.length)return;
+  L.push(DATA.stores[s].name);
+  a.forEach(o=>{const m=gAmt(o);L.push((S.gx[o.it.id]?"[x] ":"[ ] ")+o.it.n+(m?" ("+m+")":""))});L.push("");
+ });
+ const k=list.filter(o=>GFX.indexOf(o.it.c)>=0);
+ if(k.length){L.push("Staples (check what you have)");k.forEach(o=>L.push((S.groc["fx."+o.it.id]?"[x] ":"[ ] ")+o.it.n+" ("+GSTORE[o.it.s]+")"))}
+ navigator.clipboard.writeText(L.join("\n")).then(()=>alert("List copied."),()=>alert("Copy failed. Your browser blocked clipboard access."));
 }
 // copyList: copies the grocery list as text with [x] / [ ] marks to the clipboard.
 function copyList(){const lines=[];DATA.stores.forEach((s,si)=>{lines.push(s.name);s.items.forEach((t,ii)=>lines.push((S.groc[si+'.'+ii]?'[x] ':'[ ] ')+t.replace(/\[\[(.*?)\|.*?\]\]/g,'$1')));lines.push('')});navigator.clipboard.writeText(lines.join('\n')).then(()=>alert('List copied.'),()=>alert('Copy failed. Your browser blocked clipboard access.'))}
@@ -730,6 +843,7 @@ const RICON={
  'Sauces':'<path d="M18 6h12v6l4 6v24H14V18l4-6z"/><path d="M18 28h12"/>',
  'Burritos':'<rect x="5" y="15" width="38" height="18" rx="9"/><path d="M35 15c-4 4-4 14 0 18"/>',
  'Wraps and bowls':'<path d="M5 22h38a19 19 0 0 1-38 0z"/><path d="M17 16c-2-3 2-4 0-8M27 16c-2-3 2-4 0-8"/>',
+ 'Seasonings':'<path d="M17 12a7 7 0 0 1 14 0z"/><path d="M15 12h18l-2 30H17z"/><path d="M20 22h8"/>',
  'Dessert':'<path d="M15 24l9 20 9-20z"/><circle cx="24" cy="15" r="9"/>'};
 function recIcon(tag){const s=el('span',{class:'ico'});s.innerHTML='<svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="#ff0000" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">'+(RICON[tag]||'')+'</svg>';return s}
 let RF='All';
@@ -745,10 +859,11 @@ function renderRecipes(){
    typeof MealPics!=='undefined'?MealPics.block('r:'+r.name,r.name):null,
    el('p',{class:'small mute'},r.time+'. '+r.fits),
    el('p',{class:'small'},el('b',null,'Share of your day: '),pc(r.kcal,T.kcal)+' of calories, '+pc(r.p,T.p)+' of protein, '+pc(r.f,T.f)+' of fat, '+pc(r.c,T.c)+' of carbs.'),
+   r.keeps?el('p',{class:'small'},el('b',null,'Keeps: '),r.keeps):null,
    el('h4',null,'Ingredients'),bullets(r.ingredients),r.subs?el('div',{class:'callout'},el('b',null,r.subsTitle||'Possible swaps'),bullets(r.subs)):null,el('h4',null,'Method'),el('ol',null,r.steps.map(s=>el('li',null,s))),
    r.tip?el('div',{class:'callout'},r.tip):null);
   kids.push(d)});
- kids.push(el('p',{class:'small mute'},'Macros are estimates from standard food values for the amounts listed. Log what you actually use.'));
+ kids.push(el('p',{class:'small mute'},'Macros are estimates from standard food values for the amounts listed. Log what you actually use. Storage times are general guides for a fridge at 4 C (40 F) or colder and a freezer at -18 C (0 F). When in doubt, throw it out.'));
  c.replaceChildren(...kids);
 }
 

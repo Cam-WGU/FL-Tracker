@@ -7,7 +7,7 @@
    HOW IT WORKS
    1. Every saved item is flattened into one entry: a key plus a value plus a
       timestamp, for example  done|2026-11-29|five|0 -> {v:{d:'2026-12-01'}, t:1764...}
-      Entries cover: finished sessions, lift sets, ticked groceries, weigh-ins,
+      Entries cover: finished sessions, lift sets, ticked groceries and picked shopping recipes, weigh-ins,
       and the week type and lift week.
    2. save() in app.js calls Sync.changed(). That records which entries changed
       (a deleted item becomes an entry with v:null, called a tombstone) and
@@ -66,6 +66,8 @@ const Sync = (function () {
     for (const k in S.done || {}) o['done|' + k] = S.done[k];
     for (const k in S.lifts || {}) o['lifts|' + k] = S.lifts[k];
     for (const k in S.groc || {}) o['groc|' + k] = S.groc[k];
+    for (const k in S.gpick || {}) o['gpick|' + k] = S.gpick[k];        // recipes picked for the shopping list
+    for (const k in S.gx || {}) o['gx|' + k] = S.gx[k];                 // ticks on the recipe shopping list
     for (const k in S.sides || {}) o['sides|' + k] = S.sides[k];
     for (const k in S.exnote || {}) o['exnote|' + k] = S.exnote[k];
     for (const k in S.archive || {}) o['archive|' + k] = S.archive[k];   // past lift blocks
@@ -92,7 +94,7 @@ const Sync = (function () {
     } else if (sec === 'waist') {
       S.waist = (S.waist || []).filter(x => x.d !== k);
       if (val !== null) S.waist.push({ d: k, w: val });
-    } else if (sec === 'done' || sec === 'over' || sec === 'warm' || sec === 'carry' || sec === 'lifts' || sec === 'groc' || sec === 'sides' || sec === 'exnote' || sec === 'archive') {
+    } else if (sec === 'done' || sec === 'over' || sec === 'warm' || sec === 'carry' || sec === 'lifts' || sec === 'groc' || sec === 'gpick' || sec === 'gx' || sec === 'sides' || sec === 'exnote' || sec === 'archive') {
       S[sec] = S[sec] || {};
       if (val === null) delete S[sec][k]; else S[sec][k] = val;
     }

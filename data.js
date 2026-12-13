@@ -2369,6 +2369,7 @@ const DATA = {
     {
       "name": "Hot honey chicken tenders",
       "tag": "Chicken",
+      "keeps": "Fridge: 3 to 4 days. Freezer: up to 3 months, freeze the tenders and the hot honey sauce separately. Reheat in the air fryer, then toss in the sauce.",
       "kcal": 390,
       "p": 60,
       "f": 5,
@@ -2396,6 +2397,7 @@ const DATA = {
     {
       "name": "Chicken parm tenders",
       "tag": "Chicken",
+      "keeps": "Fridge: 3 days (it has sauce and cheese). Freezer: up to 2 months. Reheat until steaming hot (74 C / 165 F).",
       "kcal": 490,
       "p": 70,
       "f": 11,
@@ -2422,6 +2424,7 @@ const DATA = {
     {
       "name": "Buffalo ranch chicken tenders",
       "tag": "Chicken",
+      "keeps": "Fridge: 3 to 4 days. Freezer: up to 3 months for the tenders; keep the ranch separate (fridge, 5 days). Reheat in the air fryer.",
       "kcal": 395,
       "p": 65,
       "f": 5,
@@ -2446,6 +2449,7 @@ const DATA = {
     {
       "name": "Chicken Caesar lettuce boats",
       "tag": "Chicken",
+      "keeps": "Fridge: grilled chicken 3 to 4 days, kept apart from the lettuce and dressing; washed, dried romaine 3 to 5 days. Assemble fresh. Freezer: chicken only, up to 3 months.",
       "kcal": 254,
       "p": 42,
       "f": 6,
@@ -2470,6 +2474,7 @@ const DATA = {
     {
       "name": "Sheet-pan chicken fajitas",
       "tag": "Chicken",
+      "keeps": "Fridge: 3 to 4 days in a sealed container. Freezer: up to 2 months, but vegetables go softer. Reheat until steaming hot (74 C / 165 F).",
       "kcal": 368,
       "p": 40,
       "f": 16,
@@ -2494,6 +2499,7 @@ const DATA = {
     {
       "name": "Honey garlic chicken and broccoli",
       "tag": "Chicken",
+      "keeps": "Fridge: 3 to 4 days in a sealed container. Freezer: up to 2 months, but vegetables go softer. Reheat until steaming hot (74 C / 165 F).",
       "kcal": 323,
       "p": 42,
       "f": 11,
@@ -2517,6 +2523,7 @@ const DATA = {
     {
       "name": "Greek chicken skewers with tzatziki",
       "tag": "Chicken",
+      "keeps": "Cooked skewers: fridge 3 to 4 days, freezer up to 3 months. Raw chicken in the yogurt marinade: fridge up to 24 hours. Tzatziki: kept separate, fridge 4 days (stir off any water).",
       "kcal": 331,
       "p": 44,
       "f": 16,
@@ -2541,6 +2548,7 @@ const DATA = {
     {
       "name": "Popcorn chicken bites",
       "tag": "Chicken",
+      "keeps": "Fridge: 3 to 4 days in a sealed container. Freezer: up to 3 months. Reheat until steaming hot (74 C / 165 F); the air fryer or oven keeps a coating crisp.",
       "kcal": 350,
       "p": 50,
       "f": 4,
@@ -2564,6 +2572,7 @@ const DATA = {
     {
       "name": "Crunchy corn flake shrimp",
       "tag": "Seafood",
+      "keeps": "Cooked shrimp: fridge 2 to 3 days. Freezer: up to 2 months, but the coating softens. Reheat in the air fryer 3 to 4 minutes. Ranch kept separate (fridge 5 days).",
       "kcal": 325,
       "p": 49,
       "f": 2,
@@ -2588,6 +2597,7 @@ const DATA = {
     {
       "name": "Garlic shrimp zucchini noodles",
       "tag": "Seafood",
+      "keeps": "Shrimp: fridge 2 to 3 days. Zucchini noodles go watery, so keep them separate and eat within 2 days, or cook fresh. Freezer: not recommended.",
       "kcal": 280,
       "p": 41,
       "f": 9,
@@ -2612,6 +2622,7 @@ const DATA = {
     {
       "name": "Salmon sushi bowl",
       "tag": "Seafood",
+      "keeps": "Cooked salmon: fridge 3 days. Rice: cool within 1 hour, fridge up to 3 days. Add the avocado and cucumber fresh. Freezer: cooked salmon only, up to 2 months.",
       "kcal": 498,
       "p": 35,
       "f": 24,
@@ -2637,6 +2648,7 @@ const DATA = {
     {
       "name": "Hot honey salmon bites",
       "tag": "Seafood",
+      "keeps": "Fridge: 3 days. Freezer: up to 2 months. Reheat gently at 150 C (300 F) in the oven or air fryer so it does not dry out.",
       "kcal": 326,
       "p": 30,
       "f": 20,
@@ -2659,6 +2671,7 @@ const DATA = {
     {
       "name": "Tuna salad cucumber boats",
       "tag": "Seafood",
+      "keeps": "Fridge: 3 days in a sealed container. Cut the cucumber fresh. Freezer: not recommended.",
       "kcal": 186,
       "p": 36,
       "f": 2,
@@ -2682,6 +2695,7 @@ const DATA = {
     {
       "name": "Shrimp fajita skillet",
       "tag": "Seafood",
+      "keeps": "Fridge: 2 to 3 days (shrimp). Freezer: up to 2 months; peppers go softer. Reheat only until hot, so the shrimp stay tender.",
       "kcal": 288,
       "p": 38,
       "f": 7,
@@ -2706,6 +2720,7 @@ const DATA = {
     {
       "name": "Spicy shrimp lettuce wraps",
       "tag": "Seafood",
+      "keeps": "Cooked filling: fridge 2 to 3 days. Keep the lettuce separate and add fresh. Freezer: not recommended.",
       "kcal": 251,
       "p": 39,
       "f": 7,
@@ -2732,6 +2747,7 @@ const DATA = {
     {
       "name": "Shrimp fried rice",
       "tag": "Seafood",
+      "keeps": "Cool the rice within 1 hour. Fridge: 3 days. Freezer: up to 2 months. Reheat until steaming hot (74 C / 165 F).",
       "kcal": 406,
       "p": 40,
       "f": 7,
@@ -2757,6 +2773,7 @@ const DATA = {
     {
       "name": "Lemon salmon and sweet potato tray",
       "tag": "Seafood",
+      "keeps": "Fridge: 3 days. Freezer: up to 2 months (the sweet potato freezes fine). Reheat gently so the salmon does not dry out.",
       "kcal": 507,
       "p": 35,
       "f": 25,
@@ -2786,6 +2803,7 @@ const DATA = {
     {
       "name": "Crispy fish tacos with slaw",
       "tag": "Seafood",
+      "keeps": "Fish: fridge 2 to 3 days. Slaw: keep separate, fridge 2 days. Freezer: not recommended once assembled. Re-crisp the fish in the air fryer 4 to 5 minutes.",
       "kcal": 384,
       "p": 46,
       "f": 7,
@@ -2816,6 +2834,7 @@ const DATA = {
     {
       "name": "Greek yogurt ranch",
       "tag": "Sauces",
+      "keeps": "Fridge: 5 days in a sealed jar. Freezer: not recommended (yogurt separates). Stir before use; throw out if it smells sour or the colour changes. It is thicker when cold.",
       "kcal": 25,
       "p": 4,
       "f": 0,
@@ -2840,6 +2859,7 @@ const DATA = {
     {
       "name": "Chick-fil-A style sauce",
       "tag": "Sauces",
+      "keeps": "Fridge: 5 days in a sealed jar. Freezer: not recommended (yogurt separates). Stir before use; throw out if it smells sour or the colour changes.",
       "kcal": 42,
       "p": 4,
       "f": 0,
@@ -2863,6 +2883,7 @@ const DATA = {
     {
       "name": "Cane's style dipping sauce",
       "tag": "Sauces",
+      "keeps": "Fridge: 5 days in a sealed jar. Freezer: not recommended (yogurt separates). Stir before use; throw out if it smells sour or the colour changes.",
       "kcal": 28,
       "p": 4,
       "f": 0,
@@ -2887,6 +2908,7 @@ const DATA = {
     {
       "name": "Hot honey sauce",
       "tag": "Sauces",
+      "keeps": "Fridge: up to 2 weeks in a sealed jar (honey and vinegar help it keep). It thickens when cold, so warm the jar in your hand or 10 seconds in the microwave. Freezer: not needed.",
       "kcal": 61,
       "p": 0,
       "f": 0,
@@ -2908,6 +2930,7 @@ const DATA = {
     {
       "name": "Buffalo ranch",
       "tag": "Sauces",
+      "keeps": "Fridge: 5 days in a sealed jar. Freezer: not recommended (yogurt separates). Stir before use; throw out if it smells sour or the colour changes.",
       "kcal": 16,
       "p": 3,
       "f": 0,
@@ -2928,6 +2951,7 @@ const DATA = {
     {
       "name": "Chipotle ranch",
       "tag": "Sauces",
+      "keeps": "Fridge: 5 days in a sealed jar. Freezer: not recommended (yogurt separates). Stir before use; throw out if it smells sour or the colour changes.",
       "kcal": 17,
       "p": 3,
       "f": 0,
@@ -2949,6 +2973,7 @@ const DATA = {
     {
       "name": "Burger sauce",
       "tag": "Sauces",
+      "keeps": "Fridge: 5 days in a sealed jar. Freezer: not recommended (yogurt separates). Stir before use; throw out if it smells sour or the colour changes.",
       "kcal": 17,
       "p": 2,
       "f": 0,
@@ -2971,6 +2996,7 @@ const DATA = {
     {
       "name": "Tzatziki",
       "tag": "Sauces",
+      "keeps": "Fridge: 4 days in a sealed jar. The cucumber releases water, so stir or drain it before serving. Freezer: not recommended.",
       "kcal": 21,
       "p": 3,
       "f": 0,
@@ -2993,6 +3019,7 @@ const DATA = {
     {
       "name": "Honey mustard",
       "tag": "Sauces",
+      "keeps": "Fridge: 5 days in a sealed jar. Freezer: not recommended (yogurt separates). Stir before use; throw out if it smells sour or the colour changes.",
       "kcal": 23,
       "p": 2,
       "f": 0,
@@ -3013,6 +3040,7 @@ const DATA = {
     {
       "name": "Breakfast burrito",
       "tag": "Burritos",
+      "keeps": "Wrap each one in foil or parchment. Fridge: 3 days. Freezer: up to 2 months. Reheat from frozen in the microwave 2 to 3 minutes, then crisp in the air fryer 3 to 4 minutes (74 C / 165 F inside).",
       "kcal": 385,
       "p": 45,
       "f": 15,
@@ -3038,6 +3066,7 @@ const DATA = {
     {
       "name": "Chipotle-style chicken burrito bowl",
       "tag": "Burritos",
+      "keeps": "Keep the parts in separate containers: meat and rice fridge 3 to 4 days, freezer up to 2 months. Add the lettuce, salsa and avocado fresh. Reheat until steaming hot (74 C / 165 F).",
       "kcal": 495,
       "p": 39,
       "f": 13,
@@ -3064,6 +3093,7 @@ const DATA = {
     {
       "name": "Steak cheesesteak burrito",
       "tag": "Burritos",
+      "keeps": "Wrap each one in foil or parchment. Fridge: 3 days. Freezer: up to 2 months. Reheat from frozen in the microwave 2 to 3 minutes, then crisp in the air fryer 3 to 4 minutes (74 C / 165 F inside).",
       "kcal": 430,
       "p": 48,
       "f": 18,
@@ -3089,6 +3119,7 @@ const DATA = {
     {
       "name": "Chicken fajita burrito",
       "tag": "Burritos",
+      "keeps": "Wrap each one in foil or parchment. Fridge: 3 days. Freezer: up to 2 months. Reheat from frozen in the microwave 2 to 3 minutes, then crisp in the air fryer 3 to 4 minutes (74 C / 165 F inside).",
       "kcal": 387,
       "p": 43,
       "f": 14,
@@ -3112,6 +3143,7 @@ const DATA = {
     {
       "name": "Smash burger burrito",
       "tag": "Burritos",
+      "keeps": "Wrap each one in foil or parchment. Fridge: 3 days. Freezer: up to 2 months. Reheat from frozen in the microwave 2 to 3 minutes, then crisp in the air fryer 3 to 4 minutes (74 C / 165 F inside).",
       "kcal": 437,
       "p": 47,
       "f": 20,
@@ -3138,6 +3170,7 @@ const DATA = {
     {
       "name": "Buffalo chicken burrito",
       "tag": "Burritos",
+      "keeps": "Wrap each one in foil or parchment. Fridge: 3 days. Freezer: up to 2 months. Reheat from frozen in the microwave 2 to 3 minutes, then crisp in the air fryer 3 to 4 minutes (74 C / 165 F inside).",
       "kcal": 333,
       "p": 47,
       "f": 9,
@@ -3161,6 +3194,7 @@ const DATA = {
     {
       "name": "Crispy shrimp burrito",
       "tag": "Burritos",
+      "keeps": "Fridge: 2 to 3 days (shrimp). Assemble fresh, since the shrimp coating goes soft. Freezer: not recommended.",
       "kcal": 387,
       "p": 45,
       "f": 8,
@@ -3186,6 +3220,7 @@ const DATA = {
     {
       "name": "Steak and egg breakfast burrito",
       "tag": "Burritos",
+      "keeps": "Wrap each one in foil or parchment. Fridge: 3 days. Freezer: up to 2 months. Reheat from frozen in the microwave 2 to 3 minutes, then crisp in the air fryer 3 to 4 minutes (74 C / 165 F inside).",
       "kcal": 402,
       "p": 49,
       "f": 15,
@@ -3210,6 +3245,7 @@ const DATA = {
     {
       "name": "Cottage cheese chicken wrap",
       "tag": "Wraps and bowls",
+      "keeps": "Fridge: 3 days (as the tip says). Freezer: not recommended, since cottage cheese gets grainy. Reheat in a dry pan or microwave until hot (74 C / 165 F).",
       "kcal": 335,
       "p": 47,
       "f": 12,
@@ -3234,6 +3270,7 @@ const DATA = {
     {
       "name": "Taco bowl, ground chicken",
       "tag": "Wraps and bowls",
+      "keeps": "Keep the meat and rice together: fridge 3 to 4 days, freezer up to 2 months. Add the lettuce, tomato, yogurt and salsa fresh.",
       "kcal": 410,
       "p": 43,
       "f": 5,
@@ -3258,6 +3295,7 @@ const DATA = {
     {
       "name": "Teriyaki-style chicken rice bowl",
       "tag": "Wraps and bowls",
+      "keeps": "Fridge: 3 to 4 days in a sealed container. Freezer: up to 2 months, but vegetables go softer. Reheat until steaming hot (74 C / 165 F).",
       "kcal": 411,
       "p": 36,
       "f": 9,
@@ -3282,6 +3320,7 @@ const DATA = {
     {
       "name": "Greek chicken bowl",
       "tag": "Wraps and bowls",
+      "keeps": "Chicken and rice: fridge 3 to 4 days. Tzatziki and salad: keep separate (tzatziki fridge 4 days). Freezer: the chicken and rice only, up to 2 months.",
       "kcal": 306,
       "p": 38,
       "f": 13,
@@ -3306,6 +3345,7 @@ const DATA = {
     {
       "name": "Big Mac lettuce bowl",
       "tag": "Wraps and bowls",
+      "keeps": "Beef: fridge 3 to 4 days, freezer up to 3 months. Keep the lettuce, pickles and sauce separate and add fresh.",
       "kcal": 342,
       "p": 42,
       "f": 14,
@@ -3331,6 +3371,7 @@ const DATA = {
     {
       "name": "Garlic chicken and broccoli rice bowl",
       "tag": "Wraps and bowls",
+      "keeps": "Fridge: 3 to 4 days in a sealed container. Freezer: up to 2 months, but vegetables go softer. Reheat until steaming hot (74 C / 165 F).",
       "kcal": 390,
       "p": 41,
       "f": 9,
@@ -3356,6 +3397,7 @@ const DATA = {
     {
       "name": "Steak fajita bowl, cauliflower rice",
       "tag": "Wraps and bowls",
+      "keeps": "Fridge: 3 to 4 days in a sealed container. Freezer: 2 to 3 months. Reheat until steaming hot (74 C / 165 F), or eat cold and sliced.",
       "kcal": 328,
       "p": 36,
       "f": 12,
@@ -3380,6 +3422,7 @@ const DATA = {
     {
       "name": "Greek yogurt chicken salad wrap",
       "tag": "Wraps and bowls",
+      "keeps": "Chicken salad: fridge 3 days in a sealed container (a double batch is fine within that). Fill the wrap fresh so it does not go soggy. Freezer: not recommended (yogurt separates).",
       "kcal": 376,
       "p": 50,
       "f": 10,
@@ -3404,6 +3447,7 @@ const DATA = {
     {
       "name": "Strawberry protein ice cream",
       "tag": "Dessert",
+      "keeps": "Freezer: up to 2 weeks in an airtight container. It sets hard, so rest it 10 minutes or re-blend it before eating. Best made fresh.",
       "kcal": 130,
       "p": 19,
       "f": 0,
@@ -3426,6 +3470,7 @@ const DATA = {
     {
       "name": "Greek yogurt bark",
       "tag": "Dessert",
+      "keeps": "Freezer: up to 2 weeks in an airtight container, with parchment between pieces. Eat straight from the freezer.",
       "kcal": 92,
       "p": 10,
       "f": 2,
@@ -3449,6 +3494,7 @@ const DATA = {
     {
       "name": "Chocolate mousse",
       "tag": "Dessert",
+      "keeps": "Fridge: 3 days, covered. Freezer: not recommended.",
       "kcal": 124,
       "p": 20,
       "f": 1,
@@ -3470,6 +3516,7 @@ const DATA = {
     {
       "name": "Cinnamon roll yogurt bowl",
       "tag": "Dessert",
+      "keeps": "Fridge: 3 days, covered (it has cream cheese). Best made fresh. Freezer: not recommended.",
       "kcal": 159,
       "p": 20,
       "f": 2,
@@ -3492,6 +3539,7 @@ const DATA = {
     {
       "name": "Frozen yogurt strawberries",
       "tag": "Dessert",
+      "keeps": "Freezer: up to 1 week in an airtight container. Eat straight from the freezer. Fresh berries go mushy when thawed.",
       "kcal": 150,
       "p": 9,
       "f": 4,
@@ -3514,6 +3562,7 @@ const DATA = {
     {
       "name": "Chocolate banana nice cream",
       "tag": "Dessert",
+      "keeps": "Best fresh. Freezer: up to 1 week in an airtight container; re-blend or rest 10 minutes before eating.",
       "kcal": 154,
       "p": 12,
       "f": 1,
@@ -3535,6 +3584,7 @@ const DATA = {
     {
       "name": "Baked cinnamon apple with cream",
       "tag": "Dessert",
+      "keeps": "Fridge: the baked apple 3 days. Reheat 30 seconds and add the yogurt fresh. Freezer: not worth it.",
       "kcal": 169,
       "p": 10,
       "f": 0,
@@ -3557,6 +3607,7 @@ const DATA = {
     {
       "name": "Peanut butter cup yogurt",
       "tag": "Dessert",
+      "keeps": "Fridge: 3 days, covered. Freezer: not recommended.",
       "kcal": 161,
       "p": 19,
       "f": 6,
@@ -3579,6 +3630,7 @@ const DATA = {
     {
       "name": "Garlic butter sirloin bites with potatoes and broccoli",
       "tag": "Beef",
+      "keeps": "Fridge: 3 to 4 days in a sealed container. Freezer: 2 to 3 months. Reheat until steaming hot (74 C / 165 F), or eat cold and sliced.",
       "time": "25 min, one pan plus the oven",
       "fits": "A full dinner in one pan. Sirloin is lean, so one teaspoon of butter is all the fat it needs.",
       "ingredients": [
@@ -3606,6 +3658,7 @@ const DATA = {
     {
       "name": "Chimichurri sirloin with roasted peppers and cauliflower rice",
       "tag": "Beef",
+      "keeps": "Steak: fridge 3 to 4 days, freezer 2 to 3 months. Chimichurri: kept separate, fridge 4 days (the recipe tip), freezer up to 1 month in an ice cube tray. Roast the vegetables fresh if you can.",
       "time": "25 min",
       "fits": "Low carb dinner. The chimichurri adds flavour for only 1 tsp of olive oil, and leaves room for rice or potatoes if you need the carbs.",
       "ingredients": [
@@ -3632,6 +3685,7 @@ const DATA = {
     {
       "name": "Steakhouse sirloin bowl with horseradish yogurt",
       "tag": "Beef",
+      "keeps": "Steak and potato: fridge 3 to 4 days, freezer 2 to 3 months. Horseradish yogurt: kept separate, fridge 5 days. Freezer: not recommended for the sauce.",
       "time": "30 min",
       "fits": "A balanced bowl: protein, a moderate carb and almost no added fat. Good after a lifting session.",
       "ingredients": [
@@ -3659,6 +3713,7 @@ const DATA = {
     {
       "name": "Sirloin street tacos with yogurt crema",
       "tag": "Beef",
+      "keeps": "Cooked strips: fridge 3 to 4 days. Raw strips in the marinade: freeze flat in a bag up to 3 months; thaw in the fridge. Crema: kept separate, fridge 5 days.",
       "time": "25 min",
       "fits": "Three corn tortillas keep carbs in check. Good on a class day when you want a bigger, lean meal.",
       "ingredients": [
@@ -3687,6 +3742,7 @@ const DATA = {
     {
       "name": "Philly sirloin peppers and mushrooms over cauliflower rice",
       "tag": "Beef",
+      "keeps": "Fridge: 3 to 4 days in a sealed container. Freezer: 2 to 3 months. Reheat until steaming hot (74 C / 165 F), or eat cold and sliced.",
       "time": "20 min",
       "fits": "Cheesesteak flavour without the roll. The beef and the cheese make up almost all of the fat, so keep the cheese to one portion.",
       "ingredients": [
@@ -3712,6 +3768,7 @@ const DATA = {
     {
       "name": "Pan-seared top sirloin, the basic method",
       "tag": "Beef",
+      "keeps": "Whole sirloin: fridge 3 to 4 days, freezer 2 to 3 months, wrapped tightly. Slice cold for salads and bowls. Raw steak: fridge 3 to 5 days, freezer up to 6 months.",
       "time": "20 min plus 5 min rest",
       "fits": "The reference steak. Eat it with any vegetable and a starch from the meal plan, and use the doneness temperatures in the method.",
       "ingredients": [
@@ -3737,6 +3794,7 @@ const DATA = {
     {
       "name": "Beef and broccoli",
       "tag": "Beef",
+      "keeps": "Fridge: 3 to 4 days in a sealed container. Freezer: 2 to 3 months. Reheat until steaming hot (74 C / 165 F), or eat cold and sliced.",
       "time": "25 min",
       "fits": "The classic stir fry, with less sugar and oil than takeout. A good meal prep lunch for two days.",
       "ingredients": [
@@ -3763,6 +3821,7 @@ const DATA = {
     {
       "name": "Black pepper beef with snap peas and mushrooms",
       "tag": "Beef",
+      "keeps": "Fridge: 3 to 4 days in a sealed container. Freezer: 2 to 3 months. Reheat until steaming hot (74 C / 165 F), or eat cold and sliced.",
       "time": "20 min",
       "fits": "A low carb, high volume stir fry. The carbs come mostly from vegetables, so you have room for rice if you want it.",
       "ingredients": [
@@ -3789,6 +3848,7 @@ const DATA = {
     {
       "name": "Korean-style beef bowl",
       "tag": "Beef",
+      "keeps": "Fridge: 3 to 4 days in a sealed container. Freezer: 2 to 3 months. Reheat until steaming hot (74 C / 165 F), or eat cold and sliced.",
       "time": "25 min plus 15 min marinade",
       "fits": "Bulgogi flavour with less sugar. The crisp cucumber and carrot make it feel like a bigger meal.",
       "ingredients": [
@@ -3814,6 +3874,7 @@ const DATA = {
     {
       "name": "Mongolian-style beef with bok choy",
       "tag": "Beef",
+      "keeps": "Fridge: 3 to 4 days in a sealed container. Freezer: 2 to 3 months. Reheat until steaming hot (74 C / 165 F), or eat cold and sliced.",
       "time": "25 min",
       "fits": "The crisp-coated, sticky takeout style, with a lighter sauce. The cornstarch coating is what makes it work.",
       "ingredients": [
@@ -3841,6 +3902,7 @@ const DATA = {
     {
       "name": "Beef and egg fried cauliflower rice",
       "tag": "Beef",
+      "keeps": "Fridge: 3 days. Freezer: not recommended (the cauliflower rice goes soggy). Reheat in a hot, dry pan, not the microwave.",
       "time": "15 min",
       "fits": "A fast lunch that uses leftover steak. One egg and three whites keep the fat down.",
       "ingredients": [
@@ -3867,6 +3929,7 @@ const DATA = {
     {
       "name": "Low sugar stir fry sauce (makes 4 portions)",
       "tag": "Sauces",
+      "keeps": "Fridge: 5 days in a sealed jar with fresh garlic and ginger in it. Shake before use; it thickens when cold. Freezer: up to 1 month in an ice cube tray.",
       "time": "5 min",
       "fits": "One jar, four stir fries. About 50 kcal per portion, so it adds almost nothing to your day.",
       "ingredients": [
@@ -3892,6 +3955,7 @@ const DATA = {
     {
       "name": "Chick-fil-A style air fryer chicken strips",
       "tag": "Chicken",
+      "keeps": "Cooked strips: fridge 3 to 4 days, freezer up to 3 months; reheat in the air fryer 5 to 6 minutes. Breaded raw strips: freezer on a tray, then bag, up to 2 months; cook from frozen, adding 4 to 5 minutes.",
       "kcal": 400,
       "p": 64,
       "f": 7,
@@ -3924,6 +3988,532 @@ const DATA = {
         "All three are drained and mostly discarded, so they add almost nothing to the macros. The salt is what seasons and tenderizes the chicken, so do not skip it."
       ],
       "tip": "Corn flakes instead of panko: crush 15 g in a bag; it adds about 2 g carbs and gives more crunch. Macros are for one 250 g serving. The same method works in an oven at 220 C (425 F) for 18 to 20 minutes."
+    },
+    {
+      "name": "Texas Roadhouse style steak seasoning",
+      "tag": "Seasonings",
+      "keeps": "Shelf: about 6 months in an airtight jar in a cool, dark cupboard (flavour fades after that but it stays safe). Fridge and freezer: not needed. Use a dry spoon; moisture makes it clump.",
+      "kcal": 6,
+      "p": 0,
+      "f": 0,
+      "c": 1,
+      "per": "per 1 tsp, makes about 12 tsp",
+      "time": "5 min",
+      "fits": "Copycat. Works on strip, ribeye and sirloin. About 570 mg sodium per tsp (estimate), mostly from the salt.",
+      "ingredients": [
+        "1 tbsp fine salt",
+        "1 tbsp coarse black pepper",
+        "1 tbsp paprika",
+        "2 tsp garlic powder",
+        "2 tsp onion powder",
+        "1/2 tsp cayenne",
+        "1 tsp dried oregano"
+      ],
+      "steps": [
+        "Mix everything in a small jar or bowl.",
+        "Seal the jar and shake well. Store airtight in a cool cupboard for up to 6 months.",
+        "Pat the steak dry. Press in 1 tsp per 150 g raw steak, rest 10 minutes, then sear in a very hot pan or grill 3 to 5 minutes a side with 1 tsp avocado oil."
+      ],
+      "tip": "Salty and peppery, built for a hard sear. Add a little of the blend to green beans or potatoes cooked in the same pan."
+    },
+    {
+      "name": "Outback style steakhouse rub",
+      "tag": "Seasonings",
+      "keeps": "Shelf: about 6 months in an airtight jar in a cool, dark cupboard (flavour fades after that but it stays safe). Fridge and freezer: not needed. Use a dry spoon; moisture makes it clump.",
+      "kcal": 6,
+      "p": 0,
+      "f": 0,
+      "c": 1,
+      "per": "per 1 tsp, makes about 11 tsp",
+      "time": "5 min",
+      "fits": "Copycat. Milder and more savory than the Texas Roadhouse style blend. About 620 mg sodium per tsp (estimate), mostly from the salt.",
+      "ingredients": [
+        "1 tbsp fine salt",
+        "1 tbsp coarse black pepper",
+        "2 tsp paprika",
+        "2 tsp garlic powder",
+        "2 tsp onion powder",
+        "1/2 tsp cayenne",
+        "1 tsp dried parsley"
+      ],
+      "steps": [
+        "Mix everything in a small jar or bowl.",
+        "Seal the jar and shake well. Store airtight in a cool cupboard for up to 6 months.",
+        "Rub on top sirloin or strip 10 minutes before cooking, 1 tsp per 150 g raw steak."
+      ],
+      "tip": "Skip sugar so it stays low carb. If you want the sweet crust of the restaurant version, add a pinch of brown sugar to the steak and count it in MacroFactor."
+    },
+    {
+      "name": "Wingstop style Louisiana rub",
+      "tag": "Seasonings",
+      "keeps": "Shelf: about 6 months in an airtight jar in a cool, dark cupboard (flavour fades after that but it stays safe). Fridge and freezer: not needed. Use a dry spoon; moisture makes it clump.",
+      "kcal": 6,
+      "p": 0,
+      "f": 0,
+      "c": 1,
+      "per": "per 1 tsp, makes about 12 tsp",
+      "time": "5 min",
+      "fits": "Copycat. Garlicky, peppery and mildly hot. Dry rub for air-fried or baked wings or tenders. About 400 mg sodium per tsp (estimate), mostly from the salt.",
+      "ingredients": [
+        "2 tsp fine salt",
+        "1 tbsp garlic powder",
+        "2 tsp onion powder",
+        "2 tsp paprika",
+        "2 tsp coarse black pepper",
+        "1 tsp cayenne",
+        "1 tsp dried oregano",
+        "1 tsp dried parsley"
+      ],
+      "steps": [
+        "Mix everything in a small jar or bowl.",
+        "Seal the jar and shake well. Store airtight in a cool cupboard for up to 6 months.",
+        "Cook the chicken until crisp (air fryer 205 C / 400 F, 20 to 25 minutes for wings, 15 to 18 for tenders). Toss hot with 1 to 2 tsp of the blend, so it sticks."
+      ],
+      "tip": "Lemon pepper is in this section too. For a wet version, toss in a little melted beef bacon fat or avocado oil first."
+    },
+    {
+      "name": "Wingstop style Cajun rub",
+      "tag": "Seasonings",
+      "keeps": "Shelf: about 6 months in an airtight jar in a cool, dark cupboard (flavour fades after that but it stays safe). Fridge and freezer: not needed. Use a dry spoon; moisture makes it clump.",
+      "kcal": 6,
+      "p": 0,
+      "f": 0,
+      "c": 1,
+      "per": "per 1 tsp, makes about 12 tsp",
+      "time": "5 min",
+      "fits": "Copycat. Hotter and smokier than the Louisiana rub. About 400 mg sodium per tsp (estimate), mostly from the salt.",
+      "ingredients": [
+        "2 tsp fine salt",
+        "2 tsp paprika",
+        "1 tsp smoked paprika",
+        "2 tsp garlic powder",
+        "2 tsp onion powder",
+        "2 tsp cayenne",
+        "1 tsp coarse black pepper",
+        "1 tsp dried thyme",
+        "1 tsp dried oregano"
+      ],
+      "steps": [
+        "Mix everything in a small jar or bowl.",
+        "Seal the jar and shake well. Store airtight in a cool cupboard for up to 6 months.",
+        "Toss crisp hot wings or tenders with 1 to 2 tsp. Use 1/2 tsp cayenne for medium."
+      ],
+      "tip": "Mix it half and half with the Louisiana rub for a middle heat."
+    },
+    {
+      "name": "Popeyes style Cajun sparkle",
+      "tag": "Seasonings",
+      "keeps": "Shelf: about 6 months in an airtight jar in a cool, dark cupboard (flavour fades after that but it stays safe). Fridge and freezer: not needed. Use a dry spoon; moisture makes it clump.",
+      "kcal": 6,
+      "p": 0,
+      "f": 0,
+      "c": 1,
+      "per": "per 1 tsp, makes about 12 tsp",
+      "time": "5 min",
+      "fits": "Copycat. All-purpose Cajun blend for chicken, shrimp and potatoes. About 400 mg sodium per tsp (estimate), mostly from the salt.",
+      "ingredients": [
+        "2 tsp fine salt",
+        "1 tbsp paprika",
+        "2 tsp garlic powder",
+        "2 tsp onion powder",
+        "1 tsp cayenne",
+        "1 tsp white pepper",
+        "1 tsp coarse black pepper",
+        "1 tsp dried thyme",
+        "1 tsp dried oregano"
+      ],
+      "steps": [
+        "Mix everything in a small jar or bowl.",
+        "Seal the jar and shake well. Store airtight in a cool cupboard for up to 6 months.",
+        "Season 250 g chicken with 1 to 2 tsp, then coat in egg white and 15 g crushed corn flakes or panko. Air fry at 205 C (400 F), 15 to 18 minutes, flipping once."
+      ],
+      "tip": "White pepper gives the back-of-the-throat heat. Fine on shrimp (cook them 3 to 4 minutes a side)."
+    },
+    {
+      "name": "Bojangles style fried chicken seasoning",
+      "tag": "Seasonings",
+      "keeps": "Shelf: about 6 months in an airtight jar in a cool, dark cupboard (flavour fades after that but it stays safe). Fridge and freezer: not needed. Use a dry spoon; moisture makes it clump.",
+      "kcal": 6,
+      "p": 0,
+      "f": 0,
+      "c": 1,
+      "per": "per 1 tsp, makes about 12 tsp",
+      "time": "5 min",
+      "fits": "Copycat. Peppery Southern fried chicken blend with a little celery salt. About 490 mg sodium per tsp (estimate), mostly from the salt.",
+      "ingredients": [
+        "2 tsp fine salt",
+        "1 tbsp paprika",
+        "2 tsp garlic powder",
+        "2 tsp onion powder",
+        "2 tsp coarse black pepper",
+        "1/2 tsp cayenne",
+        "1 tsp dried thyme",
+        "1 tsp dried oregano",
+        "1 tsp celery salt"
+      ],
+      "steps": [
+        "Mix everything in a small jar or bowl.",
+        "Seal the jar and shake well. Store airtight in a cool cupboard for up to 6 months.",
+        "Season 250 g chicken thighs or tenders with 2 tsp, rest 20 minutes, then coat in egg white and 15 g crushed corn flakes or panko and air fry at 205 C (400 F) for 15 to 20 minutes."
+      ],
+      "tip": "Because of the celery salt it is a little saltier per teaspoon. Use the lower end of the amount if you log sodium."
+    },
+    {
+      "name": "Fried chicken 11-spice blend (KFC style)",
+      "tag": "Seasonings",
+      "keeps": "Shelf: about 6 months in an airtight jar in a cool, dark cupboard (flavour fades after that but it stays safe). Fridge and freezer: not needed. Use a dry spoon; moisture makes it clump.",
+      "kcal": 5,
+      "p": 0,
+      "f": 0,
+      "c": 1,
+      "per": "per 1 tsp, makes about 12 tsp",
+      "time": "5 min",
+      "fits": "Copycat. A popular home version with 11 spices; the restaurant recipe is secret. About 490 mg sodium per tsp (estimate), mostly from the salt.",
+      "ingredients": [
+        "1 tsp celery salt",
+        "1 1/2 tsp white pepper",
+        "2 tsp paprika",
+        "1 1/2 tsp garlic powder",
+        "1 tsp ground ginger",
+        "1 tsp dried thyme",
+        "1 tsp dried basil",
+        "1 tsp dried oregano",
+        "1 tsp dry mustard powder",
+        "2 tsp fine salt",
+        "1 1/2 tsp coarse black pepper"
+      ],
+      "steps": [
+        "Mix everything in a small jar or bowl.",
+        "Seal the jar and shake well. Store airtight in a cool cupboard for up to 6 months.",
+        "Use 2 tsp per 250 g chicken. Add to the egg white, rest the chicken 20 minutes, then coat in 15 g crushed corn flakes or panko and air fry at 205 C (400 F) for 15 to 20 minutes."
+      ],
+      "tip": "It also works in the Chick-fil-A style strips instead of the plain seasoning."
+    },
+    {
+      "name": "Chick-fil-A style breading seasoning",
+      "tag": "Seasonings",
+      "keeps": "Shelf: about 6 months in an airtight jar in a cool, dark cupboard (flavour fades after that but it stays safe). Fridge and freezer: not needed. Use a dry spoon; moisture makes it clump.",
+      "kcal": 5,
+      "p": 0,
+      "f": 0,
+      "c": 1,
+      "per": "per 1 tsp, makes about 7 tsp",
+      "time": "5 min",
+      "fits": "Copycat. Slightly sweet and mild. Made for the Chick-fil-A style air fryer chicken strips. About 690 mg sodium per tsp (estimate), mostly from the salt.",
+      "ingredients": [
+        "2 tsp fine salt",
+        "2 tsp paprika",
+        "1 tsp coarse black pepper",
+        "1 tsp garlic powder",
+        "1 tsp onion powder",
+        "1 tsp zero-calorie sweetener (granulated)"
+      ],
+      "steps": [
+        "Mix everything in a small jar or bowl.",
+        "Seal the jar and shake well. Store airtight in a cool cupboard for up to 6 months.",
+        "Use 2 tsp of this blend in place of the garlic, onion, paprika and pepper in the strips recipe."
+      ],
+      "tip": "The sweetener is optional. Leave it out if you do not want the faint sweetness."
+    },
+    {
+      "name": "Lawry's style seasoned salt",
+      "tag": "Seasonings",
+      "keeps": "Shelf: about 6 months in an airtight jar in a cool, dark cupboard (flavour fades after that but it stays safe). Fridge and freezer: not needed. Use a dry spoon; moisture makes it clump.",
+      "kcal": 5,
+      "p": 0,
+      "f": 0,
+      "c": 1,
+      "per": "per 1 tsp, makes about 7 tsp",
+      "time": "5 min",
+      "fits": "Copycat. All-purpose salt for eggs, potatoes, chicken and burgers. About 1310 mg sodium per tsp (estimate), mostly from the salt.",
+      "ingredients": [
+        "4 tsp fine salt",
+        "2 tsp paprika",
+        "1 tsp onion powder",
+        "1 tsp garlic powder",
+        "1/2 tsp turmeric"
+      ],
+      "steps": [
+        "Mix everything in a small jar or bowl.",
+        "Seal the jar and shake well. Store airtight in a cool cupboard for up to 6 months.",
+        "Use about 1/4 tsp per 100 g of meat or potatoes. It is mostly salt, so go light."
+      ],
+      "tip": "Good in the egg-white scramble in place of plain salt. Turmeric gives the golden colour."
+    },
+    {
+      "name": "Taco seasoning (low sodium)",
+      "tag": "Seasonings",
+      "keeps": "Shelf: about 6 months in an airtight jar in a cool, dark cupboard (flavour fades after that but it stays safe). Fridge and freezer: not needed. Use a dry spoon; moisture makes it clump.",
+      "kcal": 7,
+      "p": 0,
+      "f": 0,
+      "c": 1,
+      "per": "per 1 tsp, makes about 9 tsp",
+      "time": "5 min",
+      "fits": "Mix for burritos, tacos and bowls. Lower in salt than most store mixes, so taste and add salt at the end. About 250 mg sodium per tsp (estimate), mostly from the salt.",
+      "ingredients": [
+        "4 tsp chili powder",
+        "2 tsp ground cumin",
+        "1 tsp paprika",
+        "1 tsp garlic powder",
+        "1 tsp onion powder",
+        "1 tsp dried oregano",
+        "1 tsp fine salt"
+      ],
+      "steps": [
+        "Mix everything in a small jar or bowl.",
+        "Seal the jar and shake well. Store airtight in a cool cupboard for up to 6 months.",
+        "Use 2 tbsp per 450 g of ground beef or chicken, with 1/4 cup water, simmered 5 minutes. For one burrito, 1 1/2 tsp on 150 g meat."
+      ],
+      "tip": "It works on the ground beef and chicken in your meal list."
+    },
+    {
+      "name": "Wingstop style lemon pepper",
+      "tag": "Seasonings",
+      "keeps": "Shelf: 4 to 6 months in an airtight jar in a cool, dark cupboard (flavour fades after that but it stays safe). Fridge and freezer: not needed. Use a dry spoon; moisture makes it clump. Dried lemon peel can clump, so shake it.",
+      "kcal": 7,
+      "p": 0,
+      "f": 0,
+      "c": 1,
+      "per": "per 1 tsp, makes about 15 tsp",
+      "time": "5 min",
+      "fits": "Copycat. Dry lemon pepper for wings, tenders and fish. About 460 mg sodium per tsp (estimate), mostly from the salt.",
+      "ingredients": [
+        "2 tbsp dried lemon peel (or fresh zest dried in a low oven)",
+        "2 tbsp coarse black pepper",
+        "1 tbsp fine salt",
+        "1 tsp citric acid",
+        "1 tsp garlic powder",
+        "1 tsp onion powder"
+      ],
+      "steps": [
+        "Mix everything in a small jar or bowl.",
+        "Seal the jar and shake well. Store airtight in a cool cupboard for up to 6 months.",
+        "Cook the chicken until crisp (air fryer 205 C / 400 F, 20 to 25 minutes for wings, 15 to 18 for tenders). Toss hot with 1 to 2 tsp of the blend. For the wet Wingstop style, toss first in 1 tsp melted butter or avocado oil."
+      ],
+      "tip": "Dried lemon peel is sold in the spice aisle, or dry grated lemon zest in a 90 C (200 F) oven for 20 minutes. The citric acid gives the sharp sour finish; leave it out for a softer blend."
+    },
+    {
+      "name": "Ranch seasoning mix",
+      "tag": "Seasonings",
+      "keeps": "Shelf: about 6 months in an airtight jar in a cool, dark cupboard (flavour fades after that but it stays safe). Fridge and freezer: not needed. Use a dry spoon; moisture makes it clump.",
+      "kcal": 4,
+      "p": 0,
+      "f": 0,
+      "c": 1,
+      "per": "per 1 tsp, makes about 14 tsp",
+      "time": "5 min",
+      "fits": "Copycat of the dry packet mix. Use on chicken, potatoes, popcorn or stir into Greek yogurt. About 350 mg sodium per tsp (estimate), mostly from the salt.",
+      "ingredients": [
+        "1 tbsp dried parsley",
+        "1 tbsp dried dill weed",
+        "1 tbsp dried chives",
+        "2 tsp garlic powder",
+        "2 tsp onion powder",
+        "1 tsp coarse black pepper",
+        "2 tsp fine salt"
+      ],
+      "steps": [
+        "Mix everything in a small jar or bowl.",
+        "Seal the jar and shake well. Store airtight in a cool cupboard for up to 6 months.",
+        "Dry ranch: toss 1 to 2 tsp on 250 g chicken before air frying. Dip: stir 1 1/2 tsp into 170 g nonfat Greek yogurt with a splash of water, chill 20 minutes."
+      ],
+      "tip": "The yogurt dip is a fuller-flavoured version of your Greek yogurt ranch in Sauces."
+    },
+    {
+      "name": "Nashville hot dry rub",
+      "tag": "Seasonings",
+      "keeps": "Shelf: about 6 months in an airtight jar in a cool, dark cupboard (flavour fades after that but it stays safe). Fridge and freezer: not needed. Use a dry spoon; moisture makes it clump.",
+      "kcal": 7,
+      "p": 0,
+      "f": 0,
+      "c": 1,
+      "per": "per 1 tsp, makes about 10 tsp",
+      "time": "5 min",
+      "fits": "Copycat. Very hot. For fried chicken tenders, sandwiches and wings. About 240 mg sodium per tsp (estimate), mostly from the salt.",
+      "ingredients": [
+        "4 tsp cayenne",
+        "2 tsp paprika",
+        "1 tsp chili powder",
+        "1 tsp garlic powder",
+        "1 tsp onion powder",
+        "1 tsp coarse black pepper",
+        "1/2 tsp ground cumin",
+        "1 tsp fine salt"
+      ],
+      "steps": [
+        "Mix everything in a small jar or bowl.",
+        "Seal the jar and shake well. Store airtight in a cool cupboard for up to 6 months.",
+        "Mix 2 tsp of the blend with 1 tbsp hot oil or melted butter into a paste, brush over crisp hot chicken. Dry works too: toss 1 tsp per 250 g."
+      ],
+      "tip": "Start with half the cayenne if you are not used to the heat. Wash hands before touching your face."
+    },
+    {
+      "name": "Montreal steak seasoning",
+      "tag": "Seasonings",
+      "keeps": "Shelf: about 6 months in an airtight jar in a cool, dark cupboard (flavour fades after that but it stays safe). Fridge and freezer: not needed. Use a dry spoon; moisture makes it clump.",
+      "kcal": 6,
+      "p": 0,
+      "f": 0,
+      "c": 1,
+      "per": "per 1 tsp, makes about 11 tsp",
+      "time": "5 min",
+      "fits": "Copycat of the grocery-store blend. Salty and peppery with a coriander and dill note. About 620 mg sodium per tsp (estimate), mostly from the salt.",
+      "ingredients": [
+        "1 tbsp coarse black pepper",
+        "1 tbsp fine salt",
+        "2 tsp paprika",
+        "2 tsp garlic powder",
+        "1 tsp onion powder",
+        "1 tsp ground coriander",
+        "1 tsp dried dill weed",
+        "1/2 tsp red pepper flakes"
+      ],
+      "steps": [
+        "Mix everything in a small jar or bowl.",
+        "Seal the jar and shake well. Store airtight in a cool cupboard for up to 6 months.",
+        "Use 1 tsp per 150 g raw steak or burger. Pat dry, press in, rest 10 minutes, then sear or grill."
+      ],
+      "tip": "Crush the coriander seed in a bag if you have whole seed. Works on pork chops and salmon too."
+    },
+    {
+      "name": "Garlic Parmesan dry seasoning (Wingstop style)",
+      "tag": "Seasonings",
+      "keeps": "Fridge: 2 weeks in a sealed jar (it has real cheese). Freezer: up to 3 months; shake before use. Shelf: not recommended.",
+      "kcal": 8,
+      "p": 0,
+      "f": 0,
+      "c": 1,
+      "per": "per 1 tsp, makes about 10 tsp",
+      "time": "5 min",
+      "fits": "Copycat. Savory and cheesy for wings, tenders and roasted broccoli. Contains real cheese, so it adds a little protein and fat. About 140 mg sodium per tsp (estimate), from the salt and cheese.",
+      "ingredients": [
+        "2 tbsp shelf-stable grated Parmesan",
+        "2 tsp garlic powder",
+        "2 tsp dried parsley",
+        "1 tsp onion powder",
+        "1/2 tsp coarse black pepper",
+        "1/2 tsp fine salt"
+      ],
+      "steps": [
+        "Mix everything in a small jar or bowl.",
+        "Seal the jar and shake well. Store airtight in a cool cupboard for up to 6 months.",
+        "Toss crisp hot chicken with 1 to 2 tsp of the blend while still hot so it sticks."
+      ],
+      "tip": "The Parmesan makes this blend perishable. Keep it in the fridge in a sealed jar, up to 2 weeks."
+    },
+    {
+      "name": "Fajita seasoning",
+      "tag": "Seasonings",
+      "keeps": "Shelf: about 6 months in an airtight jar in a cool, dark cupboard (flavour fades after that but it stays safe). Fridge and freezer: not needed. Use a dry spoon; moisture makes it clump.",
+      "kcal": 6,
+      "p": 0,
+      "f": 0,
+      "c": 1,
+      "per": "per 1 tsp, makes about 10 tsp",
+      "time": "5 min",
+      "fits": "Copycat of the restaurant fajita style. For chicken, steak, shrimp and peppers. About 480 mg sodium per tsp (estimate), mostly from the salt.",
+      "ingredients": [
+        "2 tsp chili powder",
+        "2 tsp ground cumin",
+        "2 tsp paprika",
+        "1 tsp garlic powder",
+        "1 tsp onion powder",
+        "1 tsp dried oregano",
+        "2 tsp fine salt",
+        "1/2 tsp cayenne"
+      ],
+      "steps": [
+        "Mix everything in a small jar or bowl.",
+        "Seal the jar and shake well. Store airtight in a cool cupboard for up to 6 months.",
+        "Use 1 1/2 tsp per 150 g raw meat plus 100 g sliced peppers and onion. Cook in a very hot pan with 1 tsp avocado oil, 4 to 6 minutes."
+      ],
+      "tip": "Squeeze of lime at the end if you like. Works for the burrito and bowl recipes."
+    },
+    {
+      "name": "Greek gyro seasoning",
+      "tag": "Seasonings",
+      "keeps": "Shelf: about 6 months in an airtight jar in a cool, dark cupboard (flavour fades after that but it stays safe). Fridge and freezer: not needed. Use a dry spoon; moisture makes it clump.",
+      "kcal": 5,
+      "p": 0,
+      "f": 0,
+      "c": 1,
+      "per": "per 1 tsp, makes about 11 tsp",
+      "time": "5 min",
+      "fits": "Copycat. For chicken or beef gyro bowls, skewers and roasted potatoes. About 430 mg sodium per tsp (estimate), mostly from the salt.",
+      "ingredients": [
+        "1 tbsp dried oregano",
+        "2 tsp garlic powder",
+        "2 tsp onion powder",
+        "1 tsp dried thyme",
+        "1 tsp dried dill weed",
+        "1 tsp dried marjoram",
+        "2 tsp fine salt",
+        "1 tsp coarse black pepper"
+      ],
+      "steps": [
+        "Mix everything in a small jar or bowl.",
+        "Seal the jar and shake well. Store airtight in a cool cupboard for up to 6 months.",
+        "Use 2 tsp per 250 g chicken or sirloin strips, with 1 tsp avocado oil. Air fry or grill, then serve with tzatziki."
+      ],
+      "tip": "Pairs with the tzatziki in Sauces and the Greek chicken skewers."
+    },
+    {
+      "name": "Old Bay style seafood seasoning",
+      "tag": "Seasonings",
+      "keeps": "Shelf: about 6 months in an airtight jar in a cool, dark cupboard (flavour fades after that but it stays safe). Fridge and freezer: not needed. Use a dry spoon; moisture makes it clump.",
+      "kcal": 5,
+      "p": 0,
+      "f": 0,
+      "c": 1,
+      "per": "per 1 tsp, makes about 7 tsp",
+      "time": "5 min",
+      "fits": "Copycat. For shrimp, salmon, potatoes and corn. About 350 mg sodium per tsp (estimate), mostly from the salt.",
+      "ingredients": [
+        "2 tsp celery salt",
+        "2 tsp paprika",
+        "1 tsp coarse black pepper",
+        "1/2 tsp cayenne",
+        "1 tsp dry mustard powder",
+        "1 tsp ground bay leaf",
+        "1/2 tsp ground ginger",
+        "1/4 tsp allspice",
+        "1/4 tsp nutmeg",
+        "1/4 tsp ground cloves"
+      ],
+      "steps": [
+        "Mix everything in a small jar or bowl.",
+        "Seal the jar and shake well. Store airtight in a cool cupboard for up to 6 months.",
+        "Use 1 tsp per 150 g shrimp or salmon. Shrimp: 2 to 3 minutes a side in a hot pan. Salmon: 205 C (400 F) for 10 to 12 minutes."
+      ],
+      "tip": "The celery salt makes it salty, so skip extra salt."
+    },
+    {
+      "name": "Chipotle style adobo chicken rub",
+      "tag": "Seasonings",
+      "keeps": "Shelf: about 6 months in an airtight jar in a cool, dark cupboard (flavour fades after that but it stays safe). Fridge and freezer: not needed. Use a dry spoon; moisture makes it clump.",
+      "kcal": 7,
+      "p": 0,
+      "f": 0,
+      "c": 1,
+      "per": "per 1 tsp, makes about 10 tsp",
+      "time": "5 min",
+      "fits": "Copycat. Smoky and medium hot, like the grilled chicken in a burrito bowl. About 460 mg sodium per tsp (estimate), mostly from the salt.",
+      "ingredients": [
+        "1 tbsp chipotle chili powder",
+        "2 tsp paprika",
+        "1 tsp ground cumin",
+        "1 tsp dried oregano",
+        "2 tsp garlic powder",
+        "1 tsp onion powder",
+        "2 tsp fine salt"
+      ],
+      "steps": [
+        "Mix everything in a small jar or bowl.",
+        "Seal the jar and shake well. Store airtight in a cool cupboard for up to 6 months.",
+        "Mix 2 tsp with 1 tsp avocado oil and 1 tsp white vinegar; coat 250 g chicken thighs, marinate 30 minutes, grill or air fry at 205 C (400 F) for 15 to 18 minutes."
+      ],
+      "tip": "Add 1 tbsp of the blend to rice or beans for a bowl."
     }
   ],
   "stores": [
@@ -3968,8 +4558,7 @@ const DATA = {
         "[[Canned black beans|https://www.walmart.com/search?q=canned+black+beans]], 1 can, plus [[salsa|https://www.walmart.com/search?q=salsa]], hot sauce and spices",
         "[[Chobani vanilla Greek yogurt (nonfat or Zero Sugar)|https://www.walmart.com/search?q=chobani+vanilla+greek+yogurt]], 1.5 kg a week, if Costco/Sam's does not have it (the 32 oz tubs are cheaper than cups; Zero Sugar cups travel better)",
         "[[Chicken tenderloins|https://www.walmart.com/search?q=chicken+tenderloins]], 500 g for the hot honey tenders (or buy at Costco/Sam's)",
-        "Recipe extras (optional): [[plain corn flakes|https://www.walmart.com/search?q=plain+corn+flakes]], [[honey|https://www.walmart.com/search?q=honey]], [[hot sauce|https://www.walmart.com/search?q=frank%27s+hot+sauce]], [[chipotle in adobo|https://www.walmart.com/search?q=chipotle+in+adobo]], [[low-sugar marinara|https://www.walmart.com/search?q=low+sugar+marinara]], [[2% cottage cheese|https://www.walmart.com/search?q=2%25+cottage+cheese]]",
-        "Recipe extras, part 2 (optional): [[low-carb tortillas|https://www.walmart.com/search?q=low+carb+tortillas]], [[feta|https://www.walmart.com/search?q=feta+cheese]], [[unsweetened cocoa|https://www.walmart.com/search?q=unsweetened+cocoa+powder]], [[light cream cheese|https://www.walmart.com/search?q=light+cream+cheese]], [[bread and butter pickles (no dill)|https://www.walmart.com/search?q=bread+and+butter+pickles]], [[coleslaw mix|https://www.walmart.com/search?q=coleslaw+mix]] (fish tacos only), [[lemon|https://www.walmart.com/search?q=lemon]] (lemon salmon only, optional), [[cauliflower rice|https://www.walmart.com/search?q=cauliflower+rice]]"
+        "Recipe extras (optional): see Recipe staples and Recipe shopping list further down this tab for the sauces, spices, produce and other items the recipes use."
       ]
     },
     {
@@ -3981,3 +4570,136 @@ const DATA = {
   ],
   "medical": "Medical note: this is general guidance, not medical advice. If you have a medical condition or take medications, check with a doctor before starting."
 };
+
+/* ---- Recipe shopping table (added for the Groceries tab) ----
+   One row per thing you might buy for a recipe. app.js reads each recipe's
+   ingredient lines and matches them against "re" (a pattern, ignoring case); "no"
+   is a pattern that rules a line out. s = store (0 Costco/Sam's, 1 H Mart, 2 Walmart),
+   c = aisle group, g = add up the gram weights, wk = also on the weekly list.
+   The groups in the GFX list in app.js form the "Recipe staples" block (keep these
+   at home); everything else is bought fresh for the recipes you pick.
+   If a recipe ingredient is missing from the generated list, add a row here. */
+DATA.grocItems = [
+ {id:"cten",n:"Chicken tenderloins",s:0,c:"Meat and fish",re:/chicken tenderloin/i,g:1,wk:1},
+ {id:"cbr",n:"Chicken breast",s:0,c:"Meat and fish",re:/chicken breast/i,no:/ground chicken/i,g:1},
+ {id:"cth",q:"boneless skinless chicken thighs",n:"Chicken thighs, boneless skinless",s:0,c:"Meat and fish",re:/chicken thigh/i,g:1,wk:1},
+ {id:"gch",q:"extra lean ground chicken breast",n:"Extra-lean ground chicken breast",s:2,c:"Meat and fish",re:/ground chicken/i,g:1,wk:1},
+ {id:"gbf",q:"lean ground beef",n:"93/7 lean ground beef",s:2,c:"Meat and fish",re:/ground beef/i,g:1,wk:1},
+ {id:"sir",q:"top sirloin steak",n:"Top sirloin steak",s:0,c:"Meat and fish",re:/sirloin/i,no:/stir fry strips/i,g:1,wk:1},
+ {id:"bsf",q:"beef stir fry strips",n:"Beef stir fry strips (sirloin or flank)",s:0,c:"Meat and fish",re:/stir fry strips/i,g:1},
+ {id:"shr",q:"raw peeled shrimp",n:"Raw peeled shrimp",s:0,c:"Meat and fish",re:/shrimp/i,g:1,wk:1},
+ {id:"sal",q:"atlantic salmon",n:"Atlantic salmon",s:0,c:"Meat and fish",re:/salmon/i,g:1,wk:1},
+ {id:"cod",n:"Cod fillets",s:2,c:"Meat and fish",re:/\bcod\b/i,g:1},
+ {id:"egg",n:"Eggs",s:0,c:"Dairy and eggs",re:/\begg(?! white)/i,wk:1},
+ {id:"ewh",n:"Liquid egg whites",s:0,c:"Dairy and eggs",re:/egg white/i,g:1,wk:1},
+ {id:"cc",q:"cottage cheese",n:"2% cottage cheese",s:2,c:"Dairy and eggs",re:/cottage cheese/i,g:1},
+ {id:"moz",n:"Part-skim mozzarella",s:2,c:"Dairy and eggs",re:/mozzarella/i,g:1},
+ {id:"feta",n:"Feta",s:2,c:"Dairy and eggs",re:/\bfeta\b/i,g:1},
+ {id:"lcc",n:"Light cream cheese",s:2,c:"Dairy and eggs",re:/cream cheese/i,g:1},
+ {id:"rom",n:"Romaine",s:2,c:"Produce",re:/romaine/i,g:1},
+ {id:"lett",n:"Lettuce",s:2,c:"Produce",re:/lettuce/i,g:1},
+ {id:"bp",n:"Bell peppers",s:2,c:"Produce",re:/bell pepper|peppers|onion and pepper|pepper strips/i,g:1},
+ {id:"onion",n:"Onion",s:2,c:"Produce",re:/onion(?! powder)/i,no:/green onion/i,g:1},
+ {id:"gon",n:"Green onion",s:1,c:"Produce",re:/green onion/i,g:1},
+ {id:"cuc",n:"Cucumber",s:2,c:"Produce",re:/cucumber/i,g:1},
+ {id:"tom",n:"Tomato",s:2,c:"Produce",re:/tomato/i,g:1},
+ {id:"zuc",n:"Zucchini",s:2,c:"Produce",re:/zucchini/i,g:1},
+ {id:"app",n:"Apples",s:2,c:"Produce",re:/\bapple(?! cider)/i,g:1},
+ {id:"lime",n:"Limes",s:2,c:"Produce",re:/\blime\b/i},
+ {id:"lem",n:"Lemon",s:2,c:"Produce",re:/lemon wedge/i},
+ {id:"mush",n:"Mushrooms",s:2,c:"Produce",re:/mushroom/i,g:1},
+ {id:"snap",n:"Sugar snap peas",s:2,c:"Produce",re:/snap peas/i,g:1},
+ {id:"bok",n:"Baby bok choy",s:1,c:"Produce",re:/bok choy/i,g:1},
+ {id:"car",n:"Carrots",s:2,c:"Produce",re:/carrot/i,no:/peas and carrots/i,g:1},
+ {id:"gin",n:"Fresh ginger",s:1,c:"Produce",re:/ginger/i,no:/ground ginger/i},
+ {id:"fpar",n:"Fresh parsley",s:2,c:"Produce",re:/parsley/i,no:/dried/i,g:1},
+ {id:"cil",n:"Fresh cilantro",s:2,c:"Produce",re:/cilantro/i},
+ {id:"cel",n:"Celery",s:2,c:"Produce",re:/^celery,/i},
+ {id:"gar",n:"Garlic",s:2,c:"Produce",re:/garlic(?! powder)/i},
+ {id:"avo",n:"Avocado",s:2,c:"Produce",re:/\bavocado(?! oil)/i,g:1},
+ {id:"swp",n:"Sweet potato",s:1,c:"Produce",re:/sweet potato/i,g:1,wk:1},
+ {id:"bpot",n:"Baby potatoes",s:2,c:"Produce",re:/baby potatoes/i,g:1},
+ {id:"brc",n:"Broccoli",s:0,c:"Produce",re:/broccoli/i,g:1,wk:1},
+ {id:"asp",n:"Asparagus",s:0,c:"Produce",re:/asparagus/i,g:1,wk:1},
+ {id:"grb",n:"Green beans",s:1,c:"Produce",re:/green beans/i,g:1,wk:1},
+ {id:"slaw",q:"coleslaw mix",n:"Coleslaw or shredded cabbage mix",s:2,c:"Produce",re:/cabbage slaw|coleslaw/i,g:1},
+ {id:"str",n:"Strawberries",s:0,c:"Produce",re:/strawberries/i,g:1,wk:1},
+ {id:"ban",n:"Bananas",s:0,c:"Produce",re:/banana/i,g:1,wk:1},
+ {id:"blu",n:"Blueberries",s:2,c:"Produce",re:/blueberries/i,g:1},
+ {id:"cfr",n:"Cauliflower rice",s:2,c:"Frozen, rice and tortillas",re:/cauliflower rice/i,g:1},
+ {id:"fmv",n:"Frozen mixed vegetables",s:2,c:"Frozen, rice and tortillas",re:/frozen mixed veg/i,g:1},
+ {id:"fpc",n:"Frozen peas and carrots",s:2,c:"Frozen, rice and tortillas",re:/peas and carrots/i,g:1},
+ {id:"rice",q:"jasmine rice",n:"Rice (white or jasmine)",s:1,c:"Frozen, rice and tortillas",re:/cooked (jasmine )?rice|jasmine rice/i,wk:1},
+ {id:"lct",q:"low carb tortillas",n:"Low-carb tortillas",s:2,c:"Frozen, rice and tortillas",re:/low-carb tortilla/i,wk:1},
+ {id:"ctor",n:"Small corn tortillas",s:2,c:"Frozen, rice and tortillas",re:/corn tortilla/i},
+ {id:"gy",q:"chobani plain nonfat greek yogurt",n:"Chobani plain nonfat Greek yogurt",s:0,c:"Dry, canned and fridge keepers",re:/greek yogurt|chobani|nonfat greek/i,g:1},
+ {id:"par",q:"grated parmesan",n:"Grated Parmesan (shelf-stable)",s:2,c:"Dry, canned and fridge keepers",re:/parmesan/i},
+ {id:"but",n:"Butter",s:2,c:"Dry, canned and fridge keepers",re:/\bbutter\b/i,no:/peanut butter/i},
+ {id:"pb",n:"Peanut butter",s:2,c:"Dry, canned and fridge keepers",re:/peanut butter/i},
+ {id:"tun",q:"canned tuna in water",n:"Canned tuna in water",s:2,c:"Dry, canned and fridge keepers",re:/canned tuna/i},
+ {id:"bbn",n:"Canned black beans",s:2,c:"Dry, canned and fridge keepers",re:/black beans/i,wk:1},
+ {id:"cf",n:"Plain corn flakes",s:2,c:"Dry, canned and fridge keepers",re:/corn flakes/i},
+ {id:"pan",n:"Panko breadcrumbs",s:2,c:"Dry, canned and fridge keepers",re:/panko/i},
+ {id:"flo",n:"Flour",s:2,c:"Dry, canned and fridge keepers",re:/\bflour\b/i},
+ {id:"cs",n:"Cornstarch",s:2,c:"Dry, canned and fridge keepers",re:/cornstarch/i},
+ {id:"hon",n:"Honey",s:2,c:"Sauces and condiments",re:/honey/i},
+ {id:"hs",n:"Hot sauce (Frank's or Cholula)",q:"hot sauce",s:2,c:"Sauces and condiments",re:/hot sauce/i},
+ {id:"chip",n:"Chipotle peppers in adobo",s:2,c:"Sauces and condiments",re:/chipotle in adobo/i},
+ {id:"mar",n:"Low-sugar marinara",s:2,c:"Sauces and condiments",re:/marinara/i},
+ {id:"sals",n:"Salsa",s:2,c:"Sauces and condiments",re:/salsa/i,wk:1},
+ {id:"pick",n:"Pickles (bread and butter or dill)",q:"pickles",s:2,c:"Sauces and condiments",re:/pickles/i},
+ {id:"mus",n:"Yellow mustard",s:2,c:"Sauces and condiments",re:/mustard/i,no:/dry mustard|dijon/i},
+ {id:"dij",n:"Dijon mustard",s:2,c:"Sauces and condiments",re:/dijon/i},
+ {id:"ket",n:"Ketchup",s:2,c:"Sauces and condiments",re:/ketchup/i},
+ {id:"bbq",n:"BBQ sauce",s:2,c:"Sauces and condiments",re:/bbq sauce/i},
+ {id:"wor",n:"Worcestershire sauce",s:2,c:"Sauces and condiments",re:/worcestershire/i},
+ {id:"sri",n:"Sriracha",s:2,c:"Sauces and condiments",re:/sriracha/i},
+ {id:"hoi",n:"Hoisin sauce",s:1,c:"Sauces and condiments",re:/hoisin/i},
+ {id:"hor",n:"Prepared horseradish",s:2,c:"Sauces and condiments",re:/horseradish/i},
+ {id:"soy",n:"Low-sodium soy sauce",s:1,c:"Sauces and condiments",re:/soy sauce/i,wk:1},
+ {id:"avoil",n:"Avocado oil",s:0,c:"Oils and vinegars",re:/avocado oil/i,wk:1},
+ {id:"olv",n:"Olive oil",s:0,c:"Oils and vinegars",re:/olive/i},
+ {id:"seso",n:"Toasted sesame oil",s:1,c:"Oils and vinegars",re:/sesame oil/i},
+ {id:"wv",n:"White vinegar",s:2,c:"Oils and vinegars",re:/white vinegar/i},
+ {id:"acv",n:"Apple cider vinegar",s:2,c:"Oils and vinegars",re:/apple cider vinegar/i},
+ {id:"rwv",n:"Red wine vinegar",s:2,c:"Oils and vinegars",re:/red wine vinegar/i},
+ {id:"rv",n:"Rice vinegar",s:1,c:"Oils and vinegars",re:/rice vinegar/i},
+ {id:"coc",n:"Unsweetened cocoa powder",s:2,c:"Baking and sweet",re:/cocoa/i},
+ {id:"dch",n:"Dark chocolate chips",s:2,c:"Baking and sweet",re:/dark chocolate/i},
+ {id:"van",n:"Vanilla extract",s:2,c:"Baking and sweet",re:/vanilla/i},
+ {id:"swt",n:"Zero-calorie sweetener",s:2,c:"Baking and sweet",re:/sweetener/i},
+ {id:"ses",n:"Sesame seeds",s:1,c:"Baking and sweet",re:/sesame seeds/i},
+ {id:"cin",q:"ground cinnamon",n:"Ground cinnamon",s:2,c:"Baking and sweet",re:/cinnamon/i},
+ {id:"gp",n:"Garlic powder",s:0,c:"Spices",re:/garlic powder/i},
+ {id:"op",n:"Onion powder",s:0,c:"Spices",re:/onion powder/i},
+ {id:"pap",n:"Paprika",s:0,c:"Spices",re:/paprika/i,no:/smoked paprika/i},
+ {id:"spap",n:"Smoked paprika",s:2,c:"Spices",re:/smoked paprika/i},
+ {id:"cum",n:"Ground cumin",s:0,c:"Spices",re:/cumin/i},
+ {id:"chp",n:"Chili powder",s:0,c:"Spices",re:/chili powder/i,no:/chipotle chili powder/i},
+ {id:"chpc",n:"Chipotle chili powder",s:2,c:"Spices",re:/chipotle chili powder/i},
+ {id:"chf",q:"red pepper flakes",n:"Red pepper (chili) flakes",s:2,c:"Spices",re:/chili flakes|red pepper flakes/i},
+ {id:"cay",n:"Cayenne pepper",s:2,c:"Spices",re:/cayenne/i},
+ {id:"blk",q:"coarse black pepper",n:"Black pepper (coarse)",s:0,c:"Spices",re:/black pepper/i},
+ {id:"salt",n:"Fine salt",s:0,c:"Spices",re:/fine salt/i},
+ {id:"ore",n:"Dried oregano",s:2,c:"Spices",re:/oregano/i},
+ {id:"thy",n:"Dried thyme",s:2,c:"Spices",re:/thyme/i},
+ {id:"wp",n:"White pepper",s:2,c:"Spices",re:/white pepper/i},
+ {id:"cels",n:"Celery salt",s:2,c:"Spices",re:/celery salt/i},
+ {id:"dm",n:"Dry mustard powder",s:2,c:"Spices",re:/dry mustard/i},
+ {id:"dill",n:"Dried dill weed",s:2,c:"Spices",re:/dried dill/i},
+ {id:"cor",n:"Ground coriander",s:2,c:"Spices",re:/coriander/i},
+ {id:"tur",n:"Turmeric",s:2,c:"Spices",re:/turmeric/i},
+ {id:"cit",n:"Citric acid",s:2,c:"Spices",re:/citric acid/i},
+ {id:"dlp",n:"Dried lemon peel",s:2,c:"Spices",re:/dried lemon peel/i},
+ {id:"dpar",n:"Dried parsley",s:2,c:"Spices",re:/dried parsley|chives or parsley/i},
+ {id:"chiv",n:"Dried chives",s:2,c:"Spices",re:/chives/i},
+ {id:"bas",n:"Dried basil",s:2,c:"Spices",re:/basil/i},
+ {id:"gg",n:"Ground ginger",s:2,c:"Spices",re:/ground ginger/i},
+ {id:"alls",n:"Allspice",s:2,c:"Spices",re:/allspice/i},
+ {id:"bay",n:"Ground bay leaf",s:2,c:"Spices",re:/bay leaf/i},
+ {id:"marj",n:"Dried marjoram",s:2,c:"Spices",re:/marjoram/i},
+ {id:"nut",n:"Nutmeg",s:2,c:"Spices",re:/nutmeg/i},
+ {id:"clo",n:"Ground cloves",s:2,c:"Spices",re:/ground cloves/i},
+ {id:"ita",n:"Italian seasoning",s:2,c:"Spices",re:/italian seasoning/i},
+ {id:"tac",n:"Taco seasoning (or make the low-sodium blend)",q:"taco seasoning",s:2,c:"Spices",re:/taco seasoning/i}
+];
