@@ -3888,6 +3888,42 @@ const DATA = {
       "f": 2,
       "c": 7,
       "per": "per serving, serves 4"
+    },
+    {
+      "name": "Chick-fil-A style air fryer chicken strips",
+      "tag": "Chicken",
+      "kcal": 400,
+      "p": 64,
+      "f": 7,
+      "c": 17,
+      "per": "per serving, serves 1",
+      "time": "25 min plus 30 min brine",
+      "fits": "High protein. Low fat. Works as a meal. Pair with the Chick-fil-A style sauce (see Sauces).",
+      "ingredients": [
+        "250 g chicken tenderloins",
+        "Brine: pick one of the three under Brine options (dill, vinegar or yogurt)",
+        "1 egg white",
+        "15 g panko (or 15 g crushed corn flakes)",
+        "8 g flour (1 tbsp)",
+        "1/2 tsp each garlic powder, onion powder, paprika, black pepper",
+        "Pinch of zero-calorie sweetener (optional)",
+        "Olive or avocado oil spray"
+      ],
+      "steps": [
+        "Toss the chicken with the brine in a bowl or zip bag. Chill for 30 to 60 minutes, then drain and pat dry.",
+        "Whisk the egg white in one bowl. In a second bowl mix the panko, flour, sweetener and seasonings.",
+        "Dip each strip in the egg white, then press it into the crumb mix so it sticks all over.",
+        "Lay the strips in one layer in the air fryer without crowding. Spray lightly with oil.",
+        "Cook at 205 C (400 F) for 15 to 20 minutes, flipping halfway, until the thickest strip reaches 74 C (165 F)."
+      ],
+      "subsTitle": "Brine options (dill or no dill)",
+      "subs": [
+        "Dill (the original, closest to Chick-fil-A): 1/3 cup dill pickle juice plus 2 tbsp unsweetened almond milk.",
+        "No dill, vinegar brine: 1/4 cup unsweetened almond milk, 1/4 cup water, 2 tbsp white vinegar and 3/4 tsp salt.",
+        "No dill, yogurt brine (gentlest on the meat): 1/4 cup Chobani plain nonfat Greek yogurt, 1/4 cup water and 3/4 tsp salt. Wipe most of it off before coating.",
+        "All three are drained and mostly discarded, so they add almost nothing to the macros. The salt is what seasons and tenderizes the chicken, so do not skip it."
+      ],
+      "tip": "Corn flakes instead of panko: crush 15 g in a bag; it adds about 2 g carbs and gives more crunch. Macros are for one 250 g serving. The same method works in an oven at 220 C (425 F) for 18 to 20 minutes."
     }
   ],
   "stores": [
