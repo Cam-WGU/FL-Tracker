@@ -93,3 +93,8 @@ version, raise the number in `index.html`, for example `app.js?v=1` to
 - Both read DATA.grocItems at the end of data.js. Each row: id, n (name), s (0 Costco/Sam's, 1 H Mart, 2 Walmart), c (group), re (pattern matched against recipe ingredient lines), no (pattern that rules a line out), g (add up grams), wk (also on the weekly list), q (search words for the store link).
 - A recipe ingredient missing from the generated list means no row matches it: add a row. Salt, pepper, water and oil spray are skipped on purpose.
 - Picked recipes (S.gpick) and list ticks (S.gx) sync; sync.js v7.
+
+## Extra and warm-up sets, wording by exercise (Dec 2026)
+- Lifts tab: each exercise has + Warm-up set / + Extra set buttons (and - to remove the last). Counts are saved per exercise per week in S.xs (synced, sync.js v8); warm-up numbers are in S.lifts under keys starting "u". Warm-ups are not counted in the "sets logged" bar; extra sets are.
+- exKind() in app.js sorts exercises into time (planks, holds, wall sit: Time (sec) plus weight), leg (Reps per leg), core (per side) and arm (Reps per arm). Edit its patterns to reclassify an exercise.
+- Added recipes: Birria tacos, Zaxby's style, Cane's style and Nashville hot chicken paste blends (pushed onto DATA.trendyRecipes at the end of data.js).

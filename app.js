@@ -65,7 +65,8 @@ const NAV=['home',['Train',['week','cal','lifts','warm']],['Food',['meals','reci
 let S={wt:'five',wk:1,prog:{five:'five1',two:'two',three:'three'},sess:{},lifts:{},groc:{},gpick:{},gx:{},weights:[]};
 try{const raw=localStorage.getItem('flp_streamlined_v1');if(raw)S=Object.assign(S,JSON.parse(raw))}catch(e){}
 S.done=S.done||{};
-S.sides=S.sides||{}; // per-exercise override of the 'Reps per arm' setting (see renderLifts)
+S.sides=S.sides||{};S.xs=S.xs||{}; // extra and warm-up set counts: 'x|'+key and 'w|'+key
+ // per-exercise override of the 'Reps per arm' setting (see renderLifts)
 S.exnote=S.exnote||{}; // changed / skipped / substituted exercises (see renderLifts)
 S.warm=S.warm||{};   // warm-ups marked done: {'YYYY-MM-DD|routine id': 1} (see renderWarm)
 S.waist=S.waist||[]; // waist measurements as {d: date, w: inches} (Tracking tab)
@@ -315,10 +316,12 @@ function exParts(e){return e.parts&&e.parts.length?e.parts:[null]}
 function sfx(pi){return pi?String(pi+1):''}              // '' for the first part, '2' for the second
 function sideKey(p,s,i){return p.id+'|'+s.name+'|'+i}
 function isSide(p,s,i,e){const v=S.sides[sideKey(p,s,i)];return v===undefined?!!e.side:!!v}
-function setText(x,pi,side){                              // "40 x 10"  or  "20 x 12/11" (left/right)
+function exKind(n){return /plank|hold|wall sit/i.test(n)?'time':/hanging|dead bug|crunch|snow angel/i.test(n)?'core':/squat|lunge|leg|calf|romanian|deadlift|hip thrust|glute|step-up|hamstring|good morning|bridge/i.test(n)?'leg':'arm'}   // time = planks and holds; leg; core; arm (everything else)
+function sideWord(k){return k==='leg'?'leg':k==='arm'?'arm':'side'}
+function setText(x,pi,side,tm){                              // "40 x 10"  or  "20 x 12/11" (left/right)
  const f=sfx(pi),w=x['w'+f],r=x['r'+f],rr=x['rr'+f];
  if(!(w||r||(side&&rr)))return '';
- return (w||'?')+' x '+(side?((r||'?')+'/'+(rr||'?')):(r||'?'));
+ return (w||'?')+(tm?' lb for ':' x ')+(side?((r||'?')+'/'+(rr||'?')):(r||'?'))+(tm?' s':'');
 }
 // Exercise status helpers. S.exnote[lk(...)] = {st, n, sub}; absent = done as planned.
 const ST_LABEL={changed:'Changed',skipped:'Skipped',sub:'Substituted'};
@@ -348,7 +351,7 @@ function startNewBlock(){
  Object.keys(S.lifts).forEach(k=>{if(k[0]!=='r'||!Array.isArray(S.lifts[k]))return;const f=k.slice(1).split('|');const w=+f[3];const base=f.slice(0,3).join('|');
   if(S.lifts[k].some(x=>x&&(x.w||x.r||x.rr))&&(!best[base]||w>best[base].w))best[base]={w:w,a:S.lifts[k]}});
  S.carry={};Object.keys(best).forEach(b=>{S.carry[b]=best[b].a});
- S.lifts={};S.exnote={};S.wk=1;
+ S.lifts={};S.exnote={};S.xs={};S.wk=1;
  save();renderLifts();
 }
 // blockLines: turns one archived block into readable lines, "Push | Bench press | Wk 1: 135 x 8, 135 x 8 ...".
@@ -394,47 +397,64 @@ function renderLifts(){
  const prog=el('div',{class:'prog'},el('i'));const pt=el('span',{class:'small mute'});
  // upd: the "N of M sets logged" bar. A set counts once its reps box (left reps for per arm) is filled.
  // Skipped exercises are left out of the total so the bar can still reach 100%.
- function upd(){let tot=0,done=0;s.ex.forEach((e,i)=>{const nt=getNote(p,s,i,S.wk);if(nt&&nt.st==='skipped')return;const n=exParts(e).length;tot+=e.sets*n;const a=getSets(p,s,i,S.wk);for(let j=0;j<e.sets;j++)for(let pi=0;pi<n;pi++){const v=a[j]&&a[j]['r'+sfx(pi)];if(v!==''&&v!=null)done++}});prog.firstChild.style.width=(tot?done/tot*100:0)+'%';pt.textContent=done+' of '+tot+' sets logged this session'}
+ function upd(){let tot=0,done=0;s.ex.forEach((e,i)=>{const nt=getNote(p,s,i,S.wk);if(nt&&nt.st==='skipped')return;const n=exParts(e).length,es=e.sets+(S.xs['x|'+lk(p,s,i,S.wk)]||0);tot+=es*n;const a=getSets(p,s,i,S.wk);for(let j=0;j<es;j++)for(let pi=0;pi<n;pi++){const v=a[j]&&a[j]['r'+sfx(pi)];if(v!==''&&v!=null)done++}});prog.firstChild.style.width=(tot?done/tot*100:0)+'%';pt.textContent=done+' of '+tot+' sets logged this session'}
  const card=el('div',{class:'card'});
  card.append(el('div',{class:'row'},el('b',null,s.name+'  ('+s.sub+')'),pt),prog);
  s.ex.forEach((e,i)=>{
   const key='r'+lk(p,s,i,S.wk);
-  const parts=exParts(e),side=isSide(p,s,i,e);
+  const parts=exParts(e),side=isSide(p,s,i,e),kind=exKind(e.name),tm=kind==='time',sw=sideWord(kind);
+  const nk0=lk(p,s,i,S.wk),nx=S.xs['x|'+nk0]||0,nw=S.xs['w|'+nk0]||0,ns=e.sets+nx,ukey='u'+nk0,curW=Array.isArray(S.lifts[ukey])?S.lifts[ukey]:[];
   const prevArr=S.wk>1?getSets(p,s,i,S.wk-1):(S.carry[sideKey(p,s,i)]||[]);
   const legacyW=S.wk>1?S.lifts['w'+lk(p,s,i,S.wk-1)]:null;
   const cur=getSets(p,s,i,S.wk);
   // last week's numbers as one line, e.g. "Triceps: 40 x 10, 40 x 9 | Biceps: 25 x 12/11"
-  const prevTxt=parts.map((pn,pi)=>{const t=prevArr.map(x=>x?setText(x,pi,side):'').filter(Boolean).join(',  ');return t?(pn?pn+': ':'')+t:''}).filter(Boolean).join('   |   ');
-  const box=el('div',{class:'ex2'},el('div',{class:'exh'},el('div',{class:'nm'},e.name),el('div',{class:'rp'},e.sets+' sets x '+e.reps+(/[a-z]/i.test(e.reps)?'':' reps')+(parts.length>1?' of each':'')+(side?', each arm':''))));
+  const prevTxt=parts.map((pn,pi)=>{const t=prevArr.map(x=>x?setText(x,pi,side,tm):'').filter(Boolean).join(',  ');return t?(pn?pn+': ':'')+t:''}).filter(Boolean).join('   |   ');
+  const box=el('div',{class:'ex2'},el('div',{class:'exh'},el('div',{class:'nm'},e.name),el('div',{class:'rp'},e.sets+(nx?' (+'+nx+')':'')+' sets x '+e.reps+(/[a-z]/i.test(e.reps)?'':' reps')+(parts.length>1?' of each':'')+(side?', each '+sw:'')+(tm?' (time and weight)':''))));
   const mus=muscleOf(e.name);if(mus)box.append(el('div',{class:'mus'},'Targets: '+mus));
   if(e.tip)box.append(el('div',{class:'small mute',style:'margin:2px 0 6px'},e.tip));   // how to do it / easier and harder versions (calisthenics)
-  box.append(el('label',{class:'chk small mute',style:'margin:2px 0'},el('input',{type:'checkbox',checked:side,onchange:ev=>{S.sides[sideKey(p,s,i)]=ev.target.checked;save();renderLifts()}}),' Reps per arm'));
+  box.append(el('label',{class:'chk small mute',style:'margin:2px 0'},el('input',{type:'checkbox',checked:side,onchange:ev=>{S.sides[sideKey(p,s,i)]=ev.target.checked;save();renderLifts()}}),' '+(tm?'Time per side':'Reps per '+sw)));
   if(prevTxt)box.append(el('div',{class:'prev'},(S.wk>1?'Wk '+(S.wk-1):'Last block')+':  '+prevTxt));
   else if(legacyW)box.append(el('div',{class:'prev'},'Wk '+(S.wk-1)+':  '+legacyW+' lb'));
   const pn0=S.wk>1?getNote(p,s,i,S.wk-1):null;
   if(pn0)box.append(el('div',{class:'prev'},'Wk '+(S.wk-1)+' was '+noteText(pn0)));
-  const ins=[];for(let j=0;j<e.sets;j++)ins.push([]);   // ins[set][part] = {w, r, rr} input boxes
+  const ins=[],wins=[];for(let j=0;j<ns;j++)ins.push([]);for(let j=0;j<nw;j++)wins.push([]);   // ins[set][part] = {w, r, rr} input boxes
   // saveAll: write every box back into S.lifts[key] (one object per set), then update the bar.
   const saveAll=()=>{S.lifts[key]=ins.map((row,j)=>{const o=Object.assign({},cur[j]);row.forEach((q,pi)=>{const f=sfx(pi);o['w'+f]=q.w.value;o['r'+f]=q.r.value;if(q.rr)o['rr'+f]=q.rr.value});return o});save();upd()};
+  const saveW=()=>{S.lifts[ukey]=wins.map((row,j)=>{const o=Object.assign({},curW[j]);row.forEach((q,pi)=>{const f=sfx(pi);o['w'+f]=q.w.value;o['r'+f]=q.r.value;if(q.rr)o['rr'+f]=q.rr.value});return o});save()};
   parts.forEach((pn,pi)=>{
    const f=sfx(pi);
    if(pn)box.append(el('div',{class:'psub'},pn));
-   box.append(el('div',{class:'setrow hd'+(side?' side':'')},el('span',{class:'sl'}),el('span',{class:'w'},p.cal?'Added lb':'Weight (lb)'),el('span',{class:'x'}),el('span',{class:'r'},side?'Reps L':'Reps'),side?el('span',{class:'r'},'Reps R'):null));
-   for(let j=0;j<e.sets;j++){
+   box.append(el('div',{class:'setrow hd'+(side?' side':'')},el('span',{class:'sl'}),el('span',{class:'w'},p.cal?'Added lb':'Weight (lb)'),el('span',{class:'x'}),el('span',{class:'r'},tm?(side?'Sec L':'Time (sec)'):(side?'Reps L':'Reps')),side?el('span',{class:'r'},tm?'Sec R':'Reps R'):null));
+   // warm-up rows (not counted in the sets logged bar)
+   for(let j=0;j<nw;j++){
+    const cv=curW[j]||{};
+    const ww=el('input',{type:'number',class:'w',inputmode:'decimal',step:'any',placeholder:'lb',value:cv['w'+f]??'','aria-label':e.name+' warm-up set '+(j+1)+' weight in pounds'});
+    const wr=el('input',{type:'number',class:'r',inputmode:'numeric',step:'1',placeholder:tm?'30':'5',value:cv['r'+f]??'','aria-label':e.name+' warm-up set '+(j+1)+(tm?' seconds':' reps')});
+    const wrr=side?el('input',{type:'number',class:'r',inputmode:'numeric',step:'1',placeholder:tm?'30':'5',value:cv['rr'+f]??'','aria-label':e.name+' warm-up set '+(j+1)+' other side'}):null;
+    wins[j][pi]={w:ww,r:wr,rr:wrr};[ww,wr,wrr].forEach(q=>{if(q)q.addEventListener('change',saveW)});
+    box.append(el('div',{class:'setrow wu'+(side?' side':'')},el('span',{class:'sl'},'Warm-up '+(j+1)),ww,el('span',{class:'x'},tm?'lb':'x'),wr,wrr));
+   }
+   for(let j=0;j<ns;j++){
     const pv=prevArr[j]||{};const cv=cur[j]||{};
     const lab=(pn?pn+' ':'')+e.name+' set '+(j+1);
-    const defReps=e.reps.split('-').pop();
+    const defReps=tm?String(parseInt(e.reps.split('-').pop())||''):e.reps.split('-').pop();
     const w=el('input',{type:'number',class:'w',inputmode:'decimal',step:'any',placeholder:pv['w'+f]||(pi===0&&j===0&&legacyW)||'lb',value:cv['w'+f]??'','aria-label':lab+' weight in pounds'});
-    const r=el('input',{type:'number',class:'r',inputmode:'numeric',step:'1',placeholder:pv['r'+f]||defReps,value:cv['r'+f]??'','aria-label':lab+(side?' left arm reps':' reps')});
-    const rr=side?el('input',{type:'number',class:'r',inputmode:'numeric',step:'1',placeholder:pv['rr'+f]||defReps,value:cv['rr'+f]??'','aria-label':lab+' right arm reps'}):null;
+    const r=el('input',{type:'number',class:'r',inputmode:'numeric',step:'1',placeholder:pv['r'+f]||defReps,value:cv['r'+f]??'','aria-label':lab+(tm?(side?' seconds, first side':' seconds'):side?' left '+sw+' reps':' reps')});
+    const rr=side?el('input',{type:'number',class:'r',inputmode:'numeric',step:'1',placeholder:pv['rr'+f]||defReps,value:cv['rr'+f]??'','aria-label':lab+(tm?' seconds, second side':' right '+sw+' reps')}):null;
     ins[j][pi]={w,r,rr};
     // typing a weight fills the empty weight boxes below it in the same section
     w.addEventListener('change',()=>{if(w.value!==''){for(let k=j+1;k<ins.length;k++){const q=ins[k][pi];if(q&&q.w.value==='')q.w.value=w.value}}saveAll()});
     r.addEventListener('change',saveAll);
     if(rr)rr.addEventListener('change',saveAll);
-    box.append(el('div',{class:'setrow'+(side?' side':'')},el('span',{class:'sl'},'Set '+(j+1)),w,el('span',{class:'x'},'x'),r,rr));
+    box.append(el('div',{class:'setrow'+(side?' side':'')},el('span',{class:'sl'},j>=e.sets?'Extra '+(j-e.sets+1):'Set '+(j+1)),w,el('span',{class:'x'},tm?'lb':'x'),r,rr));
    }
   });
+  // Add / remove warm-up and extra sets (counts saved per exercise per week in S.xs)
+  const xb=(t,fn)=>el('button',{class:'btn small',onclick:fn},t);
+  const bump=(pre,d)=>{const k=pre+'|'+nk0,v=(S.xs[k]||0)+d;if(v<=0)delete S.xs[k];else S.xs[k]=v;
+    if(d<0){const a=pre==='w'?S.lifts[ukey]:S.lifts[key];const keep=pre==='w'?v:e.sets+v;if(Array.isArray(a)){a.length=Math.min(a.length,keep);if(!a.length)delete S.lifts[pre==='w'?ukey:key]}}
+    save();renderLifts()};
+  box.append(el('div',{class:'sr xrow'},xb('+ Warm-up set',()=>bump('w',1)),nw?xb('- Warm-up',()=>bump('w',-1)):null,xb('+ Extra set',()=>bump('x',1)),nx?xb('- Extra',()=>bump('x',-1)):null));
   // Status section: mark the exercise as changed, skipped or substituted, with a note.
   const nk=lk(p,s,i,S.wk),nt=S.exnote[nk]||null;
   const setNote=o=>{if(o)S.exnote[nk]=o;else delete S.exnote[nk];save()};
@@ -460,7 +480,7 @@ function renderLifts(){
  });
  kids.push(card);upd();
  kids.push(el('p',{class:'small mute'},'Type the weight once and it fills the empty sets below it, so you only change the sets that differ. Last week\'s numbers show in the boxes until you enter new ones.'));
- kids.push(el('div',{class:'sr'},el('button',{class:'btn small',onclick:()=>{if(confirm('Clear all weights, reps and status notes for '+s.name+', week '+S.wk+'?')){s.ex.forEach((_,i)=>{delete S.lifts['r'+lk(p,s,i,S.wk)];delete S.exnote[lk(p,s,i,S.wk)]});save();renderLifts()}}},'Clear this session'),
+ kids.push(el('div',{class:'sr'},el('button',{class:'btn small',onclick:()=>{if(confirm('Clear all weights, reps and status notes for '+s.name+', week '+S.wk+'?')){s.ex.forEach((_,i)=>{delete S.lifts['r'+lk(p,s,i,S.wk)];delete S.lifts['u'+lk(p,s,i,S.wk)];delete S.xs['x|'+lk(p,s,i,S.wk)];delete S.xs['w|'+lk(p,s,i,S.wk)];delete S.exnote[lk(p,s,i,S.wk)]});save();renderLifts()}}},'Clear this session'),
   el('button',{class:'btn small',onclick:startNewBlock},'Start new block'),
   el('button',{class:'btn small',onclick:exportLog},'Export my log'),
   el('label',{class:'btn small'},'Import log',el('input',{type:'file',accept:'application/json',style:'display:none',onchange:importLog}))));

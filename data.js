@@ -878,7 +878,7 @@ const DATA = {
               "name": "Plank",
               "sets": 3,
               "reps": "30-60 s",
-              "tip": "Straight line from head to heels. Type the seconds in the Reps box."
+              "tip": "Straight line from head to heels. Type the seconds in the Time box, and add weight if you hold a plate."
             }
           ]
         },
@@ -915,7 +915,7 @@ const DATA = {
               "name": "Superman hold",
               "sets": 3,
               "reps": "20-40 s",
-              "tip": "Lift arms and legs off the floor and hold. Type the seconds in the Reps box."
+              "tip": "Lift arms and legs off the floor and hold. Type the seconds in the Time box, and add weight if you hold a plate."
             },
             {
               "name": "Dead bug",
@@ -954,7 +954,7 @@ const DATA = {
               "name": "Wall sit",
               "sets": 3,
               "reps": "40-60 s",
-              "tip": "Thighs parallel to the floor, back flat on the wall. Type the seconds in the Reps box."
+              "tip": "Thighs parallel to the floor, back flat on the wall. Type the seconds in the Time box, and add weight if you hold a plate."
             },
             {
               "name": "Step-up (sturdy chair or stairs)",
@@ -1010,7 +1010,7 @@ const DATA = {
               "name": "Hollow body hold",
               "sets": 3,
               "reps": "20-40 s",
-              "tip": "Lower back flat on the floor, arms and legs low. Easier: bend your knees. Type the seconds in the Reps box."
+              "tip": "Lower back flat on the floor, arms and legs low. Easier: bend your knees. Type the seconds in the Time box, and add weight if you hold a plate."
             }
           ]
         },
@@ -1054,7 +1054,7 @@ const DATA = {
               "name": "Side plank",
               "sets": 3,
               "reps": "30-45 s",
-              "tip": "Type the seconds in the Reps box. Do each side.",
+              "tip": "Type the seconds in the Time box, and add weight if you hold a plate. Tick Time per side to log each side.",
               "side": true
             }
           ]
@@ -1160,7 +1160,7 @@ const DATA = {
               "name": "Hollow body hold",
               "sets": 3,
               "reps": "20-40 s",
-              "tip": "Lower back flat on the floor, arms and legs low. Easier: bend your knees. Type the seconds in the Reps box."
+              "tip": "Lower back flat on the floor, arms and legs low. Easier: bend your knees. Type the seconds in the Time box, and add weight if you hold a plate."
             }
           ]
         },
@@ -1196,7 +1196,7 @@ const DATA = {
               "name": "Superman hold",
               "sets": 3,
               "reps": "20-40 s",
-              "tip": "Lift arms and legs off the floor and hold. Type the seconds in the Reps box."
+              "tip": "Lift arms and legs off the floor and hold. Type the seconds in the Time box, and add weight if you hold a plate."
             },
             {
               "name": "Dead bug",
@@ -1241,13 +1241,13 @@ const DATA = {
               "name": "Wall sit",
               "sets": 3,
               "reps": "40-60 s",
-              "tip": "Thighs parallel to the floor, back flat on the wall. Type the seconds in the Reps box."
+              "tip": "Thighs parallel to the floor, back flat on the wall. Type the seconds in the Time box, and add weight if you hold a plate."
             },
             {
               "name": "Side plank",
               "sets": 3,
               "reps": "30-45 s",
-              "tip": "Type the seconds in the Reps box. Do each side.",
+              "tip": "Type the seconds in the Time box, and add weight if you hold a plate. Tick Time per side to log each side.",
               "side": true
             }
           ]
@@ -1307,7 +1307,7 @@ const DATA = {
               "name": "Plank",
               "sets": 3,
               "reps": "30-60 s",
-              "tip": "Straight line from head to heels. Type the seconds in the Reps box."
+              "tip": "Straight line from head to heels. Type the seconds in the Time box, and add weight if you hold a plate."
             }
           ]
         },
@@ -1352,7 +1352,7 @@ const DATA = {
               "name": "Wall sit",
               "sets": 3,
               "reps": "40-60 s",
-              "tip": "Thighs parallel to the floor, back flat on the wall. Type the seconds in the Reps box."
+              "tip": "Thighs parallel to the floor, back flat on the wall. Type the seconds in the Time box, and add weight if you hold a plate."
             },
             {
               "name": "Dead bug",
@@ -1409,7 +1409,7 @@ const DATA = {
               "name": "Hollow body hold",
               "sets": 3,
               "reps": "20-40 s",
-              "tip": "Lower back flat on the floor, arms and legs low. Easier: bend your knees. Type the seconds in the Reps box."
+              "tip": "Lower back flat on the floor, arms and legs low. Easier: bend your knees. Type the seconds in the Time box, and add weight if you hold a plate."
             }
           ]
         }
@@ -1927,7 +1927,7 @@ const DATA = {
     ["Face pull", "Rear-delt fly machine or band pull-apart"],
     ["Cable crunch / hanging leg raise", "Ab wheel or decline sit-up"]
   ],
-  "calSwapsIntro": "No gym, or the equipment is busy? These use only your floor, a wall, a sturdy chair or table, and a backpack or water jugs. For full sessions, pick Calisthenics (no gym) on the Lifts tab. Timed holds: enter the seconds in the Reps box.",
+  "calSwapsIntro": "No gym, or the equipment is busy? These use only your floor, a wall, a sturdy chair or table, and a backpack or water jugs. For full sessions, pick Calisthenics (no gym) on the Lifts tab. Timed holds: enter the seconds in the Time box.",
   "calSwaps": [
     ["Bench press / incline press", "Push-ups: feet-elevated for incline-style, slow 3-second lowering", "Easier: hands on a counter. Harder: add a backpack, pause 2 seconds at the bottom, or go one-arm-assisted."],
     ["Seated dumbbell overhead press", "Pike push-up (hips high, head toward floor)", "Easier: hands on a chair. Harder: feet on a couch, then wall handstand hold."],
@@ -1943,14 +1943,14 @@ const DATA = {
     ["Squat / hack squat / leg press / goblet squat", "Tempo bodyweight squat (3 seconds down, pause, up)", "Easier: sit to a chair. Harder: backpack at the chest, or switch to single-leg work."],
     ["Bulgarian split squat", "Same move with the back foot on a couch or chair", "Easier: hold a wall. Harder: backpack, slower lowering."],
     ["Walking lunge", "Reverse lunge or step-up on a sturdy step", "Easier: hold a wall. Harder: backpack, higher step."],
-    ["Leg extension", "Wall sit, or tempo squat", "Wall sit is a timed hold: enter the seconds in the Reps box. Harder: one leg at a time briefly, or add a backpack."],
+    ["Leg extension", "Wall sit, or tempo squat", "Wall sit is a timed hold: enter the seconds in the Time box. Harder: one leg at a time briefly, or add a backpack."],
     ["Romanian deadlift / trap bar deadlift", "Single-leg RDL (bodyweight) or backpack good morning", "Easier: touch a wall for balance. Harder: hold a loaded backpack, slow 3-second lowering."],
     ["Hip thrust", "Glute bridge, or hip thrust with shoulders on a couch", "Easier: two-leg bridge on the floor. Harder: single-leg, backpack on the hips, pause 2 seconds at the top."],
     ["Leg curl", "Towel (or sock) hamstring curl on a smooth floor, or single-leg bridge", "Easier: two-leg bridge. Harder: single-leg, slow 3-second return."],
     ["Calf raise", "Single-leg calf raise on a step", "Easier: two legs. Harder: backpack, slow lowering, pause at the top."],
-    ["Cable crunch", "Dead bug or hollow hold", "Easier: bent knees, shorter hold. Harder: legs straighter, longer hold. Holds use seconds in the Reps box."],
+    ["Cable crunch", "Dead bug or hollow hold", "Easier: bent knees, shorter hold. Harder: legs straighter, longer hold. Holds use seconds in the Time box."],
     ["Hanging leg raise", "Hollow hold, or lying leg raise with hands under the hips", "Easier: bent knees. Harder: slower lowering, or hang from a pull-up bar."],
-    ["Plank / core finisher", "Plank, side plank, or superman hold", "Easier: knees down or hands on a chair. Harder: longer hold, or reach one arm forward. Enter seconds in the Reps box."]
+    ["Plank / core finisher", "Plank, side plank, or superman hold", "Easier: knees down or hands on a chair. Harder: longer hold, or reach one arm forward. Enter seconds in the Time box."]
   ],
   "gyms": [
     "Confirm the opening date before you plan around it. Stay at EOS until the new gym is open and your membership is active.",
@@ -4696,10 +4696,138 @@ DATA.grocItems = [
  {id:"bas",n:"Dried basil",s:2,c:"Spices",re:/basil/i},
  {id:"gg",n:"Ground ginger",s:2,c:"Spices",re:/ground ginger/i},
  {id:"alls",n:"Allspice",s:2,c:"Spices",re:/allspice/i},
- {id:"bay",n:"Ground bay leaf",s:2,c:"Spices",re:/bay leaf/i},
+ {id:"bay",n:"Bay leaves (whole or ground)",s:2,c:"Spices",re:/bay leaf/i},
  {id:"marj",n:"Dried marjoram",s:2,c:"Spices",re:/marjoram/i},
  {id:"nut",n:"Nutmeg",s:2,c:"Spices",re:/nutmeg/i},
  {id:"clo",n:"Ground cloves",s:2,c:"Spices",re:/ground cloves/i},
  {id:"ita",n:"Italian seasoning",s:2,c:"Spices",re:/italian seasoning/i},
+ {id:"chil",n:"Dried guajillo and ancho chiles",q:"dried guajillo chiles",s:2,c:"Dry, canned and fridge keepers",re:/guajillo|ancho/i},
+ {id:"brth",n:"Low-sodium beef broth",q:"low sodium beef broth",s:2,c:"Dry, canned and fridge keepers",re:/beef broth/i},
  {id:"tac",n:"Taco seasoning (or make the low-sodium blend)",q:"taco seasoning",s:2,c:"Spices",re:/taco seasoning/i}
 ];
+
+/* ---- Added Dec 2026: birria tacos and three seasoning blends ---- */
+DATA.trendyRecipes.push(
+{
+  "name": "Birria tacos (lean sirloin, crispy)",
+  "tag": "Beef",
+  "keeps": "Beef in its consomé: fridge 4 days, freezer 3 months in portions (thaw in the fridge). Dipped and fried tacos are best fresh; leftovers keep 2 days in the fridge and re-crisp in the air fryer at 190 C (375 F) for 4 minutes.",
+  "kcal": 510,
+  "p": 53,
+  "f": 14,
+  "c": 43,
+  "per": "per serving, serves 4 (3 tacos each)",
+  "time": "20 min prep, 45 min pressure cooker or 4 to 8 hours slow cooker",
+  "fits": "The restaurant style crispy, cheesy, dipped taco, made with lean sirloin instead of chuck so the fat stays low. Nutrition is an estimate and includes the dip only lightly; a full cup of consomé for dipping adds about 30 kcal. Great meal prep: make the beef once, fry tacos fresh.",
+  "ingredients": [
+    "800 g top sirloin, trimmed of visible fat, cut in 5 cm (2 inch) chunks",
+    "4 dried guajillo chiles and 2 dried ancho chiles, stems and seeds removed",
+    "200 g tomatoes (about 2 Roma)",
+    "100 g onion, quartered",
+    "4 cloves garlic",
+    "2 tbsp apple cider vinegar",
+    "1 tsp ground cumin",
+    "1 tsp dried oregano",
+    "1/4 tsp ground cloves",
+    "1 bay leaf",
+    "1 tsp fine salt",
+    "500 ml (2 cups) low-sodium beef broth",
+    "12 small corn tortillas (3 per serving)",
+    "80 g part-skim mozzarella, shredded",
+    "Diced onion, fresh cilantro, lime wedges to serve",
+    "Avocado oil spray"
+  ],
+  "steps": [
+    "Toast the chiles in a dry pan for 20 to 30 seconds a side until fragrant (do not scorch or they turn bitter). Cover with hot water for 15 minutes to soften.",
+    "Blend the soaked chiles with the tomatoes, onion, garlic, vinegar, cumin, oregano, cloves, salt and 1 cup of the broth until smooth.",
+    "Put the sirloin in the slow cooker or pressure cooker. Pour over the sauce and the rest of the broth, add the bay leaf and stir. Cook on low 7 to 8 hours (or high 4 to 5), or pressure cook 45 minutes with a natural release, until the beef shreds easily.",
+    "Remove the bay leaf and shred the beef with two forks right in the liquid. Skim the red fat from the top of the consomé into a small bowl.",
+    "Heat a nonstick pan on medium. Dip a tortilla in the skimmed fat or the consomé, lay it in the pan, add 20 g mozzarella and about 140 g of the shredded beef on one half, fold, and press.",
+    "Cook 1 to 2 minutes a side until crisp and browned. Spray lightly with oil if it sticks. Repeat for 12 tacos.",
+    "Serve with onion, cilantro and lime, and a small cup of the warm consomé for dipping."
+  ],
+  "tip": "Sirloin is leaner than the usual chuck, so it dries out faster: keep the shredded beef sitting in its liquid, and do not cook it past tender. For a richer version swap in beef chuck, trimmed, and expect about 120 more kcal per serving. Wear gloves to seed the chiles."
+},
+{
+  "name": "Zaxby's style chicken seasoning",
+  "tag": "Seasonings",
+  "keeps": "Shelf: about 6 months in an airtight jar in a cool, dark cupboard (flavour fades after that but it stays safe). Fridge and freezer: not needed. Use a dry spoon; moisture makes it clump.",
+  "kcal": 6,
+  "p": 0,
+  "f": 0,
+  "c": 1,
+  "per": "per 1 tsp, makes about 14 tsp",
+  "time": "5 min",
+  "fits": "Copycat, based on the peppery, paprika-forward style of Zaxby's chicken fingers. About 330 mg sodium per tsp (estimate), mostly from the salt.",
+  "ingredients": [
+    "1 tbsp paprika",
+    "2 tsp garlic powder",
+    "2 tsp onion powder",
+    "1 tsp cayenne",
+    "2 tsp coarse black pepper",
+    "2 tsp fine salt",
+    "1 tsp dried parsley",
+    "1 tsp zero-calorie sweetener (granulated)"
+  ],
+  "steps": [
+    "Mix everything in a small jar or bowl.",
+    "Seal the jar and shake well. Store airtight in a cool cupboard for up to 6 months.",
+    "For air-fried fingers: coat 500 g chicken tenderloins with 2 egg whites, toss in 2 tsp of the blend plus 40 g crushed corn flakes, spray with oil and air fry at 200 C (400 F) for 12 to 14 minutes, turning once."
+  ],
+  "tip": "Pair it with the Chick-fil-A style sauce or the Cane's style dipping sauce. Cut the cayenne in half for a milder blend."
+},
+{
+  "name": "Cane's style chicken finger seasoning",
+  "tag": "Seasonings",
+  "keeps": "Shelf: about 6 months in an airtight jar in a cool, dark cupboard (flavour fades after that but it stays safe). Fridge and freezer: not needed. Use a dry spoon; moisture makes it clump.",
+  "kcal": 5,
+  "p": 0,
+  "f": 0,
+  "c": 1,
+  "per": "per 1 tsp, makes about 17 tsp",
+  "time": "5 min",
+  "fits": "Copycat, based on the black-pepper-heavy flavour of Raising Cane's chicken fingers. About 490 mg sodium per tsp (estimate), mostly from the salts.",
+  "ingredients": [
+    "2 tbsp coarse black pepper",
+    "1 tbsp garlic powder",
+    "2 tsp onion powder",
+    "2 tsp paprika",
+    "1 tsp celery salt",
+    "1 tbsp fine salt"
+  ],
+  "steps": [
+    "Mix everything in a small jar or bowl.",
+    "Seal the jar and shake well. Store airtight in a cool cupboard for up to 6 months.",
+    "Season 500 g chicken tenderloins with 2 tsp of the blend, dip in 2 egg whites, coat in 40 g crushed corn flakes or panko, spray with oil and air fry at 200 C (400 F) for 12 to 14 minutes. Dip in the Cane's style sauce."
+  ],
+  "tip": "Use freshly cracked coarse pepper; it is most of the flavour. The blend is salty, so go lightly on any extra salt."
+},
+{
+  "name": "Nashville hot chicken paste (oil-light)",
+  "tag": "Seasonings",
+  "keeps": "Paste: fridge 1 week in a sealed jar (it holds oil, so keep it cold). The dry mix without the oil keeps about 6 months in a cool, dark cupboard. Do not leave the oiled paste at room temperature.",
+  "kcal": 62,
+  "p": 0,
+  "f": 7,
+  "c": 1,
+  "per": "per quarter batch (enough for about 125 g chicken)",
+  "time": "5 min",
+  "fits": "The wet, glossy Nashville style coating, using a small amount of oil instead of the usual cup of frying fat. The dry Nashville hot dry rub is also in this list; this one is the paste that goes on after cooking. Estimate.",
+  "ingredients": [
+    "1 tbsp cayenne",
+    "1 tsp smoked paprika",
+    "1 tsp garlic powder",
+    "1 tsp coarse black pepper",
+    "1/2 tsp fine salt",
+    "1 tsp zero-calorie sweetener (granulated)",
+    "2 tbsp avocado oil, heated until it just shimmers"
+  ],
+  "steps": [
+    "Mix the dry spices and sweetener in a heat-proof bowl.",
+    "Heat the oil until hot, then pour it over the spices and stir to a loose paste.",
+    "Cook the chicken (air fryer 200 C / 400 F, 12 to 14 minutes for tenders). Brush the paste over it while still hot.",
+    "Serve on a slice of low-carb tortilla or bread with pickles, the traditional way."
+  ],
+  "tip": "Cayenne is very hot: start with 2 tsp if you are not used to it. Wash your hands before touching your face. Dill pickles are the classic cooling side."
+}
+);
