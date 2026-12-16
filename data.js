@@ -158,8 +158,8 @@ const DATA = {
     "Injury comes first. Grappling carries more injury risk than striking. If you get hurt, protect your lifting and skip classes until you are cleared.",
     "Warning signs: main lifts dropping for 2 or more weeks, poor sleep, constant hunger, or joint pain that does not clear up."
   ],
-  "trainIntro": "Start each exercise 1 to 3 reps short of failure. The last set of isolation lifts can go to failure. Warm up with 1 to 2 lighter sets on the first lift. Use the blank columns to log the weight you used in each week. Exercises are ordered so that two lifts for the same muscle never come back to back; keep the order as written.",
-  "fiveIntro": "Your default week. Every muscle is trained twice a week, with more total sets than the 4-lift weeks. Each session is about 15 to 17 working sets, roughly 60 to 70 minutes. Same rules as the other lifts: stop 1 to 3 reps short of failure, warm up on the first lift, and log your weights in the Wk columns. Two versions of the lifts follow: version 1 is balanced, with isolation work, and version 2 is mostly compound lifts. The schedule is the same, so pick one.",
+  "trainIntro": "Start compound lifts 1 to 3 reps short of failure. Take isolation lifts (curls, raises, extensions, leg curls, calves) closer: 0 to 2 reps short, and the last set can go to failure. Warm up with 1 to 2 lighter sets on the first lift. Use the blank columns to log the weight you used in each week. Exercises are ordered so that two lifts for the same muscle never come back to back; keep the order as written.",
+  "fiveIntro": "Your default week. Every muscle is trained twice a week, with more total sets than the 4-lift weeks. Each session is about 15 to 20 working sets, roughly 60 to 70 minutes. Same rules as the other lifts: stop compounds 1 to 3 reps short of failure and isolation lifts 0 to 2 short, warm up on the first lift, and log your weights in the Wk columns. Two versions of the lifts follow: version 1 is balanced, with isolation work, and version 2 is mostly compound lifts. The schedule is the same, so pick one.",
   "fiveHow": [
     "Best for muscle: this is the highest-volume option in the plan. It also costs the most recovery in a deficit, so keep sleep at 7 or more hours, and drop back to the 2-class week if your lifts stall or your joints hurt.",
     "Classes: it fits one technique class on Wednesday or Friday at most. For two classes, use the 2-class week.",
@@ -192,7 +192,8 @@ const DATA = {
             {
               "name": "Incline dumbbell press",
               "sets": 3,
-              "reps": "8-10"
+              "reps": "8-10",
+              "tip": "Lower slowly to a deep stretch at the chest with the elbows about 45 degrees from your sides, then press."
             },
             {
               "name": "Triceps pushdown",
@@ -203,12 +204,14 @@ const DATA = {
               "name": "Cable lateral raise",
               "sets": 3,
               "reps": "12-15",
+              "tip": "Stretch-focused: set the cable low and behind or across you so the side delt is stretched at the bottom. Lead with the elbow.",
               "side": true
             },
             {
               "name": "Overhead cable triceps extension",
               "sets": 2,
-              "reps": "10-12"
+              "reps": "10-12",
+              "tip": "Stretch-focused: keep the elbows high by your ears and lower until the triceps are fully stretched, then press."
             }
           ]
         },
@@ -227,9 +230,10 @@ const DATA = {
               "reps": "6-8"
             },
             {
-              "name": "Curl",
+              "name": "Incline dumbbell curl",
               "sets": 3,
-              "reps": "10-12"
+              "reps": "10-12",
+              "tip": "Stretch-focused pick: sit back on a 45 to 60 degree bench so your arms hang behind you, and lower slowly to a full stretch. Use less weight than a standing curl."
             },
             {
               "name": "Cable row",
@@ -250,17 +254,8 @@ const DATA = {
               "name": "Cable lateral raise",
               "sets": 2,
               "reps": "12-15",
+              "tip": "Stretch-focused: set the cable low and behind or across you so the side delt is stretched at the bottom. Lead with the elbow.",
               "side": true
-            },
-            {
-              "name": "Dumbbell shrug",
-              "sets": 2,
-              "reps": "10-12"
-            },
-            {
-              "name": "Farmer carry",
-              "sets": 2,
-              "reps": "30-40 m"
             }
           ]
         },
@@ -276,7 +271,8 @@ const DATA = {
             {
               "name": "Romanian deadlift",
               "sets": 3,
-              "reps": "8-10"
+              "reps": "8-10",
+              "tip": "Stretch-focused: push the hips back and lower until the hamstrings are stretched hard with a flat back (about shin height), then stand."
             },
             {
               "name": "Walking lunge or leg press",
@@ -284,19 +280,22 @@ const DATA = {
               "reps": "10-12"
             },
             {
-              "name": "Leg curl",
+              "name": "Seated leg curl",
               "sets": 3,
-              "reps": "10-12"
+              "reps": "10-12",
+              "tip": "Stretch-focused pick: seated curls train the hamstrings at a longer length than lying ones. Lower slowly, 2 to 3 seconds."
             },
             {
               "name": "Standing calf raise",
               "sets": 3,
-              "reps": "10-15"
+              "reps": "10-15",
+              "tip": "Pause 1 to 2 seconds in the bottom stretch, then rise all the way up."
             },
             {
               "name": "Cable crunch",
               "sets": 3,
-              "reps": "10-15"
+              "reps": "8-12",
+              "tip": "Kneel and round your spine down toward your hips, not just hinge at the hips. Breathe out, hold the squeeze 1 second, and use enough weight that 8 to 12 reps is hard."
             }
           ]
         },
@@ -312,12 +311,14 @@ const DATA = {
             {
               "name": "Lat pulldown",
               "sets": 3,
-              "reps": "8-12"
+              "reps": "8-12",
+              "tip": "Stretch-focused: let the arms rise fully at the top so the lats stretch, then pull the elbows down. Do not lean far back."
             },
             {
               "name": "Cable lateral raise",
               "sets": 2,
               "reps": "12-15",
+              "tip": "Stretch-focused: set the cable low and behind or across you so the side delt is stretched at the bottom. Lead with the elbow.",
               "side": true
             },
             {
@@ -339,6 +340,13 @@ const DATA = {
               "name": "Face pull",
               "sets": 2,
               "reps": "12-15"
+            },
+            {
+              "name": "Pallof press",
+              "sets": 2,
+              "reps": "10-12",
+              "side": true,
+              "tip": "Anti-rotation core work. Stand side-on to a cable at chest height, press the handle straight out and hold 2 seconds without letting your torso twist. Reps count per side."
             }
           ]
         },
@@ -357,9 +365,10 @@ const DATA = {
               "reps": "8-10"
             },
             {
-              "name": "Leg curl",
+              "name": "Seated leg curl",
               "sets": 2,
-              "reps": "10-12"
+              "reps": "10-12",
+              "tip": "Stretch-focused pick: seated curls train the hamstrings at a longer length than lying ones. Lower slowly, 2 to 3 seconds."
             },
             {
               "name": "Leg extension",
@@ -374,7 +383,8 @@ const DATA = {
             {
               "name": "Hanging leg raise",
               "sets": 3,
-              "reps": "10-15"
+              "reps": "8-15",
+              "tip": "Curl your pelvis up at the top (tilt it toward your ribs) so the abs work, not just the hip flexors. Lower slowly with no swing. Bend the knees if needed."
             }
           ]
         }
@@ -403,7 +413,8 @@ const DATA = {
             {
               "name": "Incline dumbbell press",
               "sets": 3,
-              "reps": "8-10"
+              "reps": "8-10",
+              "tip": "Lower slowly to a deep stretch at the chest with the elbows about 45 degrees from your sides, then press."
             },
             {
               "name": "Lateral raise",
@@ -455,7 +466,8 @@ const DATA = {
             {
               "name": "Romanian deadlift",
               "sets": 3,
-              "reps": "6-10"
+              "reps": "6-10",
+              "tip": "Stretch-focused: push the hips back and lower until the hamstrings are stretched hard with a flat back (about shin height), then stand."
             },
             {
               "name": "Walking lunge or leg press",
@@ -515,9 +527,10 @@ const DATA = {
               "reps": "8-10"
             },
             {
-              "name": "Leg curl",
+              "name": "Seated leg curl",
               "sets": 2,
-              "reps": "10-12"
+              "reps": "10-12",
+              "tip": "Stretch-focused pick: seated curls train the hamstrings at a longer length than lying ones. Lower slowly, 2 to 3 seconds."
             },
             {
               "name": "Hip thrust or Bulgarian split squat",
@@ -561,12 +574,14 @@ const DATA = {
             {
               "name": "Lat pulldown",
               "sets": 3,
-              "reps": "8-12"
+              "reps": "8-12",
+              "tip": "Stretch-focused: let the arms rise fully at the top so the lats stretch, then pull the elbows down. Do not lean far back."
             },
             {
               "name": "Cable lateral raise",
               "sets": 3,
               "reps": "12-15",
+              "tip": "Stretch-focused: set the cable low and behind or across you so the side delt is stretched at the bottom. Lead with the elbow.",
               "side": true
             },
             {
@@ -575,9 +590,10 @@ const DATA = {
               "reps": "10-12"
             },
             {
-              "name": "Curl",
+              "name": "Incline dumbbell curl",
               "sets": 2,
-              "reps": "10-12"
+              "reps": "10-12",
+              "tip": "Stretch-focused pick: sit back on a 45 to 60 degree bench so your arms hang behind you, and lower slowly to a full stretch. Use less weight than a standing curl."
             }
           ]
         },
@@ -593,7 +609,8 @@ const DATA = {
             {
               "name": "Romanian deadlift",
               "sets": 3,
-              "reps": "8-10"
+              "reps": "8-10",
+              "tip": "Stretch-focused: push the hips back and lower until the hamstrings are stretched hard with a flat back (about shin height), then stand."
             },
             {
               "name": "Walking lunge or leg press",
@@ -601,19 +618,22 @@ const DATA = {
               "reps": "10-12"
             },
             {
-              "name": "Leg curl",
+              "name": "Seated leg curl",
               "sets": 3,
-              "reps": "10-12"
+              "reps": "10-12",
+              "tip": "Stretch-focused pick: seated curls train the hamstrings at a longer length than lying ones. Lower slowly, 2 to 3 seconds."
             },
             {
               "name": "Standing calf raise",
               "sets": 3,
-              "reps": "10-15"
+              "reps": "10-15",
+              "tip": "Pause 1 to 2 seconds in the bottom stretch, then rise all the way up."
             },
             {
               "name": "Cable crunch",
               "sets": 3,
-              "reps": "10-15"
+              "reps": "8-12",
+              "tip": "Kneel and round your spine down toward your hips, not just hinge at the hips. Breathe out, hold the squeeze 1 second, and use enough weight that 8 to 12 reps is hard."
             }
           ]
         },
@@ -624,7 +644,8 @@ const DATA = {
             {
               "name": "Incline dumbbell press",
               "sets": 3,
-              "reps": "8-10"
+              "reps": "8-10",
+              "tip": "Lower slowly to a deep stretch at the chest with the elbows about 45 degrees from your sides, then press."
             },
             {
               "name": "Pull-up (assisted if needed)",
@@ -655,6 +676,13 @@ const DATA = {
               "name": "Face pull or rear-delt fly",
               "sets": 3,
               "reps": "12-15"
+            },
+            {
+              "name": "Pallof press",
+              "sets": 2,
+              "reps": "10-12",
+              "side": true,
+              "tip": "Anti-rotation core work. Stand side-on to a cable at chest height, press the handle straight out and hold 2 seconds without letting your torso twist. Reps count per side."
             }
           ]
         },
@@ -673,9 +701,10 @@ const DATA = {
               "reps": "8-10"
             },
             {
-              "name": "Leg curl",
+              "name": "Seated leg curl",
               "sets": 2,
-              "reps": "10-12"
+              "reps": "10-12",
+              "tip": "Stretch-focused pick: seated curls train the hamstrings at a longer length than lying ones. Lower slowly, 2 to 3 seconds."
             },
             {
               "name": "Leg extension",
@@ -690,7 +719,8 @@ const DATA = {
             {
               "name": "Hanging leg raise",
               "sets": 3,
-              "reps": "10-15"
+              "reps": "8-15",
+              "tip": "Curl your pelvis up at the top (tilt it toward your ribs) so the abs work, not just the hip flexors. Lower slowly with no swing. Bend the knees if needed."
             }
           ]
         }
@@ -724,7 +754,8 @@ const DATA = {
             {
               "name": "Lat pulldown",
               "sets": 3,
-              "reps": "8-12"
+              "reps": "8-12",
+              "tip": "Stretch-focused: let the arms rise fully at the top so the lats stretch, then pull the elbows down. Do not lean far back."
             },
             {
               "name": "Leg press or goblet squat",
@@ -760,12 +791,14 @@ const DATA = {
             {
               "name": "Romanian deadlift",
               "sets": 3,
-              "reps": "8-10"
+              "reps": "8-10",
+              "tip": "Stretch-focused: push the hips back and lower until the hamstrings are stretched hard with a flat back (about shin height), then stand."
             },
             {
               "name": "Incline dumbbell press",
               "sets": 3,
-              "reps": "8-10"
+              "reps": "8-10",
+              "tip": "Lower slowly to a deep stretch at the chest with the elbows about 45 degrees from your sides, then press."
             },
             {
               "name": "Pull-up (assisted if needed)",
@@ -773,9 +806,10 @@ const DATA = {
               "reps": "6-10"
             },
             {
-              "name": "Leg curl",
+              "name": "Seated leg curl",
               "sets": 2,
-              "reps": "10-12"
+              "reps": "10-12",
+              "tip": "Stretch-focused pick: seated curls train the hamstrings at a longer length than lying ones. Lower slowly, 2 to 3 seconds."
             },
             {
               "name": "Calf raise",
@@ -785,7 +819,8 @@ const DATA = {
             {
               "name": "Cable crunch",
               "sets": 2,
-              "reps": "10-15"
+              "reps": "8-12",
+              "tip": "Kneel and round your spine down toward your hips, not just hinge at the hips. Breathe out, hold the squeeze 1 second, and use enough weight that 8 to 12 reps is hard."
             }
           ]
         },
@@ -826,7 +861,8 @@ const DATA = {
             {
               "name": "Hanging leg raise",
               "sets": 2,
-              "reps": "10-15"
+              "reps": "8-15",
+              "tip": "Curl your pelvis up at the top (tilt it toward your ribs) so the abs work, not just the hip flexors. Lower slowly with no swing. Bend the knees if needed."
             }
           ]
         }
@@ -1433,6 +1469,8 @@ const DATA = {
     {"match": "diamond", "m": "Triceps, chest"},
     {"match": "push-up", "m": "Chest, front delts, triceps"},
     {"match": "overhead press", "m": "Shoulders (front and side delts), triceps"},
+    {"match": "incline.*curl", "m": "Biceps (stretched position), forearms"},
+    {"match": "pallof", "m": "Obliques, deep core (anti-rotation)"},
     {"match": "incline", "m": "Upper chest, front delts, triceps"},
     {"match": "bench", "m": "Chest, front delts, triceps"},
     {"match": "lateral raise", "m": "Side delts"},
@@ -1459,6 +1497,7 @@ const DATA = {
     {"match": "farmer|carry", "m": "Forearms (grip), traps, core"}
   ],
   "subGroups": [
+    {"match": "pallof", "options": ["Pallof press", "Cable woodchop", "Side plank", "Suitcase carry (one hand)", "Dead bug"]},
     {"match": "shrug", "options": ["Dumbbell shrug", "Barbell shrug", "Machine shrug", "Trap bar shrug", "Upright row (light)"]},
     {"match": "farmer|carry", "options": ["Farmer carry", "Suitcase carry (one hand)", "Dead hang", "Wrist curl", "Reverse curl", "Plate pinch hold"]},
     {"match": "superset", "options": ["Dumbbell curl + overhead dumbbell triceps extension", "EZ-bar curl + skull crusher", "Cable curl + triceps pushdown", "Hammer curl + close-grip push-up", "Backpack curl + chair dips"]},
@@ -1477,7 +1516,10 @@ const DATA = {
     {"match": "dip|chest press|close-grip", "options": ["Machine chest press", "Assisted dip machine", "Close-grip push-up", "Dumbbell bench press", "Push-up", "Close-grip bench press", "Chair dips", "Decline push-up", "Diamond push-up"]},
     {"match": "bench|incline|press", "options": ["Dumbbell bench press", "Incline dumbbell press", "Machine chest press", "Incline machine press", "Smith machine bench press", "Push-up", "Decline push-up", "Feet-elevated push-up", "Slow tempo push-up"]},
     {"match": "pull-up|pulldown|chin", "options": ["Lat pulldown", "Assisted pull-up", "Neutral-grip pulldown", "Single-arm cable pulldown", "Machine high row", "Inverted row under sturdy table", "Towel door row", "Negative pull-up"]},
-    {"match": "row", "options": ["Chest-supported row", "Seated cable row", "One-arm dumbbell row", "Machine row", "T-bar row", "Barbell row", "Inverted row under sturdy table", "One-arm backpack row", "Towel door row"]}
+    {"match": "row", "options": ["Chest-supported row", "Seated cable row", "One-arm dumbbell row", "Machine row", "T-bar row", "Barbell row", "Inverted row under sturdy table", "One-arm backpack row", "Towel door row"]},
+    {"match": "pushdown|triceps extension", "options": ["Overhead cable triceps extension", "Overhead dumbbell triceps extension", "Skull crusher", "Triceps pushdown", "Cable triceps kickback"]},
+    {"match": "pulldown|pull-up|chin-up", "options": ["Lat pulldown (full stretch at the top)", "Straight-arm pulldown", "Single-arm cable pulldown", "Neutral-grip pull-up", "Chin-up", "Assisted pull-up machine"]},
+    {"match": "incline|bench|chest press", "options": ["Incline dumbbell press (deep stretch)", "Dumbbell bench press (deep stretch)", "Cable fly (arms back)", "Machine chest press", "Dips (lean forward)", "Deficit push-ups"]}
   ],
   "warmup": {
     "intro": "Do the dynamic part first (moving, no holding), then the static part (hold still, no bouncing). Before lifting keep holds short, 20 to 30 seconds, because long holds can blunt power. Do the longer holds after training. Pain is a stop sign; a stretch should feel like tension only.",
@@ -4831,3 +4873,15 @@ DATA.trendyRecipes.push(
   "tip": "Cayenne is very hot: start with 2 tsp if you are not used to it. Wash your hands before touching your face. Dill pickles are the classic cooling side."
 }
 );
+
+DATA.stretchIntro = "Training a muscle while it is stretched under load looks like a good way to grow it, though the research is promising rather than settled for every muscle. Where two lifts are about equal, pick the one that stretches the muscle more. The Substituted drop-down on each lift lists these options. Use a range of motion that is pain free and controlled.";
+DATA.stretchPicks = [
+  "**Hamstrings:** seated leg curl over lying; Romanian deadlift down to a deep hamstring stretch.",
+  "**Biceps:** incline dumbbell curl, or a cable curl with the cable behind you, over standing curls.",
+  "**Triceps:** overhead cable or dumbbell extension over pushdowns.",
+  "**Lats:** full-stretch lat pulldown or straight-arm pulldown; pull-ups from a dead hang.",
+  "**Chest:** incline dumbbell press and dips lowered to a deep, controlled stretch; cable fly with the arms back.",
+  "**Side delts:** cable lateral raise with the cable behind or across you.",
+  "**Calves:** standing raise with a 1 to 2 second pause at the bottom; seated raise for the soleus.",
+  "**Quads and glutes:** deep squat, hack squat or leg press, and the Bulgarian split squat."
+];

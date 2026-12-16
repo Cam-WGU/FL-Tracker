@@ -98,3 +98,9 @@ version, raise the number in `index.html`, for example `app.js?v=1` to
 - Lifts tab: each exercise has + Warm-up set / + Extra set buttons (and - to remove the last). Counts are saved per exercise per week in S.xs (synced, sync.js v8); warm-up numbers are in S.lifts under keys starting "u". Warm-ups are not counted in the "sets logged" bar; extra sets are.
 - exKind() in app.js sorts exercises into time (planks, holds, wall sit: Time (sec) plus weight), leg (Reps per leg), core (per side) and arm (Reps per arm). Edit its patterns to reclassify an exercise.
 - Added recipes: Birria tacos, Zaxby's style, Cane's style and Nashville hot chicken paste blends (pushed onto DATA.trendyRecipes at the end of data.js).
+
+## 2026-12-16 update: Pull trim, stretch picks, ab work
+- Pull (Version 1) trimmed from about 23 to 19 sets: removed Dumbbell shrug and Farmer carry (the last two slots, so saved numbers for the other lifts stay put).
+- Stretch-focused picks: Leg curl is now Seated leg curl, Curl is now Incline dumbbell curl (all programs). Stretch tips added to several lifts. New "Stretch-focused picks" section on the Lifts tab is DATA.stretchIntro and DATA.stretchPicks at the end of data.js.
+- Isolation effort: compounds stop 1 to 3 reps short of failure, isolation lifts 0 to 2 short (trainIntro, fiveIntro).
+- Ab work: Cable crunch 8-12 reps, Hanging leg raise 8-15 reps (tilt tips), Pallof press added to the Upper days.

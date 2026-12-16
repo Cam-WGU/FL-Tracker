@@ -479,6 +479,7 @@ function renderLifts(){
   card.append(box);
  });
  kids.push(card);upd();
+ kids.push(el('h3',null,'Stretch-focused picks'));kids.push(el('p',{class:'small mute'},DATA.stretchIntro));kids.push(bullets(DATA.stretchPicks));
  kids.push(el('p',{class:'small mute'},'Type the weight once and it fills the empty sets below it, so you only change the sets that differ. Last week\'s numbers show in the boxes until you enter new ones.'));
  kids.push(el('div',{class:'sr'},el('button',{class:'btn small',onclick:()=>{if(confirm('Clear all weights, reps and status notes for '+s.name+', week '+S.wk+'?')){s.ex.forEach((_,i)=>{delete S.lifts['r'+lk(p,s,i,S.wk)];delete S.lifts['u'+lk(p,s,i,S.wk)];delete S.xs['x|'+lk(p,s,i,S.wk)];delete S.xs['w|'+lk(p,s,i,S.wk)];delete S.exnote[lk(p,s,i,S.wk)]});save();renderLifts()}}},'Clear this session'),
   el('button',{class:'btn small',onclick:startNewBlock},'Start new block'),
