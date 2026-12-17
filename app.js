@@ -129,6 +129,7 @@ function showTab(){
   b.onclick=ev=>{ev.stopPropagation();openMenu(b,n[1],cur)};return b}));
  TABS.forEach(([k])=>$('tab-'+k).classList.toggle('on',cur===k));
  window.scrollTo(0,0);
+ rtVis(cur);
 }
 document.addEventListener('click',closeMenu);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
@@ -284,6 +285,7 @@ function renderWeek(){
  const c=$('tab-week');const kids=[];
  kids.push(el('h2',null,'Weekly schedule'));
  kids.push(...trackerNodes());
+ kids.push(...plannerNodes());
  kids.push(el('h2',null,'All schedules'));
  kids.push(el('p',null,DATA.scheduleIntro));
  const order=['five','two','three'];
@@ -316,7 +318,7 @@ function exParts(e){return e.parts&&e.parts.length?e.parts:[null]}
 function sfx(pi){return pi?String(pi+1):''}              // '' for the first part, '2' for the second
 function sideKey(p,s,i){return p.id+'|'+s.name+'|'+i}
 function isSide(p,s,i,e){const v=S.sides[sideKey(p,s,i)];return v===undefined?!!e.side:!!v}
-function exKind(n){return /plank|hold|wall sit/i.test(n)?'time':/hanging|dead bug|crunch|snow angel/i.test(n)?'core':/squat|lunge|leg|calf|romanian|deadlift|hip thrust|glute|step-up|hamstring|good morning|bridge/i.test(n)?'leg':'arm'}   // time = planks and holds; leg; core; arm (everything else)
+function exKind(n){return /plank|hold|wall sit/i.test(n)?'time':/hanging|dead bug|crunch|snow angel|pallof/i.test(n)?'core':/squat|lunge|leg|calf|romanian|deadlift|hip thrust|glute|step-up|hamstring|good morning|bridge/i.test(n)?'leg':'arm'}   // time = planks and holds; leg; core; arm (everything else)
 function sideWord(k){return k==='leg'?'leg':k==='arm'?'arm':'side'}
 function setText(x,pi,side,tm){                              // "40 x 10"  or  "20 x 12/11" (left/right)
  const f=sfx(pi),w=x['w'+f],r=x['r'+f],rr=x['rr'+f];
@@ -397,8 +399,9 @@ function renderLifts(){
  const prog=el('div',{class:'prog'},el('i'));const pt=el('span',{class:'small mute'});
  // upd: the "N of M sets logged" bar. A set counts once its reps box (left reps for per arm) is filled.
  // Skipped exercises are left out of the total so the bar can still reach 100%.
- function upd(){let tot=0,done=0;s.ex.forEach((e,i)=>{const nt=getNote(p,s,i,S.wk);if(nt&&nt.st==='skipped')return;const n=exParts(e).length,es=e.sets+(S.xs['x|'+lk(p,s,i,S.wk)]||0);tot+=es*n;const a=getSets(p,s,i,S.wk);for(let j=0;j<es;j++)for(let pi=0;pi<n;pi++){const v=a[j]&&a[j]['r'+sfx(pi)];if(v!==''&&v!=null)done++}});prog.firstChild.style.width=(tot?done/tot*100:0)+'%';pt.textContent=done+' of '+tot+' sets logged this session'}
- const card=el('div',{class:'card'});
+ function upd(){let tot=0,done=0;s.ex.forEach((e,i)=>{const nt=getNote(p,s,i,S.wk);if(nt&&nt.st==='skipped')return;const n=exParts(e).length,es=e.sets+(S.xs['x|'+lk(p,s,i,S.wk)]||0);tot+=es*n;const a=getSets(p,s,i,S.wk);for(let j=0;j<es;j++)for(let pi=0;pi<n;pi++){const v=a[j]&&a[j]['r'+sfx(pi)];if(v!==''&&v!=null)done++}});prog.firstChild.style.width=(tot?done/tot*100:0)+'%';pt.textContent=done+' of '+tot+' sets logged this session';fillSets()}
+ const card=el('div',{class:'card'});const setsBox=el('div');
+ function fillSets(){setsBox.replaceChildren(setsTable(countSets(p,p.sessions,S.wk),true))}
  card.append(el('div',{class:'row'},el('b',null,s.name+'  ('+s.sub+')'),pt),prog);
  s.ex.forEach((e,i)=>{
   const key='r'+lk(p,s,i,S.wk);
@@ -444,8 +447,8 @@ function renderLifts(){
     ins[j][pi]={w,r,rr};
     // typing a weight fills the empty weight boxes below it in the same section
     w.addEventListener('change',()=>{if(w.value!==''){for(let k=j+1;k<ins.length;k++){const q=ins[k][pi];if(q&&q.w.value==='')q.w.value=w.value}}saveAll()});
-    r.addEventListener('change',saveAll);
-    if(rr)rr.addEventListener('change',saveAll);
+    r.addEventListener('change',()=>{saveAll();if(!side&&r.value!=='')rtAuto(e,kind)});
+    if(rr)rr.addEventListener('change',()=>{saveAll();if(rr.value!=='')rtAuto(e,kind)});
     box.append(el('div',{class:'setrow'+(side?' side':'')},el('span',{class:'sl'},j>=e.sets?'Extra '+(j-e.sets+1):'Set '+(j+1)),w,el('span',{class:'x'},tm?'lb':'x'),r,rr));
    }
   });
@@ -479,6 +482,7 @@ function renderLifts(){
   card.append(box);
  });
  kids.push(card);upd();
+ kids.push(el('h3',null,'Sets per muscle, Wk '+S.wk));kids.push(el('p',{class:'small mute'},'Adds up every session in '+p.name+' for week '+S.wk+'. Logged counts sets with reps entered. '+DATA.setNote));kids.push(setsBox);
  kids.push(el('h3',null,'Stretch-focused picks'));kids.push(el('p',{class:'small mute'},DATA.stretchIntro));kids.push(bullets(DATA.stretchPicks));
  kids.push(el('p',{class:'small mute'},'Type the weight once and it fills the empty sets below it, so you only change the sets that differ. Last week\'s numbers show in the boxes until you enter new ones.'));
  kids.push(el('div',{class:'sr'},el('button',{class:'btn small',onclick:()=>{if(confirm('Clear all weights, reps and status notes for '+s.name+', week '+S.wk+'?')){s.ex.forEach((_,i)=>{delete S.lifts['r'+lk(p,s,i,S.wk)];delete S.lifts['u'+lk(p,s,i,S.wk)];delete S.xs['x|'+lk(p,s,i,S.wk)];delete S.xs['w|'+lk(p,s,i,S.wk)];delete S.exnote[lk(p,s,i,S.wk)]});save();renderLifts()}}},'Clear this session'),
@@ -487,7 +491,7 @@ function renderLifts(){
   el('label',{class:'btn small'},'Import log',el('input',{type:'file',accept:'application/json',style:'display:none',onchange:importLog}))));
  kids.push(el('p',{class:'small mute'},'Logs save in this browser only. Export to move them to another device.'));
  kids.push(...renderPastBlocks());
- kids.push(el('div',{class:'callout'},el('b',null,'Rules. '),'Stop each exercise 1 to 3 reps short of failure. The last set of isolation lifts can go to failure. Warm up with 1 to 2 lighter sets on the first lift, and keep the order as written.'));
+ kids.push(el('div',{class:'callout'},el('b',null,'Rules. '),'Stop compound lifts 1 to 3 reps short of failure, and isolation lifts 0 to 2 short (the last set can go to failure). Warm up with 1 to 2 lighter sets on the first lift, and keep the order as written.'));
  kids.push(el('h3',null,'Progression and recovery'));
  kids.push(bullets(DATA.progression));
  c.replaceChildren(...kids);
@@ -964,6 +968,186 @@ function renderCal(){
 }
 // Wrap renderWeek so the Calendar redraws every time the Schedule is redrawn (both read S.done).
 const _renderWeek=renderWeek;renderWeek=function(){_renderWeek();renderCal()};
+
+/* ---------- WEEK PLANNER ----------
+   Sits on the Schedule tab under the weekly tracker. It lists the next 10 days and lets you set each day (rest,
+   class or any lift session). That writes S.over, the same setting as Change this day on the Calendar. It also
+   checks spacing, using the lifts you ticked as done (S.done) and the plan for the coming days:
+     - the same session again 3 days or less after it was last done or planned
+     - a session that works the same muscles as the one the day before (grp below)
+     - the 5th lifting day in a row
+   Suggest a plan tries every way of placing this week's unfinished sessions on the days left (skipping up to two)
+   and shows the one with the fewest warnings. Nothing changes until you press Apply. */
+const PL_DAYS=10;
+let PLS=null;   // the last suggestion shown (not saved)
+// sessNameFrom: "Lower 1, quads" or "Push (swapped in)" -> the lift session name ("Lower 1", "Push"), or null for rest and class.
+function sessNameFrom(text){const t=String(text).toLowerCase();let best=null;DATA.programs.forEach(p=>p.sessions.forEach(s=>{if(t.startsWith(s.name.toLowerCase())&&(!best||s.name.length>best.length))best=s.name}));return best}
+// grp: which muscle areas a session works: P = chest, shoulders, triceps; B = back, biceps; Q = quads; H = hamstrings, glutes.
+function grp(n){n=String(n).toLowerCase();if(/^push/.test(n))return['P'];if(/^pull/.test(n))return['B'];if(/^upper|^lift a/.test(n))return['P','B'];if(/^lower|^lift b/.test(n))return['Q','H'];if(/^lift c/.test(n))return['H','P','B'];return[]}
+const GN={P:'chest, shoulders and triceps',B:'back and biceps',Q:'quads',H:'hamstrings and glutes'};
+// planFor: what a date has in it: {n: lift session name or null, label, src}. A Calendar change wins, then the schedule row
+// (a row already ticked done, possibly on another day, counts as nothing left for that date).
+function planFor(ds){
+ const ov=S.over[ds];
+ if(ov){const parts=ovParts(ov);return {n:parts.find(x=>x!=='Class')||null,label:ovLabel(ov),src:'over'}}
+ const d=parseD(ds),back=S.wt==='five'?d.getDay():(d.getDay()+6)%7,ws=addD(d,-back),r=sched().rows[back];
+ if(!r)return {n:null,label:'Nothing planned',src:'plan'};
+ if(isRest(r))return {n:null,label:r[1],src:'plan'};
+ const dn=S.done[dkey(ws,back)];
+ if(dn)return {n:null,label:r[1]+' (already done '+nice(parseD(dn.d))+')',src:'done'};
+ return {n:sessNameFrom(r[1]),label:r[1],src:'plan'};
+}
+function liftHistory(){const m=doneByDate(),out=[];Object.keys(m).forEach(ds=>m[ds].forEach(x=>{const n=sessNameFrom(x.name);if(n)out.push({ds:ds,n:n,fut:false})}));return out}
+// planEvents: every lift done so far plus the next PL_DAYS days. assign (optional) fixes the days it lists, used when testing suggestions.
+function planEvents(assign){
+ const ev=liftHistory(),td=todayStr(),doneToday=ev.some(e=>e.ds===td);
+ for(let i=doneToday?1:0;i<PL_DAYS;i++){const ds=isoD(addD(parseD(td),i));const n=(assign&&ds in assign)?assign[ds]:planFor(ds).n;if(n)ev.push({ds:ds,n:n,fut:true})}
+ return ev}
+// checkEvents: warnings per date for planned days: {ds: [{w: weight, t: text}]}. Weight 4 = fix it, 1 to 1.5 = be careful.
+function checkEvents(ev){
+ const out={},add=(ds,w,t)=>{(out[ds]=out[ds]||[]).push({w:w,t:t})};
+ const e2=ev.map(e=>({ds:e.ds,n:e.n,fut:e.fut,t:dayNum(e.ds),g:grp(e.n)})).sort((a,b)=>a.t-b.t);
+ e2.forEach((e,i)=>{if(!e.fut)return;
+  e2.slice(0,i).forEach(o=>{const gap=e.t-o.t;if(gap<1||gap>3)return;
+   if(o.n===e.n)add(e.ds,gap<=2?4:1,e.n+' was '+(gap===1?'the day before':gap+' days before ('+nice(parseD(o.ds))+')')+', which is short for the same session. '+(gap<=2?'Move it or skip one.':'Keep it a notch lighter and stop 2 to 3 reps short.'));
+   else if(gap===1){const sh=e.g.filter(x=>o.g.includes(x));if(sh.length)add(e.ds,4,'The day before is '+o.n+', which also works your '+sh.map(x=>GN[x]).join(' and ')+'. A rest day between is better.')}
+    else if(gap<=3){const sh=e.g.filter(x=>(x==='Q'||x==='H')&&o.g.includes(x));if(sh.length===2)add(e.ds,1.5,o.n+' was '+gap+' days before ('+nice(parseD(o.ds))+') and also works your quads, hamstrings and glutes. A full rest day or two between lower days helps.')}
+  })});
+ const days=[...new Set(e2.map(e=>e.t))].sort((a,b)=>a-b);let run=0,prev=null;
+ days.forEach(t=>{run=(prev!==null&&t-prev===1)?run+1:1;prev=t;if(run>=5)e2.filter(e=>e.t===t&&e.fut).forEach(e=>add(e.ds,1.5,'Lifting day '+run+' in a row. Plan a rest day soon.'))});
+ return out}
+const warnScore=o=>Object.values(o).reduce((a,l)=>a+l.reduce((b,x)=>b+x.w,0),0);
+function combos(n,k){const out=[];(function rec(st,cur){if(cur.length===k){out.push(cur.slice());return}for(let i=st;i<n;i++){cur.push(i);rec(i+1,cur);cur.pop()}})(0,[]);return out}
+// suggestPlan: best placement of this week's unfinished sessions on the days left this week, or null if nothing is left.
+function suggestPlan(){
+ const td=todayStr(),ws=weekStart(0),wes=isoD(addD(ws,6)),hist=liftHistory();
+ const doneNames=new Set(hist.filter(e=>e.ds>=isoD(ws)&&e.ds<=wes).map(e=>e.n));
+ const todo=sched().rows.filter(r=>!isRest(r)).map(r=>sessNameFrom(r[1])).filter(n=>n&&!doneNames.has(n));
+ const days=[];for(let i=hist.some(e=>e.ds===td)?1:0;i<PL_DAYS;i++){const ds=isoD(addD(parseD(td),i));if(ds>wes)break;days.push(ds)}
+ if(!todo.length||!days.length)return null;
+ const p=curProg(),KS=0.1;   // KS: cost of each set a muscle falls short of 10 for the week
+ const shortfall=names=>{const t=countSets(p,names.map(n=>p.sessions.find(s=>s.name===n)).filter(Boolean),0);return MG.reduce((a,g)=>a+Math.max(0,10-t[g].plan),0)};
+ const base=[...doneNames];
+ let best=null;
+ for(let mask=(1<<todo.length)-1;mask>=0;mask--){
+  const keep=todo.filter((_,i)=>mask&(1<<i)),drop=todo.filter((_,i)=>!(mask&(1<<i)));
+  if(drop.length>2||keep.length>days.length)continue;
+  const dw=drop.reduce((x,n)=>x+(/^lower/i.test(n)&&base.some(b=>/^lower/i.test(b))?0.5:2.5),0)+KS*shortfall(base.concat(keep));
+  combos(days.length,keep.length).forEach(c=>{
+   const assign={};days.forEach(ds=>{assign[ds]=null});c.forEach((di,j)=>{assign[days[di]]=keep[j]});
+   const w=warnScore(checkEvents(planEvents(assign)))+dw;
+   if(!best||w<best.w-1e-9)best={w:w,assign:assign,drop:drop}});
+ }
+ return best}
+// applyPlan: write a suggestion into S.over (only where it differs from the schedule).
+function applyPlan(pl){
+ Object.keys(pl.assign).forEach(ds=>{delete S.over[ds]});
+ Object.keys(pl.assign).forEach(ds=>{const want=pl.assign[ds],def=planFor(ds).n;if(want){if(want!==def)S.over[ds]='lift:'+want}else if(def)S.over[ds]='rest'});
+ PLS=null;save();renderWeek();renderHome();renderWarm()}
+const fmtN=n=>n%1?n.toFixed(1):String(n);
+const MG=['Chest','Back','Shoulders','Biceps','Triceps','Quads','Hamstrings','Glutes','Calves','Abs'];
+function setMapOf(name){return (DATA.setMap||[]).find(x=>new RegExp(x.match,'i').test(name))||null}
+// countSets: planned and logged hard sets per muscle for some sessions of one program in one block week (see DATA.setMap).
+function countSets(p,sessions,wk){
+ const t={};MG.forEach(g=>{t[g]={plan:0,log:0}});
+ sessions.forEach(s=>s.ex.forEach((e,i)=>{
+  const nt=getNote(p,s,i,wk);if(nt&&nt.st==='skipped')return;
+  const m=setMapOf(e.name);if(!m)return;
+  const es=e.sets+(S.xs['x|'+lk(p,s,i,wk)]||0),a=getSets(p,s,i,wk);let lg=0;for(let j=0;j<es;j++){const x=a[j];if(x&&x.r!==''&&x.r!=null)lg++}
+  (m.p||[]).forEach(g=>{t[g].plan+=es;t[g].log+=lg});(m.s||[]).forEach(g=>{t[g].plan+=es/2;t[g].log+=lg/2});
+ }));
+ return t}
+function setsTable(tot,showLog){
+ const rows=MG.map(g=>{const x=tot[g],st=x.plan<10?'below 10':x.plan>20?'above 20':'in range';
+  return el('tr',null,el('td',null,g),showLog?el('td',null,fmtN(x.log)):null,el('td',null,fmtN(x.plan)),
+   el('td',null,el('div',{class:'sbar'},el('i',{class:'pl',style:'width:'+Math.min(100,x.plan/20*100)+'%'}),showLog?el('i',{class:'lg',style:'width:'+Math.min(100,x.log/20*100)+'%'}):null,el('u')),el('span',{class:'small mute'},st)))});
+ return el('div',{class:'tw'},el('table',null,el('thead',null,el('tr',null,['Muscle',showLog?'Logged':null,'Planned','Against 10 to 20'].map(h=>h?el('th',null,h):null))),el('tbody',null,rows)))}
+function plannerNodes(){
+ const out=[],td=todayStr(),hist=liftHistory(),doneOn={};hist.forEach(e=>{(doneOn[e.ds]=doneOn[e.ds]||[]).push(e.n)});
+ const ev=planEvents(),warn=checkEvents(ev);
+ out.push(el('h2',null,'Plan the next '+PL_DAYS+' days'));
+ out.push(el('p',{class:'small mute'},'Change a day to move, add or skip a session. This is the same setting as Change this day on the Calendar. Warnings check rest between sessions that work the same muscles, a repeat of the same session within 3 days, and long runs of lifting days. They are a rule of thumb, so use your own judgement.'));
+ const card=el('div',{class:'card'});
+ for(let i=0;i<PL_DAYS;i++){
+  const ds=isoD(addD(parseD(td),i)),pf=planFor(ds),ov=S.over[ds],dn=doneOn[ds],ws=warn[ds];
+  const sel=el('select',{'aria-label':'Plan for '+nice(parseD(ds))},
+   el('option',{value:''},ov?'Back to the schedule':'As scheduled'),
+   el('option',{value:'rest'},'Rest day'),el('option',{value:'class'},'Combat class'),
+   curProg().sessions.map(s=>el('option',{value:'lift:'+s.name},'Lift: '+s.name)),
+   curProg().sessions.map(s=>el('option',{value:'both:'+s.name},'Class + lift: '+s.name)));
+  sel.value=ov||'';
+  sel.addEventListener('change',()=>{if(sel.value)S.over[ds]=sel.value;else delete S.over[ds];PLS=null;save();renderWeek();renderHome();renderWarm()});
+  const row=el('div',{class:'prow'+(i===0?' now':'')},
+   el('div',{class:'pd'},el('b',null,nice(parseD(ds))),i===0?el('span',{class:'tag'},'today'):null),
+   el('div',{class:'pm'},el('div',null,pf.label),dn?el('div',{class:'small mute'},'Done: '+dn.join(', ')):null),
+   el('div',{class:'ps'},sel));
+  card.append(row);
+  if(ws)ws.forEach(x=>card.append(el('div',{class:'pw '+(x.w>=4?'hard':'soft')},x.t)));
+ }
+ out.push(card);
+ const wsd=isoD(weekStart(0)),wed=isoD(addD(weekStart(0),6));
+ const names=hist.filter(e=>e.ds>=wsd&&e.ds<=wed).map(e=>e.n).concat(ev.filter(e=>e.fut&&e.ds<=wed).map(e=>e.n));
+ const p=curProg(),ss=names.map(n=>p.sessions.find(s=>s.name===n)).filter(Boolean);
+ out.push(el('div',{class:'sr'},
+  el('button',{class:'btn primary',onclick:()=>{PLS=suggestPlan()||{none:true};renderWeek()}},'Suggest a plan for the rest of this week'),
+  el('button',{class:'btn small',onclick:()=>{for(let i=0;i<PL_DAYS;i++)delete S.over[isoD(addD(parseD(td),i))];PLS=null;save();renderWeek();renderHome();renderWarm()}},'Reset these days to the schedule')));
+ if(PLS){
+  const b=el('div',{class:'card sug'});
+  if(PLS.none)b.append(el('p',null,'Nothing left to place this week.'));
+  else{
+   b.append(el('h3',{style:'margin-top:0'},'Suggested plan'));
+   Object.keys(PLS.assign).forEach(ds=>b.append(el('div',{class:'gi'},el('b',null,nice(parseD(ds))),el('span',{style:'margin-left:auto'},PLS.assign[ds]||'Rest'))));
+   if(PLS.drop.length)b.append(el('p',{class:'small'},el('b',null,'Skipped this week: '),PLS.drop.join(', ')+'. Keeping it would cost more recovery than it gives.'));
+   const left=checkEvents(planEvents(PLS.assign)),cnt=Object.values(left).reduce((a,l)=>a+l.length,0);
+   b.append(el('p',{class:'small mute'},cnt?cnt+' lighter warning'+(cnt>1?'s':'')+' remain, mostly where this week runs into next week. They show in the list after you apply it.':'No warnings with this plan.'));
+   b.append(el('div',{class:'sr'},el('button',{class:'btn primary',onclick:()=>applyPlan(PLS)},'Apply this plan'),el('button',{class:'btn small',onclick:()=>{PLS=null;renderWeek()}},'Dismiss')));
+  }
+  out.push(b);
+ }
+ out.push(el('h3',null,'Sets per muscle this week, if you follow the plan'));
+ out.push(el('p',{class:'small mute'},'Adds up the sets in '+p.name+' for the sessions done so far this week plus the ones planned. '+DATA.setNote));
+ out.push(setsTable(countSets(p,ss,0),false));
+ return out}
+
+/* ---------- REST TIMER ----------
+   A bar at the bottom of the Lifts tab. Logging reps for a set starts it (turn that off with the tick box), or tap a preset.
+   It counts down to an end time, so it stays right if the phone sleeps; it beeps and vibrates (where the phone allows it)
+   when the time is up. The on/off choice is kept in this browser only (key flp_rest_v1), not synced. */
+const RT={end:0,iv:null,auto:true,beeped:true,over:0};
+try{const q=JSON.parse(localStorage.getItem('flp_rest_v1')||'{}');if(q.auto===false)RT.auto=false}catch(e){}
+function rtSave(){try{localStorage.setItem('flp_rest_v1',JSON.stringify({auto:RT.auto}))}catch(e){}}
+let RAC=null;
+function rtUnlock(){try{if(!RAC){const A=window.AudioContext||window.webkitAudioContext;if(A)RAC=new A()}if(RAC&&RAC.state==='suspended')RAC.resume()}catch(e){}}
+document.addEventListener('pointerdown',rtUnlock);document.addEventListener('keydown',rtUnlock);
+function rtBeep(){try{rtUnlock();if(RAC)[0,.25,.5].forEach(t=>{const o=RAC.createOscillator(),g=RAC.createGain();o.frequency.value=880;g.gain.value=.25;o.connect(g);g.connect(RAC.destination);o.start(RAC.currentTime+t);o.stop(RAC.currentTime+t+.15)})}catch(e){}
+ try{if(navigator.vibrate)navigator.vibrate([250,120,250,120,250])}catch(e){}}
+const rtFmt=s=>{s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const RTU={};
+function rtBuild(){
+ if(RTU.bar)return;
+ const b=el('div',{id:'rest',class:'restbar',role:'timer','aria-label':'Rest timer'});
+ RTU.bar=b;RTU.time=el('span',{class:'rtime'},'0:00');RTU.msg=el('span',{class:'rmsg small'},'Rest timer');RTU.fill=el('i');
+ const btn=(t,fn)=>el('button',{class:'btn small',onclick:fn},t);
+ RTU.auto=el('input',{type:'checkbox',checked:RT.auto,onchange:ev=>{RT.auto=ev.target.checked;rtSave()}});
+ b.append(el('div',{class:'rprog'},RTU.fill),
+  el('div',{class:'rrow'},RTU.msg,RTU.time,btn('-15 s',()=>rtAdd(-15)),btn('+15 s',()=>rtAdd(15)),btn('Stop',rtStop)),
+  el('div',{class:'rrow'},[60,90,120,180].map(s=>btn(rtFmt(s),()=>rtStart(s))),el('label',{class:'chk small'},RTU.auto,' Start when I log a set')));
+ document.body.append(b);b.style.display='none';
+}
+function rtStart(sec){rtBuild();RT.dur=sec;RT.end=Date.now()+sec*1000;RT.beeped=false;clearInterval(RT.iv);RT.iv=setInterval(rtTick,250);RTU.bar.classList.remove('over');rtTick();rtVis()}
+function rtStop(){RT.end=0;clearInterval(RT.iv);RT.iv=null;if(RTU.bar){RTU.bar.classList.remove('over');RTU.time.textContent='0:00';RTU.msg.textContent='Rest timer';RTU.fill.style.width='0'}rtVis()}
+function rtAdd(d){if(RT.end>Date.now()){RT.end+=d*1000;RT.dur=Math.max(5,(RT.dur||0)+d);rtTick()}else if(d>0)rtStart(d)}
+function rtTick(){
+ if(!RT.end)return;const left=(RT.end-Date.now())/1000;
+ RTU.time.textContent=rtFmt(left);RTU.fill.style.width=Math.min(100,Math.max(0,(1-left/(RT.dur||1))*100))+'%';RTU.msg.textContent='Resting';
+ if(left<=0&&!RT.beeped){RT.beeped=true;clearInterval(RT.iv);RT.iv=null;RT.end=0;RTU.bar.classList.add('over');RTU.msg.textContent='Rest over. Next set.';RTU.time.textContent='0:00';rtBeep();setTimeout(()=>{if(!RT.end){RTU.bar.classList.remove('over');RTU.msg.textContent='Rest timer'}},8000)}
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&RT.end)rtTick()});
+// rtVis: show the bar on the Lifts tab, or anywhere while it is counting down.
+function rtVis(cur){rtBuild();if(cur)RT.cur=cur;const on=RT.cur==='lifts'||RT.end>0;RTU.bar.style.display=on?'':'none';document.body.classList.toggle('hasrest',on)}
+// restFor: default rest by rep range: heavy (up to 8 reps) 3:00, 9 to 12 reps 2:00, higher 1:30, abs and holds 1:00.
+function restFor(e,kind){const hi=parseInt(String(e.reps).split('-').pop())||10;if(kind==='time'||kind==='core')return 60;return hi<=8?180:hi<=12?120:90}
+function rtAuto(e,kind){if(RT.auto)rtStart(restFor(e,kind))}
 
 /* ---------- boot ---------- */
 // renderAll: redraw every tab (used at start, on week type change, and after Import).

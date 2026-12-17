@@ -172,3 +172,24 @@ input.pin{display:block;width:150px;margin-top:4px;font:700 28px/1 var(--body);l
 
 .setrow.wu .sl{color:var(--mute);font-style:italic}
 .xrow{margin:6px 0 2px;flex-wrap:wrap}
+
+/* week planner */
+.prow{display:grid;grid-template-columns:110px 1fr auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.prow:first-child{border-top:0}.prow.now .pd b{color:var(--red)}
+.prow select{max-width:190px}
+.pw{font-size:13px;padding:4px 8px;margin:0 0 6px 120px;border-left:3px solid var(--warn);color:var(--warn)}
+.pw.hard{border-color:var(--bad);color:var(--bad)}
+.card.sug{border-color:var(--red)}
+@media(max-width:560px){.prow{grid-template-columns:90px 1fr}.prow .ps{grid-column:1 / -1}.prow select{max-width:none;width:100%}.pw{margin-left:0}}
+/* sets per muscle */
+.sbar{position:relative;height:10px;background:#1f1f1f;min-width:110px;margin-bottom:2px}
+.sbar i{position:absolute;left:0;top:0;height:100%}.sbar i.pl{background:#5a2a2a}.sbar i.lg{background:var(--red);height:50%;top:50%}
+.sbar u{position:absolute;top:-2px;bottom:-2px;width:2px;background:#fff;opacity:.6;text-decoration:none}.sbar u:nth-of-type(1){left:50%}
+/* rest timer */
+.restbar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#0a0a0a;border-top:2px solid var(--red);padding:6px 12px calc(8px + env(safe-area-inset-bottom))}
+.restbar .rprog{height:3px;background:#222;margin:-6px -12px 6px}.restbar .rprog i{display:block;height:100%;width:0;background:var(--red)}
+.restbar .rrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;max-width:1040px;margin:0 auto 4px}
+.restbar .rtime{font:italic 800 32px/1 var(--disp);min-width:70px}
+.restbar.over{background:#3a0000}.restbar.over .rtime{color:#fff}
+body.hasrest{padding-bottom:120px}
+@media print{.restbar{display:none!important}}

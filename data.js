@@ -167,7 +167,7 @@ const DATA = {
     "Drop back to the 2-class week if your main lifts fall for 2 weeks in a row, sleep or hunger gets bad, or something starts to hurt. Take an easy week (half the sets, same weights) every 6 to 8 weeks.",
     "Meals and calories do not change. Use the same weekly meals and let MacroFactor adjust your targets."
   ],
-  "v2Intro": "Same schedule as version 1. Push, Pull and Lower 1 are heavy (5 to 8 reps); Upper and Lower 2 use moderate reps to spare your joints. Sessions are 11 to 15 sets, and the few isolation lifts cover side delts, rear delts, hamstrings and calves. Use it when time is short or your joints need a break from high-volume accessories.",
+  "v2Intro": "Same schedule as version 1. Push, Pull and Lower 1 are heavy (5 to 8 reps); Upper and Lower 2 use moderate reps to spare your joints. Sessions are 12 to 16 sets, and the few isolation lifts cover side delts, rear delts, hamstrings, calves and abs. Use it when time is short or your joints need a break from high-volume accessories.",
   "programs": [
     {
       "id": "five1",
@@ -417,9 +417,10 @@ const DATA = {
               "tip": "Lower slowly to a deep stretch at the chest with the elbows about 45 degrees from your sides, then press."
             },
             {
-              "name": "Lateral raise",
+              "name": "Cable lateral raise",
               "sets": 2,
-              "reps": "12-15"
+              "reps": "12-15",
+              "tip": "Stretch-focused: set the cable low and behind or across you so the side delt is stretched at the bottom. Lead with the elbow."
             },
             {
               "name": "Dips (assisted if needed)",
@@ -475,9 +476,16 @@ const DATA = {
               "reps": "10-12"
             },
             {
-              "name": "Calf raise",
+              "name": "Standing calf raise",
               "sets": 3,
-              "reps": "10-15"
+              "reps": "10-15",
+              "tip": "Pause 1 to 2 seconds in the bottom stretch, then rise all the way up."
+            },
+            {
+              "name": "Cable crunch",
+              "sets": 2,
+              "reps": "8-12",
+              "tip": "Kneel and round your spine down toward your hips, not just hinge at the hips. Breathe out, hold the squeeze 1 second, and use enough weight that 8 to 12 reps is hard."
             }
           ]
         },
@@ -509,6 +517,13 @@ const DATA = {
               "name": "Close-grip bench or dips",
               "sets": 2,
               "reps": "8-12"
+            },
+            {
+              "name": "Pallof press",
+              "sets": 2,
+              "reps": "10-12",
+              "side": true,
+              "tip": "Anti-rotation core work. Stand side-on to a cable at chest height, press the handle straight out and hold 2 seconds without letting your torso twist. Reps count per side."
             }
           ]
         },
@@ -538,9 +553,16 @@ const DATA = {
               "reps": "8-10"
             },
             {
-              "name": "Calf raise",
+              "name": "Standing calf raise",
               "sets": 3,
-              "reps": "12-15"
+              "reps": "12-15",
+              "tip": "Pause 1 to 2 seconds in the bottom stretch, then rise all the way up."
+            },
+            {
+              "name": "Hanging leg raise",
+              "sets": 2,
+              "reps": "8-15",
+              "tip": "Curl your pelvis up at the top (tilt it toward your ribs) so the abs work, not just the hip flexors. Lower slowly with no swing. Bend the knees if needed."
             }
           ]
         }
@@ -585,9 +607,10 @@ const DATA = {
               "side": true
             },
             {
-              "name": "Triceps pushdown",
+              "name": "Overhead cable triceps extension",
               "sets": 2,
-              "reps": "10-12"
+              "reps": "10-12",
+              "tip": "Stretch-focused: keep the elbows high by your ears and lower until the triceps are fully stretched, then press."
             },
             {
               "name": "Incline dumbbell curl",
@@ -763,9 +786,10 @@ const DATA = {
               "reps": "10-12"
             },
             {
-              "name": "Lateral raise",
+              "name": "Cable lateral raise",
               "sets": 2,
-              "reps": "12-15"
+              "reps": "12-15",
+              "tip": "Stretch-focused: set the cable low and behind or across you so the side delt is stretched at the bottom. Lead with the elbow."
             },
             {
               "name": "Triceps and biceps superset",
@@ -776,6 +800,13 @@ const DATA = {
                 "Triceps",
                 "Biceps"
               ]
+            },
+            {
+              "name": "Pallof press",
+              "sets": 2,
+              "reps": "10-12",
+              "side": true,
+              "tip": "Anti-rotation core work. Stand side-on to a cable at chest height, press the handle straight out and hold 2 seconds without letting your torso twist. Reps count per side."
             }
           ]
         },
@@ -812,9 +843,10 @@ const DATA = {
               "tip": "Stretch-focused pick: seated curls train the hamstrings at a longer length than lying ones. Lower slowly, 2 to 3 seconds."
             },
             {
-              "name": "Calf raise",
+              "name": "Standing calf raise",
               "sets": 3,
-              "reps": "10-15"
+              "reps": "10-15",
+              "tip": "Pause 1 to 2 seconds in the bottom stretch, then rise all the way up."
             },
             {
               "name": "Cable crunch",
@@ -863,6 +895,12 @@ const DATA = {
               "sets": 2,
               "reps": "8-15",
               "tip": "Curl your pelvis up at the top (tilt it toward your ribs) so the abs work, not just the hip flexors. Lower slowly with no swing. Bend the knees if needed."
+            },
+            {
+              "name": "Incline dumbbell curl",
+              "sets": 2,
+              "reps": "10-12",
+              "tip": "Stretch-focused pick: sit back on a 45 to 60 degree bench so your arms hang behind you, and lower slowly to a full stretch. Use less weight than a standing curl."
             }
           ]
         }
@@ -1514,12 +1552,9 @@ const DATA = {
     {"match": "curl", "options": ["Dumbbell curl", "EZ-bar curl", "Cable curl", "Preacher curl machine", "Incline dumbbell curl", "Hammer curl", "Backpack curl", "Towel isometric curl"]},
     {"match": "pushdown|triceps", "options": ["Triceps pushdown (rope)", "Overhead cable triceps extension", "Overhead dumbbell triceps extension", "Skull crusher", "Close-grip push-up", "Bench dip", "Diamond push-up", "Chair dips", "Bodyweight triceps extension"]},
     {"match": "dip|chest press|close-grip", "options": ["Machine chest press", "Assisted dip machine", "Close-grip push-up", "Dumbbell bench press", "Push-up", "Close-grip bench press", "Chair dips", "Decline push-up", "Diamond push-up"]},
-    {"match": "bench|incline|press", "options": ["Dumbbell bench press", "Incline dumbbell press", "Machine chest press", "Incline machine press", "Smith machine bench press", "Push-up", "Decline push-up", "Feet-elevated push-up", "Slow tempo push-up"]},
-    {"match": "pull-up|pulldown|chin", "options": ["Lat pulldown", "Assisted pull-up", "Neutral-grip pulldown", "Single-arm cable pulldown", "Machine high row", "Inverted row under sturdy table", "Towel door row", "Negative pull-up"]},
-    {"match": "row", "options": ["Chest-supported row", "Seated cable row", "One-arm dumbbell row", "Machine row", "T-bar row", "Barbell row", "Inverted row under sturdy table", "One-arm backpack row", "Towel door row"]},
-    {"match": "pushdown|triceps extension", "options": ["Overhead cable triceps extension", "Overhead dumbbell triceps extension", "Skull crusher", "Triceps pushdown", "Cable triceps kickback"]},
-    {"match": "pulldown|pull-up|chin-up", "options": ["Lat pulldown (full stretch at the top)", "Straight-arm pulldown", "Single-arm cable pulldown", "Neutral-grip pull-up", "Chin-up", "Assisted pull-up machine"]},
-    {"match": "incline|bench|chest press", "options": ["Incline dumbbell press (deep stretch)", "Dumbbell bench press (deep stretch)", "Cable fly (arms back)", "Machine chest press", "Dips (lean forward)", "Deficit push-ups"]}
+    {"match": "bench|incline|press", "options": ["Dumbbell bench press", "Incline dumbbell press", "Machine chest press", "Cable fly (arms back, deep stretch)", "Incline machine press", "Smith machine bench press", "Push-up", "Decline push-up", "Feet-elevated push-up", "Slow tempo push-up"]},
+    {"match": "pull-up|pulldown|chin", "options": ["Lat pulldown", "Assisted pull-up", "Neutral-grip pulldown", "Single-arm cable pulldown", "Straight-arm pulldown", "Chin-up", "Machine high row", "Inverted row under sturdy table", "Towel door row", "Negative pull-up"]},
+    {"match": "row", "options": ["Chest-supported row", "Seated cable row", "One-arm dumbbell row", "Machine row", "T-bar row", "Barbell row", "Inverted row under sturdy table", "One-arm backpack row", "Towel door row"]}
   ],
   "warmup": {
     "intro": "Do the dynamic part first (moving, no holding), then the static part (hold still, no bouncing). Before lifting keep holds short, 20 to 30 seconds, because long holds can blunt power. Do the longer holds after training. Pain is a stop sign; a stretch should feel like tension only.",
@@ -4885,3 +4920,31 @@ DATA.stretchPicks = [
   "**Calves:** standing raise with a 1 to 2 second pause at the bottom; seated raise for the soleus.",
   "**Quads and glutes:** deep squat, hack squat or leg press, and the Bulgarian split squat."
 ];
+
+/* setMap: used by the sets-per-muscle counter (Lifts tab) and the week planner. The first row whose match
+   (a regex, ignoring case) fits the exercise name wins. p = muscles that get 1 set for every set done,
+   s = helper muscles that get half a set. Muscles: Chest, Back, Shoulders, Biceps, Triceps, Quads,
+   Hamstrings, Glutes, Calves, Abs. Add a row if you add an exercise the counter does not know. */
+DATA.setMap = [
+  {"match": "pallof", "p": ["Abs"]},
+  {"match": "plank|hollow|dead bug|crunch|leg raise", "p": ["Abs"]},
+  {"match": "superset", "p": ["Biceps", "Triceps"]},
+  {"match": "leg curl|hamstring curl", "p": ["Hamstrings"]},
+  {"match": "curl", "p": ["Biceps"]},
+  {"match": "triceps|pushdown|skull", "p": ["Triceps"]},
+  {"match": "close-grip|chair dips|diamond", "p": ["Triceps"], "s": ["Chest", "Shoulders"]},
+  {"match": "face pull|rear-delt|prone y|reverse snow", "p": ["Shoulders"], "s": ["Back"]},
+  {"match": "superman", "p": ["Back"]},
+  {"match": "lateral raise", "p": ["Shoulders"]},
+  {"match": "pike|overhead press", "p": ["Shoulders"], "s": ["Triceps"]},
+  {"match": "dips|chest press|bench|incline|push-up", "p": ["Chest"], "s": ["Triceps", "Shoulders"]},
+  {"match": "pull-up|pulldown|chin|row", "p": ["Back"], "s": ["Biceps"]},
+  {"match": "trap bar", "p": ["Quads", "Glutes"], "s": ["Hamstrings", "Back"]},
+  {"match": "romanian|deadlift|good morning", "p": ["Hamstrings", "Glutes"], "s": ["Back"]},
+  {"match": "bulgarian", "p": ["Quads", "Glutes"]},
+  {"match": "hip thrust|glute bridge", "p": ["Glutes"], "s": ["Hamstrings"]},
+  {"match": "leg extension", "p": ["Quads"]},
+  {"match": "squat|leg press|lunge|step-up|wall sit|hack", "p": ["Quads"], "s": ["Glutes"]},
+  {"match": "calf", "p": ["Calves"]}
+];
+DATA.setNote = "Counts hard sets per muscle: a set counts 1 for the muscle it mainly trains and half for helpers (triceps on a bench press, for example). Many volume guides use about 10 to 20 sets per muscle per week for growth. Fewer sets can still hold on to muscle while you cut, so treat the range as a guide, not a rule.";
