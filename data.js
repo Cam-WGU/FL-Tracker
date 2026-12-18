@@ -220,9 +220,10 @@ const DATA = {
           "sub": "back, rear delts, biceps, traps, forearms",
           "ex": [
             {
-              "name": "Pull-up (assisted if needed)",
+              "name": "Neutral-grip pulldown",
               "sets": 3,
-              "reps": "6-10"
+              "reps": "6-10",
+              "tip": "Neutral grip (palms facing each other): pull the elbows down toward your ribs, keep the chest up and get a full stretch at the top. Easier on the shoulders and elbows than a pull-up."
             },
             {
               "name": "Barbell row or chest-supported row",
@@ -434,9 +435,10 @@ const DATA = {
           "sub": "heavy compounds",
           "ex": [
             {
-              "name": "Pull-up or chin-up (weighted or assisted)",
+              "name": "Neutral-grip pulldown",
               "sets": 3,
-              "reps": "5-8"
+              "reps": "5-8",
+              "tip": "Neutral grip (palms facing each other): pull the elbows down toward your ribs, keep the chest up and get a full stretch at the top. Easier on the shoulders and elbows than a pull-up."
             },
             {
               "name": "Barbell row",
@@ -671,9 +673,10 @@ const DATA = {
               "tip": "Lower slowly to a deep stretch at the chest with the elbows about 45 degrees from your sides, then press."
             },
             {
-              "name": "Pull-up (assisted if needed)",
+              "name": "Neutral-grip pulldown",
               "sets": 3,
-              "reps": "6-10"
+              "reps": "6-10",
+              "tip": "Neutral grip (palms facing each other): pull the elbows down toward your ribs, keep the chest up and get a full stretch at the top. Easier on the shoulders and elbows than a pull-up."
             },
             {
               "name": "Dips or machine chest press",
@@ -832,9 +835,10 @@ const DATA = {
               "tip": "Lower slowly to a deep stretch at the chest with the elbows about 45 degrees from your sides, then press."
             },
             {
-              "name": "Pull-up (assisted if needed)",
+              "name": "Neutral-grip pulldown",
               "sets": 3,
-              "reps": "6-10"
+              "reps": "6-10",
+              "tip": "Neutral grip (palms facing each other): pull the elbows down toward your ribs, keep the chest up and get a full stretch at the top. Easier on the shoulders and elbows than a pull-up."
             },
             {
               "name": "Seated leg curl",
@@ -1553,7 +1557,7 @@ const DATA = {
     {"match": "pushdown|triceps", "options": ["Triceps pushdown (rope)", "Overhead cable triceps extension", "Overhead dumbbell triceps extension", "Skull crusher", "Close-grip push-up", "Bench dip", "Diamond push-up", "Chair dips", "Bodyweight triceps extension"]},
     {"match": "dip|chest press|close-grip", "options": ["Machine chest press", "Assisted dip machine", "Close-grip push-up", "Dumbbell bench press", "Push-up", "Close-grip bench press", "Chair dips", "Decline push-up", "Diamond push-up"]},
     {"match": "bench|incline|press", "options": ["Dumbbell bench press", "Incline dumbbell press", "Machine chest press", "Cable fly (arms back, deep stretch)", "Incline machine press", "Smith machine bench press", "Push-up", "Decline push-up", "Feet-elevated push-up", "Slow tempo push-up"]},
-    {"match": "pull-up|pulldown|chin", "options": ["Lat pulldown", "Assisted pull-up", "Neutral-grip pulldown", "Single-arm cable pulldown", "Straight-arm pulldown", "Chin-up", "Machine high row", "Inverted row under sturdy table", "Towel door row", "Negative pull-up"]},
+    {"match": "pull-up|pulldown|chin", "options": ["Lat pulldown", "Pull-up (assisted if needed)", "Wide-grip pulldown", "Single-arm cable pulldown", "Straight-arm pulldown", "Chin-up", "Machine high row", "Inverted row under sturdy table", "Towel door row", "Negative pull-up"]},
     {"match": "row", "options": ["Chest-supported row", "Seated cable row", "One-arm dumbbell row", "Machine row", "T-bar row", "Barbell row", "Inverted row under sturdy table", "One-arm backpack row", "Towel door row"]}
   ],
   "warmup": {
